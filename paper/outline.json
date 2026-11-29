@@ -1,0 +1,53 @@
+{
+  "plotting_plan": [
+    {"figure_id": "fig1_pruin_vs_portfolio_size", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Line chart: empirical P(ruin) vs number of stocks (1-30), panels by barrier, lines by horizon", "aspect_ratio": "21:9"},
+    {"figure_id": "fig2_first_passage_vs_terminal", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Grouped bars: first-passage vs terminal P(ruin), 1 and 10 stocks, 50% barrier", "aspect_ratio": "21:9"},
+    {"figure_id": "fig3_model_vs_empirical", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Lines: empirical (95% CI band) vs six models by horizon, four panels", "aspect_ratio": "21:9"},
+    {"figure_id": "fig4_ratio_by_portfolio_size", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Log-scale ratio model/empirical vs portfolio size, panels by horizon", "aspect_ratio": "21:9"},
+    {"figure_id": "fig5_spearman_risk_measures", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Heatmap of Spearman rho between risk measures and P(ruin)", "aspect_ratio": "4:3"},
+    {"figure_id": "fig6_diagnostics_dependence", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Variance ratios by horizon; monthly average pairwise correlation", "aspect_ratio": "21:9"},
+    {"figure_id": "fig7_pruin_by_start_year", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "P(50% loss in 1y) by start year for 1/3/10 stocks", "aspect_ratio": "21:9"},
+    {"figure_id": "figA1_universe_over_time", "plot_type": "plot", "data_source": "experimental_log.md",
+     "objective": "Stocks with prices and eligible stocks per start date", "aspect_ratio": "16:9"}
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Individual investors, including in India, hold few stocks, while single-stock returns are extremely skewed and drawdowns, not volatility, are what investors experience.",
+      "problem_gap_hypothesis": "Risk in practice is summarised by SD, beta and VaR or by i.i.d. return models. There is no survivorship-aware evidence on first-passage ruin probabilities for concentrated Indian portfolios, or on how far standard models understate them. Scope: current Nifty 500 constituents, 2005-2026, survivors only.",
+      "search_directions": ["individual stock skewness and long-run losses", "under-diversification of individual investors (incl. India)", "fat tails and stylized facts", "drawdown and ruin as risk measures"]
+    },
+    "related_work_strategy": {
+      "overview": "Four clusters establishing that (i) diversification evidence uses dispersion not ruin, (ii) ruin/drawdown theory relies on GBM, (iii) richer return models exist but are judged on daily fit, (iv) dependence in crises undermines i.i.d. scaling; plus survivorship and India-specific evidence.",
+      "subsections": [
+        {"subsection_title": "Diversification and individual investors", "methodology_cluster": "number-of-stocks studies",
+         "limitation_hypothesis": "measure risk by SD/dispersion of terminal returns, not first passage", "bridge_to_our_method": "first-passage ruin by portfolio size"},
+        {"subsection_title": "Ruin, drawdown and first passage", "methodology_cluster": "Brownian first-passage, drawdown, retirement ruin",
+         "limitation_hypothesis": "closed forms under GBM; rarely confronted with stock-level data", "bridge_to_our_method": "empirical first passage vs GBM closed form with discrete-monitoring correction"},
+        {"subsection_title": "Return models and risk measures", "methodology_cluster": "fat tails, GARCH, jumps, VaR/CVaR, beta",
+         "limitation_hypothesis": "evaluated on daily fit / VaR backtests, not multi-year path risk", "bridge_to_our_method": "drift-matched simulation of first passage under each model"},
+        {"subsection_title": "Dependence, crises and survivorship", "methodology_cluster": "crisis correlation, variance ratios, survivorship bias",
+         "limitation_hypothesis": "i.i.d. daily scaling understates multi-period portfolio losses; survivor samples understate losses", "bridge_to_our_method": "variance ratios, correlation and block bootstrap diagnostics; survivorship audit with lower-bound interpretation"}
+      ]
+    }
+  },
+  "section_plan": [
+    {"section_title": "Abstract", "content_bullets": ["question", "data and design", "headline numbers: 36.8% vs 25.8% (GBM) single stock 10y; 7.8% vs 0.7% 10 stocks", "mechanism", "implication"]},
+    {"section_title": "1 Introduction", "content_bullets": ["hook with Bessembinder/Barber-Odean/Campbell et al. India", "gap", "what we do", "four findings with numbers", "contributions", "roadmap"]},
+    {"section_title": "2 Related literature", "content_bullets": ["four clusters + India + survivorship; contrast each with our design"]},
+    {"section_title": "3 Data", "content_bullets": ["universe, source, sample", "vendor-error corrections and corporate actions (Table 1)", "point-in-time liquidity", "survivorship audit and lower-bound interpretation"]},
+    {"section_title": "4 Methodology", "subsections": ["4.1 Wealth and ruin definitions (first passage, terminal)", "4.2 Empirical estimator, HAC SE", "4.3 Models: GBM closed form + BGK, Student-t, GARCH, Merton; drift matching", "4.4 Comparison statistics; risk measures; diagnostics"]},
+    {"section_title": "5 Results", "subsections": ["5.1 Empirical ruin (Table 2, Fig 1-2)", "5.2 Models vs data (Table 3, Fig 3-4)", "5.3 Why: dependence (Fig 6, Table 6, bootstrap)", "5.4 Risk measures vs ruin (Table 4, Fig 5)", "5.5 Diversification (Table 5, Fig 1)"]},
+    {"section_title": "6 Robustness", "content_bullets": ["ex-GFC (Fig 7)", "rare-crash Merton", "monitoring/calendar conventions", "survivorship direction"]},
+    {"section_title": "7 Discussion and implications", "content_bullets": ["investors, advisors, regulators, risk managers - grounded in results only"]},
+    {"section_title": "8 Limitations", "content_bullets": ["from methods.md section 6"]},
+    {"section_title": "9 Conclusion"},
+    {"section_title": "Appendix", "content_bullets": ["A corrections detail", "B GBM closed form derivation and BGK", "C model parameters", "D universe figure"]}
+  ]
+}

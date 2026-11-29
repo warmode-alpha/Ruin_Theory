@@ -53,7 +53,7 @@ Every remaining daily move above 35% was checked individually, and a second pass
 | Mis-scaled window | 3 | window × k | ARE&M, GMDCLTD (between a vendor glitch date and the recorded split); ZENSARTECH (3 days at half level) |
 | Unreliable early history | 13 | history starts at the event | listing-date errors (KEC, TITAGARH, CDSL); parent-company history attached to a demerged firm (BAJAJFINSV, BAJAJ-AUTO, ZFCVINDIA); unverifiable early segments (ANANTRAJ, KPIL, PIDILITIND, JBMA, KIRLOSENG, CASTROLIND, FEDERALBNK) |
 | Demerger | 9 | prices before the ex-date scaled so the ex-date return is 0 | BAJAJHLDNG 2008, GRASIM 2010, ADANIENT 2015, CGPOWER 2016, JSL 2015, ABREL 2019, TMPV 2025, VEDL 2026, HEGAM 2026 |
-| Genuine, kept | 7 | none | PATANJALI (Ruchi Soya insolvency, 2020), YESBANK (2020), SUZLON (2008), IDEA (2020), POLICYBZR (2026) |
+| Genuine, kept | 5 | none | PATANJALI (Ruchi Soya insolvency, 2020), YESBANK (2020), SUZLON (2008), IDEA (2020), POLICYBZR (2026) |
 
 **Demerger assumption.** The value of the spun-off shares on the ex-date is not observed: the new shares list weeks later and are absent from the dataset. We assume the holder's total wealth is unchanged on the ex-date. This removes a spurious 40–65% "loss" and costs one day's true return. The alternative, apportioning by the company's cost-of-acquisition ratio, uses book values and implied a −33% ex-day return for VEDL, so we rejected it.
 
@@ -73,7 +73,7 @@ Every remaining daily move above 35% was checked individually, and a second pass
   4. median traded value ≥ ₹1 crore in 2026 rupees, deflated by India's CPI (World Bank FP.CPI.TOTL, annual, 2010 = 100). The 2026 CPI is extrapolated at the 2025 inflation rate. The threshold rises from ₹27.7 lakh in 2005 to ₹1 crore in 2026†.
 
   Rationale: the full-history nominal median used earlier penalised long-lived stocks (Solar Industries and Schaeffler were excluded) and used future information.
-- **Consequence:** the liquidity test needs 126 days of history, so the first eligible start date is about February 2006. The average number of eligible stocks per start date grows from about 144 (2006) to 436 (2026)†. Totals: 72,351 eligible stock-months; 9,483 stock-months fail on traded value, 2,861 on insufficient volume data and 196 on zero volume†.
+- **Consequence:** the liquidity test needs 126 days of history, so the first eligible start date is about February 2006. The average number of eligible stocks per start date grows from about 143 (2006) to 436 (2026)†. Totals: 72,335 eligible stock-months; 9,483 stock-months fail on traded value, 2,860 on insufficient volume data and 196 on zero volume†.
 
 ### 1.7 Survivorship bias
 The dataset contains only firms that survived and that rank among India's 500 largest in 2026. This is selection on the outcome we study.
@@ -220,7 +220,7 @@ Regenerate with `python -m ruin paper`.
 
 ## 6. Assumptions and limitations (consolidated)
 1. **Survivorship.** The universe is today's Nifty 500. All 222 compulsory delistings and liquidations (2005–2020) are missing, so empirical P(ruin) is a lower bound, and model underestimation is measured conservatively. Upside statistics are strongly inflated and should only be compared across portfolio sizes.
-2. **Vendor data.** Yahoo prices needed extensive correction (§1.4–1.5): 44 manual corrections, 7,097 stale rows and 4 gap-jump truncations. Corporate actions smaller than 20% were not systematically reviewed.
+2. **Vendor data.** Yahoo prices needed extensive correction (§1.4–1.5): 39 manual corrections (plus 5 large moves verified genuine), 7,097 stale rows and 4 gap-jump truncations. Corporate actions smaller than 20% were not systematically reviewed.
 3. **Total-return proxy.** Adjusted closes reinvest dividends. Taxes, transaction costs and dividend-timing details are ignored.
 4. **Investor.** Lump sum, equal weights at the start, buy-and-hold, no withdrawals, no leverage. The withdrawal and leverage options exist in the config but are disabled.
 5. **Monitoring.** Ruin is checked on daily closes and only on observed days (gaps longer than 5 days are skipped). Intraday breaches are missed, so the estimates are slightly conservative.

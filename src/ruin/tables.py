@@ -28,7 +28,8 @@ def to_booktabs(df: pd.DataFrame, caption: str, label: str, notes: str = "", col
     ncol_idx = len(idx)
     col_format = col_format or ("l" * ncol_idx + "r" * df.shape[1])
     head = " & ".join([_esc(n or "") for n in idx] + [_esc(c) for c in df.columns]) + r" \\"
-    lines = [r"\begin{table}[t]", r"\centering", r"\small", r"\begin{threeparttable}",
+    size = r"\footnotesize" if df.shape[1] + ncol_idx > 8 else r"\small"
+    lines = [r"\begin{table}[t]", r"\centering", size, r"\setlength{\tabcolsep}{4pt}", r"\begin{threeparttable}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}", rf"\begin{{tabular}}{{{col_format}}}",
              r"\toprule", head, r"\midrule"]
     prev = None

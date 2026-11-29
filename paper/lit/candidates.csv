@@ -1,0 +1,54 @@
+key_hint,title,year,cluster,purpose
+bessembinder2018,Do stocks outperform Treasury bills?,2018,intro,skewness of individual stock returns; most stocks underperform
+campbell2001,Have Individual Stocks Become More Volatile? An Empirical Exploration of Idiosyncratic Risk,2001,intro,idiosyncratic risk and number of stocks needed
+evans1968,Diversification and the Reduction of Dispersion: An Empirical Analysis,1968,diversification,classic number-of-stocks diversification
+statman1987,How Many Stocks Make a Diversified Portfolio?,1987,diversification,number of stocks
+goetzmann2008,Equity Portfolio Diversification,2008,diversification,under-diversification of individual investors
+barber2000,Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors,2000,intro,retail investor behaviour
+markowitz1952,Portfolio Selection,1952,diversification,foundational diversification
+mandelbrot1963,The Variation of Certain Speculative Prices,1963,models,fat tails
+fama1965,The Behavior of Stock-Market Prices,1965,models,fat tails / random walk
+cont2001,Empirical properties of asset returns: stylized facts and statistical issues,2001,models,stylized facts
+anarkulova2022,Stocks for the long run? Evidence from a broad sample of developed markets,2022,intro,long-horizon equity loss risk
+campbell2019,Do the Rich Get Richer in the Stock Market? Evidence from India,2019,india,Indian retail direct stockholding and diversification
+anagol2021,Learning from Noise: Evidence from India's IPO Lotteries,2021,india,Indian retail investors
+balasubramaniam2023,Who Owns What? A Factor Model for Direct Stockholding,2023,india,Indian direct stockholding
+brown1992,Survivorship Bias in Performance Studies,1992,survivorship,survivorship bias
+shumway1997,The Delisting Bias in CRSP Data,1997,survivorship,delisting returns
+elton1996,Survivor Bias and Mutual Fund Performance,1996,survivorship,survivor bias
+broadie1997,A continuity correction for discrete barrier options,1997,ruin,discrete monitoring correction
+black1976,Valuing Corporate Securities: Some Effects of Bond Indenture Provisions,1976,ruin,first-passage default
+milevsky2000,Self-Annuitization and Ruin in Retirement,2000,ruin,probability of ruin for investors
+magdon2004,On the maximum drawdown of a Brownian motion,2004,ruin,drawdown of Brownian motion
+grossman1993,Optimal Investment Strategies for Controlling Drawdowns,1993,ruin,drawdown control
+chekhlov2005,Drawdown Measure in Portfolio Optimization,2005,ruin,drawdown risk measure
+black1973,The Pricing of Options and Corporate Liabilities,1973,models,GBM
+merton1976,Option pricing when underlying stock returns are discontinuous,1976,models,jump diffusion
+bollerslev1986,Generalized autoregressive conditional heteroskedasticity,1986,models,GARCH
+engle1982,Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation,1982,models,ARCH
+bollerslev1987,A Conditionally Heteroskedastic Time Series Model for Speculative Prices and Rates of Return,1987,models,t-GARCH
+praetz1972,The Distribution of Share Price Changes,1972,models,Student-t returns
+blattberg1974,A Comparison of the Stable and Student Distributions as Statistical Models for Stock Prices,1974,models,Student-t returns
+kou2002,A Jump-Diffusion Model for Option Pricing,2002,models,jump diffusion
+ball1983,A Simplified Jump Process for Common Stock Returns,1983,models,jump estimation
+artzner1999,Coherent Measures of Risk,1999,riskmeasures,coherent risk / VaR critique
+rockafellar2000,Optimization of conditional value-at-risk,2000,riskmeasures,CVaR
+sharpe1964,Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk,1964,riskmeasures,beta / CAPM
+ang2006,The Cross-Section of Volatility and Expected Returns,2006,riskmeasures,volatility and returns
+longin2001,Extreme Correlation of International Equity Markets,2001,dependence,crisis correlation
+ang2002,Asymmetric correlations of equity portfolios,2002,dependence,downside correlation
+lo1988,Stock Market Prices Do Not Follow Random Walks: Evidence from a Simple Specification Test,1988,dependence,variance ratio
+lo1990,An econometric analysis of nonsynchronous trading,1990,dependence,nonsynchronous trading
+poterba1988,Mean reversion in stock prices: Evidence and Implications,1988,dependence,variance ratios long horizon
+forbes2002,No Contagion Only Interdependence: Measuring Stock Market Comovements,2002,dependence,correlation in crises
+newey1987,"A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",1987,stats,HAC SE
+politis1994,The Stationary Bootstrap,1994,stats,block bootstrap
+christoffersen1998,Evaluating Interval Forecasts,1998,riskmeasures,VaR backtesting
+danielsson2016,Model risk of risk models,2016,riskmeasures,model risk
+karmakar2005,Modeling Conditional Volatility of the Indian Stock Markets,2005,india,GARCH evidence India
+modelling2015,Modelling time-varying volatility in the Indian stock returns: Some empirical evidence,2015,india,volatility clustering India
+normality2011,Distribution of Risk and Return: A Test of Normality in Indian Stock Market,2011,india,non-normal returns India
+divindia2011,Diversification In An Emerging Market: A Closer Look At The Indian Stock Market,2011,india,diversification India (closest prior)
+stylized2019,Stylized Facts of the Indian Stock Market,2019,india,stylized facts India
+jumpsindia2020,"Large Discrete Jumps, Volatility, and Indian Equity Market",2020,india,jumps India
+benartzi1995,Myopic Loss Aversion and the Equity Premium Puzzle,1995,intro,loss aversion / drawdown pain
