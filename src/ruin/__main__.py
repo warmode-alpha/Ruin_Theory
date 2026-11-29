@@ -51,6 +51,14 @@ def cmd_snapshot(args) -> None:
     save_snapshot(load_config(args.config), args.stamp)
 
 
+def cmd_empirical(args) -> None:
+    from .empirical_pipeline import main as run_emp
+    summ = run_emp(load_config(args.config))
+    import pandas as pd
+    with pd.option_context("display.width", 200, "display.max_rows", 200):
+        print(summ.to_string(index=False))
+
+
 def main() -> None:
     import logging
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -62,6 +70,8 @@ def main() -> None:
     pc = sub.add_parser("clean", help="Phase 2: clean, corrections, eligibility, survivorship audit")
     pc.add_argument("--skip-audit", action="store_true", help="skip the (slow) delisted-ticker probe")
     pc.set_defaults(func=cmd_clean)
+    sub.add_parser("empirical", help="Phase 3: empirical first-passage P(ruin)").set_defaults(
+        func=cmd_empirical)
     ps = sub.add_parser("snapshot", help="save dated compressed copy of raw download")
     ps.add_argument("--stamp", default=None, help="YYYYMMDD label (default today)")
     ps.set_defaults(func=cmd_snapshot)

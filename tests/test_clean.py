@@ -158,9 +158,11 @@ def test_gap_jump_truncation(cfg):
 
 
 def test_spike_hidden_by_stray_date_is_caught(cfg):
-    cal = pd.bdate_range("2020-01-06", periods=6)                     # Mon..Mon
+    cal = pd.bdate_range("2020-01-08", periods=5)                      # Wed, Thu, Fri, Mon, Tue
     stray = pd.Timestamp("2020-01-11")                                 # Saturday vendor row
-    d = _frame("X", list(cal[:4]) + [stray] + list(cal[4:]), [100, 101, 30, 30, 30, 100, 101])
-    d.loc[d["date"].isin([cal[3], stray]), "adj_close"] = [99, 31]     # spike on day 2 only
-    f, log = vendor_fix(d, cfg, cal)
-    assert "spike" in set(log["rule"])
+    dates = [cal[0], cal[1], cal[2], stray, cal[3], cal[4]]
+    d = _frame("X", dates, [100, 101, 50, 50, 100, 101])               # spike on Fri, repeated Sat
+    _, log_raw = vendor_fix(d, cfg)                                    # without calendar: hidden
+    assert "spike" not in set(log_raw["rule"])
+    f, log = vendor_fix(d, cfg, cal)                                   # on calendar dates: caught
+    assert "spike" in set(log["rule"]) and cal[2] not in set(f["date"])

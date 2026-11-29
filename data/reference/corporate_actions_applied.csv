@@ -38,3 +38,8 @@ POLICYBZR,2026-09-24,keep_genuine,True,no change
 CASTROLIND,2007-08-16,truncate_before,True,dropped 505 rows
 SUZLON,2008-10-24,keep_genuine,True,no change
 IDEA,2020-03-18,keep_genuine,True,no change
+CGPOWER,2016-03-15,demerger,True,2617 rows x0.8178 (ex-day return -18.22% set to 0)
+GRASIM,2010-05-26,demerger,True,1184 rows x0.7929 (ex-day return -20.71% set to 0)
+CONCOR,2025-01-01,scale_before,True,4788 rows x0.8
+TRENT,2026-01-01,scale_before,True,5037 rows x0.6666667
+FEDERALBNK,2006-12-18,truncate_before,True,dropped 342 rows

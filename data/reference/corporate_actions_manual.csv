@@ -38,3 +38,8 @@ POLICYBZR,2026-09-24,,keep_genuine,,web_verified,https://www.businesstoday.in/ma
 CASTROLIND,2007-08-16,,truncate_before,,pattern,price pattern,"Pre-Aug-2007 history is mostly stale vendor blocks; 2007-08-13 level (22.9) inconsistent with -50%/+37% swing that follows; history starts 2007-08-16"
 SUZLON,2008-10-24,,keep_genuine,,known_event,,"Global financial crisis sell-off, Oct 2008"
 IDEA,2020-03-18,,keep_genuine,,known_event,,"AGR dues crisis, March 2020"
+CGPOWER,2016-03-15,,demerger,,web_verified,https://www.business-standard.com/article/pti-stories/crompton-greaves-shares-tank-over-18-post-demerger-116031501384_1.html,"Crompton Greaves consumer-business demerger 1:1, record 2016-03-16; found in second-pass scan of 20-35% drops"
+GRASIM,2010-05-26,,demerger,,web_verified,https://www.ultratechcement.com/about-us/media/press-releases/grasim-reports-excellent-performance-for-q4-fy2010,"Samruddhi Cement demerger 1:1, record 2010-05-28, ex 2010-05-26; second-pass scan"
+CONCOR,2025-01-01,,scale_before,0.8,web_verified,https://www.businesstoday.in/markets/stocks/concor-bonus-shares-record-date-4-july-government-stake-dividends-481126-2025-06-20,"1:4 bonus (factor 1.25), true record/ex date 2025-07-04; vendor discontinuity at 2025-01-01; observed -20.9%"
+TRENT,2026-01-01,,scale_before,0.6666667,web_verified,https://www.kotakneo.com/news/stocks/trent-bonus-issue-4-june-record-date-3-june-last-day-buy-shares/,"1:2 bonus (factor 1.5), true ex-date 2026-06-04; vendor discontinuity at 2026-01-01; observed -33.0%"
+FEDERALBNK,2006-12-18,,truncate_before,,pattern,price pattern,"Unexplained -23% on vendor glitch date 2006-12-18 (no corporate action found; only split was 2013); history starts 2006-12-18"

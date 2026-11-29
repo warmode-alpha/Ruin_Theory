@@ -31,16 +31,16 @@ Applied in this order, per stock:
 Totals: 7,097 stale rows (32 stocks), 5 spikes (4 stocks), 2,214 rows removed by gap-jump truncation†.
 
 ### 1.5 Corporate-action corrections (manual, `corporate_actions_manual.csv`)
-Every remaining daily move above 35% was checked individually, using web sources (URLs stored per row) or the vendor's own split records. Corrections act on the adjusted close only. `close × volume`, the traded value, is left unchanged because vendor split errors scale price and volume in opposite directions.
+Every remaining daily move above 35% was checked individually, and a second pass checked all 66 idiosyncratic drops of 20–35% (stock down 20–35% while the cross-sectional median moved less than −3%), using web sources (URLs stored per row) or the vendor's own split records. Corrections act on the adjusted close only. `close × volume`, the traded value, is left unchanged because vendor split errors scale price and volume in opposite directions.
 
 | Action | Count | Treatment | Examples |
 |---|---|---|---|
-| Unadjusted split or bonus | 6 | prices before the event × 1/k | RADICO, ELECON (1:5 splits); ZYDUSLIFE (1:1 bonus); CGCL, GPIL, MOTILALOFS (factor 4/5/4; the vendor placed the break at 2024-01-01 instead of the true ex-dates) |
+| Unadjusted split or bonus | 8 | prices before the event × 1/k | RADICO, ELECON (1:5 splits); ZYDUSLIFE (1:1 bonus); CGCL, GPIL, MOTILALOFS, CONCOR, TRENT (factors 4, 5, 4, 1.25, 1.5; the vendor placed the break on 1 January of the year rather than on the true ex-date) |
 | Split adjusted twice | 6 | prices before the event × k | ABB, CGPOWER, GLENMARK, SUPREMEIND, THERMAX, VOLTAS: the vendor recorded split k and the price jumps up about k× on that day |
 | Mis-scaled window | 3 | window × k | ARE&M, GMDCLTD (between a vendor glitch date and the recorded split); ZENSARTECH (3 days at half level) |
-| Unreliable early history | 12 | history starts at the event | listing-date errors (KEC, TITAGARH, CDSL); parent-company history attached to a demerged firm (BAJAJFINSV, BAJAJ-AUTO, ZFCVINDIA); unverifiable early segments (ANANTRAJ, KPIL, PIDILITIND, JBMA, KIRLOSENG, CASTROLIND) |
-| Demerger | 7 | prices before the ex-date scaled so the ex-date return is 0 | BAJAJHLDNG 2008, ADANIENT 2015, JSL 2015, ABREL 2019, TMPV 2025, VEDL 2026, HEGAM 2026 |
-| Genuine, kept | 5 | none | PATANJALI (Ruchi Soya insolvency, 2020), YESBANK (2020), SUZLON (2008), IDEA (2020), POLICYBZR (2026) |
+| Unreliable early history | 13 | history starts at the event | listing-date errors (KEC, TITAGARH, CDSL); parent-company history attached to a demerged firm (BAJAJFINSV, BAJAJ-AUTO, ZFCVINDIA); unverifiable early segments (ANANTRAJ, KPIL, PIDILITIND, JBMA, KIRLOSENG, CASTROLIND, FEDERALBNK) |
+| Demerger | 9 | prices before the ex-date scaled so the ex-date return is 0 | BAJAJHLDNG 2008, GRASIM 2010, ADANIENT 2015, CGPOWER 2016, JSL 2015, ABREL 2019, TMPV 2025, VEDL 2026, HEGAM 2026 |
+| Genuine, kept | 7 | none | PATANJALI (Ruchi Soya insolvency, 2020), YESBANK (2020), SUZLON (2008), IDEA (2020), POLICYBZR (2026) |
 
 **Demerger assumption.** The value of the spun-off shares on the ex-date is not observed: the new shares list weeks later and are absent from the dataset. We assume the holder's total wealth is unchanged on the ex-date. This removes a spurious 40–65% "loss" and costs one day's true return. The alternative, apportioning by the company's cost-of-acquisition ratio, uses book values and implied a −33% ex-day return for VEDL, so we rejected it.
 
@@ -74,3 +74,28 @@ The dataset contains only firms that survived and that rank among India's 500 la
 All 222 compulsory delistings and liquidations are absent†. These are the firms most likely to have hit a ruin barrier. In addition, 314 of today's constituents† listed after January 2005 and are included only because they later succeeded. Truncating unreliable early histories (1.4–1.5) removes some pre-event paths but adds no survivors.
 
 **Direction of bias.** Every mechanism removes paths that end in large losses, so empirical P(ruin) is a **lower bound**. If a model's P(ruin) is below this lower bound, the true underestimation is at least as large as measured. The loader interface (`ruin.data.base.PriceSource`) accepts a dataset that includes delisted stocks, so the analysis can be re-run unchanged on a survivorship-free database such as CMIE Prowess.
+
+The 20–35% second pass verified as genuine: MPHASIS 2011 (results), Ruchi Soya and Capri Global (the December 2010 market-manipulation crash), POLYCAB 2024 (tax raid), the Adani group 2023 (Hindenburg report), GODFRYPHLP 2026 (cigarette excise hike) and others. Unverified drops in this range were kept unaltered. Undetected corporate actions smaller than 20% would slightly overstate ruin; we judge this a second-order effect relative to the survivorship bias, which works in the opposite direction.
+
+## 2. Empirical probability of ruin (Phase 3)
+
+### 2.1 Definitions
+- **Wealth:** for a portfolio of n stocks bought in equal amounts at start date s and never rebalanced, W_t = (1/n) Σ_i P_{i,s+t} / P_{i,s}, with W_0 = 1, using adjusted closes.
+- **Ruin** at barrier b (b = 0.50, 0.30, 0.10 of starting wealth, i.e. losses of 50/70/90%) within horizon T (H = 252·T trading days) is the first-passage event min_{1≤t≤H} W_t ≤ b. This is evaluated on daily closes. Days on which any member lacks a price are skipped (§1.6).
+- **Terminal criterion**, for contrast: W_H ≤ b. Because {W_H ≤ b} ⊆ {min_t W_t ≤ b}, the terminal probability is never larger than the first-passage probability.
+- **Discrete monitoring:** checking daily closes misses intraday breaches, so the estimates are slightly conservative.
+
+### 2.2 Sampling design
+- **Start dates:** the first trading day of each month. A start date is used for horizon T only if s + H falls within the sample. This gives 237, 213, 188 and 127 start dates for T = 1, 3, 5 and 10†. The first usable start date is 2006-03-01† because of the liquidity look-back.
+- **Population** at s: stocks eligible at s under the point-in-time rules (§1.6) that have a price on or after s + H. In this survivors-only dataset every stock has prices to the sample end, so the second condition only binds near the end of the sample.
+- **Size 1:** every stock in the population is a path, so no sampling is needed.
+- **Sizes 3, 5, 10:** 2,000 random portfolios per start date and horizon, drawn without replacement within a portfolio. Each draw uses its own random stream derived from the master seed (§0), so results are exactly reproducible.
+
+### 2.3 Estimators and uncertainty
+- **Point estimate:** p_s is the share of paths starting at s that are ruined. The reported P(ruin) is the mean of p_s over start dates, so each start month has equal weight. The pooled share, which gives more weight to later and larger cross-sections, is also stored and differs by at most 2.1 percentage points†.
+- **Standard error:** Newey–West (Bartlett kernel) on the series p_s, with lag 12·T months. Paths from adjacent months overlap almost entirely, so the naive binomial SE, √(p(1−p)/N_paths), understates uncertainty by a factor of about 3–100† and is reported only for illustration.
+- **Effective sample:** the sample contains about 21/T non-overlapping T-year windows, roughly 2 for T = 10. Long-horizon estimates are therefore inherently imprecise.
+
+### 2.4 Robustness
+- **Global financial crisis:** a sensitivity table excludes start dates in 2007–2008. Diversified-portfolio ruin is concentrated in GFC start dates. Single-stock ruin is spread across all start years.
+- **Interpretation:** all estimates are lower bounds because of survivorship (§1.7).
