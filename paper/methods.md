@@ -126,3 +126,12 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
 ### 3.6 Aggregation for comparison with the empirical estimate
 - **Size 1:** for each start date s, average the model P(ruin) of the stocks in the empirical population E(s, T), then average over start dates. The weights are identical to the empirical estimator, so any difference comes from the model, not from the mix of stocks.
 - **Sizes 3, 5, 10:** the mean over the 100 fitted portfolios.
+
+### 3.7 Implementation check and fitted parameters (results)
+- **GBM simulation vs corrected closed form**, over 4,150 stock × barrier × horizon cells: z-scores have mean −0.04 and SD 0.99. 4.2% exceed 1.96 and 0.55% exceed 3, which is what pure Monte Carlo noise would produce†. The mean absolute difference is 0.19 pp with the daily-monitoring correction and 0.31 pp for the continuous formula†. The correction therefore matters, and the simulation engine is validated.
+- **Parameters (medians across stocks)†:**
+  - annualised volatility 40%; annualised mean log return 16% (survivors);
+  - Student-t degrees of freedom 3.3 (118 stocks below 3, and 2 at or below 2, i.e. infinite variance; kept as estimated);
+  - GARCH persistence α+β = 0.94 (4 stocks at or above 1, i.e. non-stationary; simulated as fitted from the sample variance with burn-in);
+  - Merton: λ = 103 jumps per year, μ_J = +0.4%, jumps account for 65% of variance.
+- **Merton identification caveat:** the maximum-likelihood fit treats "jumps" as frequent, small, symmetric shocks, which effectively makes it a second fat-tailed distribution, rather than rare crashes. This is a known identification problem for Merton fitted to daily data. A robustness variant with rare crash jumps (λ capped, or calibrated by threshold) is planned for Phase 5.
