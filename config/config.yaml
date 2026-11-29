@@ -1,0 +1,89 @@
+# ---------------------------------------------------------------------------
+# Ruin Theory — single source of truth for every parameter.
+# Change values here, never hard-code them in src/. Every run copies this file
+# into outputs/logs/ so results can always be traced to the exact settings.
+# ---------------------------------------------------------------------------
+
+seed: 20261129            # master seed; all random streams are derived from it
+
+# --- Ruin definition -------------------------------------------------------
+ruin:
+  # Barrier expressed as LOSS fraction from starting value.
+  # loss 0.50 -> ruin if wealth <= 0.50 * W0 ; loss 0.90 -> wealth <= 0.10 * W0
+  barrier_losses: [0.50, 0.70, 0.90]
+  horizons_years: [1, 3, 5, 10]
+  trading_days_per_year: 252     # converts horizons to daily steps
+  barrier_check: close           # first passage checked on daily closes ("close" only for now)
+
+# --- Investor --------------------------------------------------------------
+investor:
+  initial_wealth: 1.0            # results are scale-free; 1.0 = 100%
+  strategy: buy_and_hold         # equal weights at t0, then weights drift (no rebalancing)
+  withdrawal_rate_annual: 0.0    # placeholder for later extension (fraction of W0 per year)
+  leverage: 1.0                  # placeholder for later extension (1.0 = unlevered)
+
+# --- Portfolios ------------------------------------------------------------
+portfolios:
+  sizes: [1, 3, 5, 10]
+  weighting: equal
+  n_draws: 2000                  # random portfolios per (size, start date)
+  draw_with_replacement: false   # stocks within one portfolio are distinct
+
+# --- Empirical design ------------------------------------------------------
+empirical:
+  rolling_start_frequency: monthly   # first trading day of each month
+  require_full_horizon: true         # a path is used only if all T years of data exist
+                                     # (delisting handling revisited when delisted data is added)
+
+# --- Data ------------------------------------------------------------------
+data:
+  source: yfinance               # loader key; swap for a survivorship-free dataset later
+  universe: nifty500_current     # CURRENT constituents => survivorship bias (see methods.md)
+  universe_url: https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv
+  ticker_suffix: ".NS"
+  benchmark_ticker: "^NSEI"      # Nifty 50, for beta
+  start_date: "2005-01-01"
+  end_date: null                 # null = latest available
+  price_field: adj_close         # split- and dividend-adjusted (total-return proxy)
+  raw_dir: data/raw
+  processed_dir: data/processed
+  reference_dir: data/reference
+
+  # Exclusion rules — every exclusion is logged with its reason, never silent.
+  cleaning:
+    min_history_years: 3.0           # drop stocks with < 3 years of prices
+    max_zero_volume_share: 0.05      # drop if > 5% of trading days have zero volume
+    min_median_traded_value_inr: 1.0e7   # drop if median daily traded value < Rs 1 crore
+    max_ffill_days: 5                # forward-fill price gaps of at most 5 trading days
+    split_jump_threshold: 0.60       # |daily return| > 60% flagged for manual review (not dropped)
+
+# --- Models (Phase 4) ------------------------------------------------------
+models:
+  n_sims: 20000                  # Monte Carlo paths per stock/portfolio per model
+  dt_days: 1                     # daily steps so barrier crossings are not missed
+  estimation_window: full        # parameters estimated on each stock's full cleaned history
+  enabled: [gbm_closed_form, gbm_mc, student_t_mc, garch_mc, merton_mc]
+  student_t:
+    fit: mle                     # degrees of freedom by maximum likelihood
+  garch:
+    p: 1
+    q: 1
+    innovations: normal          # normal | t
+  merton:
+    jump_threshold_sd: 3.0       # returns beyond 3 SD treated as jumps for initial estimates
+    fit: mle
+
+# --- Risk measures (Phase 5) ----------------------------------------------
+risk_measures:
+  var_level: 0.95
+  cvar_level: 0.95
+  return_frequency: daily
+
+# --- Outputs ---------------------------------------------------------------
+outputs:
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+  logs_dir: outputs/logs
+  experimental_log: paper/experimental_log.md
+  figure_formats: [png, pdf]
+  figure_dpi: 300
