@@ -79,6 +79,16 @@ def cmd_compare(args) -> None:
         print(out["corr"])
 
 
+def cmd_paper(args) -> None:
+    from .plots import make_all as figs
+    from .tables import make_all as tabs
+    cfg = load_config(args.config)
+    for f in tabs(cfg):
+        print("table", f)
+    for f in figs(cfg):
+        print("figure", f)
+
+
 def main() -> None:
     import logging
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -94,6 +104,7 @@ def main() -> None:
         func=cmd_empirical)
     sub.add_parser("models", help="Phase 4: model-based P(ruin)").set_defaults(func=cmd_models)
     sub.add_parser("compare", help="Phase 5: comparisons, rankings, diagnostics").set_defaults(func=cmd_compare)
+    sub.add_parser("paper", help="Phase 6: figures (PNG+PDF) and tables (CSV+LaTeX)").set_defaults(func=cmd_paper)
     ps = sub.add_parser("snapshot", help="save dated compressed copy of raw download")
     ps.add_argument("--stamp", default=None, help="YYYYMMDD label (default today)")
     ps.set_defaults(func=cmd_snapshot)

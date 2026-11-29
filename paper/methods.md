@@ -1,6 +1,19 @@
-# Methods (working draft)
+# Methods
 
-Living document; each phase adds its section. Written to be adapted into the paper's methodology. Numbers marked † are produced by code and recorded in `experimental_log.md`.
+Written to be adapted into the paper's methodology section. Numbers marked † are produced by code and recorded in `experimental_log.md`. Never edit them by hand; rerun the pipeline instead.
+
+## 0. Reproducibility
+- **Code:** Python 3.13 package `ruin` (`src/ruin/`). Exact versions are pinned in `requirements.txt`: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0.
+- **Parameters:** every parameter is in `config/config.yaml`. Each run copies the config, git commit and package versions to `outputs/logs/<timestamp>_<stage>/`.
+- **Randomness:** one master seed (20261129). Every random task (portfolio draws, each model × unit simulation) uses its own stream derived from (seed, task name, unit), so results do not depend on run order or the number of parallel workers.
+- **Raw data:** the raw vendor download is committed at `data/snapshots/20261129/`.
+- **Full pipeline:**
+  - `python -m ruin download` (or restore the snapshot);
+  - `clean`, `empirical` and `models`;
+  - `python -m ruin.robustness merton_thr_mc`, `python -m ruin.robustness bootstrap_mc` and `python -m ruin.extended_sizes`;
+  - `compare` and `paper`.
+  The run takes about 1 hour on 4 cores.
+- **Tests:** `pytest` runs 51 tests covering first-passage logic, the GBM closed form (reflection principle, limits, daily-step Monte Carlo agreement), cleaning rules, corporate-action corrections, estimators and the comparison statistics.
 
 ## 1. Data
 
@@ -176,3 +189,62 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
   - All three correlate with 50% ruin at ρ ≈ 0.65–0.73; beta does so at only 0.45–0.56.
   - At the 90% barrier every measure is weak (ρ = 0.12–0.58).
   - Beta places 13 of the 75 highest-ruin stocks (5-year, 50%) in its lowest 40%†.
+
+## 5. Outputs for the paper (Phase 6)
+Regenerate with `python -m ruin paper`.
+- **Figures:** `outputs/figures/`, PNG at 300 dpi plus vector PDF.
+- **Tables:** `outputs/tables/paper/`, CSV plus LaTeX (requires `\usepackage{booktabs,threeparttable}`).
+
+| Output | Shows |
+|---|---|
+| Fig 1 `fig1_pruin_vs_portfolio_size` | Empirical P(ruin) against number of stocks (1–30), one panel per barrier, one line per horizon |
+| Fig 2 `fig2_first_passage_vs_terminal` | First-passage against end-of-horizon probability (1 stock and 10 stocks, 50% barrier) |
+| Fig 3 `fig3_model_vs_empirical` | Empirical P(ruin) with 95% CI against all models, by horizon |
+| Fig 4 `fig4_ratio_by_portfolio_size` | Model ÷ empirical ratio (log scale) against portfolio size |
+| Fig 5 `fig5_spearman_risk_measures` | Spearman ρ of risk measures with P(ruin) (heatmap) |
+| Fig 6 `fig6_diagnostics_dependence` | Variance ratios and average pairwise correlation over time |
+| Fig 7 `fig7_pruin_by_start_year` | P(50% loss within 1 year) by start year |
+| Fig A1 `figA1_universe_over_time` | Stocks with prices and stocks liquidity-eligible per start date |
+| Tab 1 `tab1_data_summary` | Universe, sample, corrections, survivorship |
+| Tab 2 `tab2_empirical_pruin` | Empirical P(ruin) (SE) by barrier × horizon × size, plus terminal |
+| Tab 3 `tab3_model_vs_empirical` | Model ÷ empirical ratios, all models |
+| Tab 4 `tab4_spearman` | Spearman ρ, risk measures against P(ruin) |
+| Tab 5 `tab5_pruin_vs_size` | P(ruin) by 1–30 stocks |
+| Tab 6 `tab6_diagnostics` | Variance ratios, correlations, fitted parameters |
+
+**Figure style:**
+- Categorical colours follow a fixed order per entity, so a model keeps its colour across figures. The palette was validated for colour-vision deficiency (worst adjacent ΔE 11.8).
+- Every series also has a distinct marker, so figures stay legible in grayscale.
+- Horizons use a single-hue light-to-dark ramp.
+- No figure has two y-axes.
+
+## 6. Assumptions and limitations (consolidated)
+1. **Survivorship.** The universe is today's Nifty 500. All 222 compulsory delistings and liquidations (2005–2020) are missing, so empirical P(ruin) is a lower bound, and model underestimation is measured conservatively. Upside statistics are strongly inflated and should only be compared across portfolio sizes.
+2. **Vendor data.** Yahoo prices needed extensive correction (§1.4–1.5): 44 manual corrections, 7,097 stale rows and 4 gap-jump truncations. Corporate actions smaller than 20% were not systematically reviewed.
+3. **Total-return proxy.** Adjusted closes reinvest dividends. Taxes, transaction costs and dividend-timing details are ignored.
+4. **Investor.** Lump sum, equal weights at the start, buy-and-hold, no withdrawals, no leverage. The withdrawal and leverage options exist in the config but are disabled.
+5. **Monitoring.** Ruin is checked on daily closes and only on observed days (gaps longer than 5 days are skipped). Intraday breaches are missed, so the estimates are slightly conservative.
+6. **Calendar.** Horizons use 252 days per year against about 247 actual trading days per year, so "T years" spans about 1.02·T calendar years.
+7. **Demergers.** The ex-date return is set to zero, because the spun-off value is unobserved on that day.
+8. **Liquidity.** Eligibility is point-in-time, with a CPI-deflated ₹1 crore threshold. The 2026 CPI is extrapolated, and the first eligible start date is February 2006.
+9. **Overlap and sample size.** The sample contains about 21/T non-overlapping windows (about 2 for T = 10). Standard errors are HAC, and long-horizon estimates are imprecise. Diversified ruin is dominated by 2007–08 start dates, so a sensitivity analysis excluding them is reported.
+10. **Models.**
+    - Fitting is in-sample on full histories, which favours the models.
+    - Drift is matched across models.
+    - Portfolio models are fitted to daily-rebalanced equal-weight returns, an approximation to buy-and-hold.
+    - Merton by maximum likelihood is weakly identified on daily data, so a rare-crash variant is added.
+    - 2 Student-t fits have df ≤ 2 and 4 GARCH fits have α + β ≥ 1; these are kept as estimated.
+11. **Bootstrap.** The block bootstrap is a diagnostic, not one of the five pre-specified models. Non-synchronous trading inflates portfolio variance ratios to some degree.
+
+## 7. Citation hints for the writing stage (to be verified before citing)
+These are working pointers only. Under the research-paper-orchestra workflow each must be verified against a bibliographic API before it is cited.
+- Reflection principle and first-passage of Brownian motion with drift (standard stochastic-calculus texts).
+- Broadie, Glasserman & Kou (1997), discrete barrier continuity correction.
+- Bollerslev (1986), GARCH.
+- Merton (1976), jump-diffusion.
+- Politis & Romano (1994), stationary bootstrap.
+- Newey & West (1987), HAC standard errors.
+- Lo & MacKinlay (1988, 1990), variance ratios and non-synchronous trading.
+- Literature on survivorship bias in returns (e.g. Brown, Goetzmann, Ibbotson & Ross 1992).
+- Literature on idiosyncratic risk and concentration (e.g. Campbell, Lettau, Malkiel & Xu 2001; Bessembinder 2018 on skewed stock returns).
+- Literature on correlation asymmetry in crises (e.g. Longin & Solnik 2001; Ang & Chen 2002).

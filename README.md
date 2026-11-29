@@ -7,7 +7,15 @@
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 python -m ruin check      # validates config, prints design grid, writes a run snapshot
-pytest                    # unit tests
+python -m ruin download   # Phase 2: NSE reference files + Yahoo prices (or use data/snapshots/)
+python -m ruin clean      # Phase 2: corrections, cleaning, eligibility, survivorship audit
+python -m ruin empirical  # Phase 3: empirical first-passage P(ruin)
+python -m ruin models     # Phase 4: GBM closed form + MC, Student-t, GARCH, Merton (~25 min)
+python -m ruin.robustness merton_thr_mc && python -m ruin.robustness bootstrap_mc
+python -m ruin.extended_sizes
+python -m ruin compare    # Phase 5: ratios, rankings, diagnostics
+python -m ruin paper      # Phase 6: figures (PNG+PDF) and tables (CSV+LaTeX)
+pytest                    # 51 unit tests
 ```
 
 ## Layout
@@ -23,11 +31,14 @@ pytest                    # unit tests
 
 ## Phases
 1. Project setup ✅
-2. Data (Nifty 500 current constituents, yfinance, cleaning, survivorship documentation)
-3. Empirical first-passage P(ruin)
-4. Model-based P(ruin): GBM closed form + MC, Student-t, GARCH(1,1), Merton
-5. Model vs empirical comparison; risk-measure rank correlations
-6. Paper outputs: charts, tables, `methods.md`
+2. Data (Nifty 500 current constituents, yfinance, corrections, survivorship audit) ✅
+3. Empirical first-passage P(ruin) ✅
+4. Model-based P(ruin): GBM closed form + MC, Student-t, GARCH(1,1), Merton ✅
+5. Model vs empirical comparison; risk-measure rank correlations; diagnostics ✅
+6. Paper outputs: figures, tables, `paper/methods.md` ✅
+
+Key documents: `paper/methods.md` (every assumption), `paper/experimental_log.md` (every number),
+`data/reference/corporate_actions_manual.csv` (every manual correction with source).
 
 ## Reproducibility
 One master seed in config; named independent random streams (`ruin.rng.get_rng`). Each run copies the config, git commit and package versions to `outputs/logs/`.
