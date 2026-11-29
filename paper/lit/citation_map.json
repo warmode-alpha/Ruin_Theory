@@ -1091,5 +1091,114 @@
   "cited_by": 3334,
   "cluster": "intro",
   "purpose": "loss aversion / drawdown pain"
+ },
+ "domian2007": {
+  "key": "domian2007",
+  "title": "Diversification in Portfolios of Individual Stocks: 100 Stocks Are Not Enough",
+  "year": 2007,
+  "authors": [
+   "Dale L. Domian",
+   "David A. Louton",
+   "Marie D. Racine"
+  ],
+  "venue": "Financial Review",
+  "volume": "42",
+  "number": "4",
+  "pages": "557--570",
+  "doi": "https://doi.org/10.1111/j.1540-6288.2007.00183.x",
+  "openalex": "https://openalex.org/W3121522575",
+  "match_ratio": 1.0,
+  "abstract": "We examine returns and ending wealth in portfolios selected from 1,000 large U.S. stocks over a 20‐year holding period. Shortfall risk, the possibility of ending wealth being below a target, is a useful metric for long horizon investors and is consistent with the Safety First criterion. Density functions obtained from simulations illustrate that shortfall risk reduction continues as portfolio size is increased, even above 100 stocks. A slightly lower risk can be achieved in small portfolios by diversifying across industries, but a greater reduction is obtained by simply increasing the number of stocks.",
+  "has_abstract": true,
+  "cited_by": 93,
+  "cluster": "diversification",
+  "purpose": "shortfall risk by number of stocks (closest prior on portfolio size)"
+ },
+ "alexeev2012": {
+  "key": "alexeev2012",
+  "title": "Equity Portfolio Diversification: How Many Stocks are Enough? Evidence from Five Developed Markets",
+  "year": 2012,
+  "authors": [
+   "Vitali Alexeev",
+   "Francis Tapon"
+  ],
+  "venue": "SSRN Electronic Journal",
+  "volume": null,
+  "number": null,
+  "pages": "",
+  "doi": "https://doi.org/10.2139/ssrn.2182295",
+  "openalex": "https://openalex.org/W1485510170",
+  "match_ratio": 1.0,
+  "abstract": "Choosing the number of stocks to hold in a portfolio can significantly affect its risk. We use daily observations for traded equity returns in the US, UK, Japan, Canada and Australia from 1975 to 2011 to simulate portfolios and calculate several measures of risk, including heavy tailed. For each measure, we estimate confidence bands to assure a specific reduction in diversifiable risk. The optimal number of stocks is shown to depend on the measure of risk, level of assurance required by investors, the specific stock market, and the changing correlation structure across time.",
+  "has_abstract": true,
+  "cited_by": 28,
+  "cluster": "diversification",
+  "purpose": "portfolio size under tail risk measures"
+ },
+ "fama2018": {
+  "key": "fama2018",
+  "title": "Long-Horizon Returns",
+  "year": 2018,
+  "authors": [
+   "Eugene F. Fama",
+   "Kenneth R. French"
+  ],
+  "venue": "The Review of Asset Pricing Studies",
+  "volume": "8",
+  "number": "2",
+  "pages": "232--252",
+  "doi": "https://doi.org/10.1093/rapstu/ray001",
+  "openalex": "https://openalex.org/W3122079455",
+  "match_ratio": 1.0,
+  "abstract": "We use bootstrap simulations to examine the properties of long-horizon U.S. stock market returns. We document the rate at which continuously compounded market returns converge toward normal distributions as we extend the horizon from 1 month to 30 years, and the rate at which dollar payoffs converge toward lognormal. We also verify that, though largely irrelevant at short horizons, uncertainty about the expected market return has a substantial impact on uncertainty about long-horizon payoffs. Received date May 18, 2017; Accepted date December 26, 2017 By Editor Raman Uppal",
+  "has_abstract": true,
+  "cited_by": 90,
+  "cluster": "intro",
+  "purpose": "bootstrap long-horizon return distributions"
+ },
+ "bessembinder2020": {
+  "key": "bessembinder2020",
+  "title": "Long-Term Shareholder Returns: Evidence from 64,000 Global Stocks",
+  "year": 2020,
+  "authors": [
+   "Hendrik Bessembinder",
+   "Te‐Feng Chen",
+   "Goeun Choi",
+   "K.C. John Wei"
+  ],
+  "venue": "Financial Analysts Journal",
+  "volume": "79",
+  "number": "3",
+  "pages": "33--63",
+  "doi": "https://doi.org/10.1080/0015198x.2023.2188870",
+  "openalex": "https://openalex.org/W4366684917",
+  "match_ratio": 1.0,
+  "abstract": "",
+  "has_abstract": false,
+  "cited_by": 34,
+  "cluster": "intro",
+  "purpose": "global single-stock long-run returns"
+ },
+ "zaimovic2021": {
+  "key": "zaimovic2021",
+  "title": "How Many Stocks Are Sufficient for Equity Portfolio Diversification? A Review of the Literature",
+  "year": 2021,
+  "authors": [
+   "Azra Zaimović",
+   "Adna Omanovic",
+   "Almira Arnaut-Berilo"
+  ],
+  "venue": "Journal of risk and financial management",
+  "volume": "14",
+  "number": "11",
+  "pages": "551--551",
+  "doi": "https://doi.org/10.3390/jrfm14110551",
+  "openalex": "https://openalex.org/W3213095500",
+  "match_ratio": 1.0,
+  "abstract": "Using extensive and comprehensive databases to select a subset of research papers, we aim to critically analyze previous empirical studies to identify certain patterns in determining the optimal number of stocks in well-diversified portfolios in different markets, and to compare how the optimal number of stocks has changed over different periods and how it has been affected by market turmoil such as the Global Financial Crisis (GFC) and the current COVID-19 pandemic. The main methods used are bibliometric analysis and systematic literature review. Evaluating the number of assets which lead to optimal diversification is not an easy task as it is impacted by a huge number of different factors: the way systematic risk is measured, the investment universe (size, asset classes and features of the asset classes), the investor’s characteristics, the change over time of the asset features, the model adopted to measure diversification (i.e., equally weighted versus optimal allocation), the frequency of the data that is being used, together with the time horizon, conditions in the market that the study refers to, etc. Our paper provides additional support for the fact that (1) a generalized optimal number of stocks that constitute a well-diversified portfolio does not exist for whichever market, period or investor. Recent studies further suggest that (2) the size of a well-diversified portfolio is larger today than in the past, (3) this number is lower in emerging markets compared to developed financial markets, (4) the higher the stock correlations with the market, the lower the number of stocks required for a well-diversified portfolio for individual investors, and (5) machine learning methods could potentially improve the investment decision process. Our results could be helpful to private and institutional investors in constructing and managing their portfolios and provide a framework for future research.",
+  "has_abstract": true,
+  "cited_by": 122,
+  "cluster": "diversification",
+  "purpose": "review of portfolio-size literature"
  }
 }
