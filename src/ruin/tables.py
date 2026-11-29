@@ -28,8 +28,8 @@ def to_booktabs(df: pd.DataFrame, caption: str, label: str, notes: str = "", col
     ncol_idx = len(idx)
     col_format = col_format or ("l" * ncol_idx + "r" * df.shape[1])
     head = " & ".join([_esc(n or "") for n in idx] + [_esc(c) for c in df.columns]) + r" \\"
-    size = r"\footnotesize" if df.shape[1] + ncol_idx > 8 else r"\small"
-    lines = [r"\begin{table}[t]", r"\centering", size, r"\setlength{\tabcolsep}{4pt}", r"\begin{threeparttable}",
+    size = r"\footnotesize" if df.shape[1] + ncol_idx >= 8 else r"\small"
+    lines = [r"\begin{table}[t]", r"\centering", size, r"\setlength{\tabcolsep}{%dpt}" % (3 if df.shape[1] + ncol_idx >= 8 else 4), r"\begin{threeparttable}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}", rf"\begin{{tabular}}{{{col_format}}}",
              r"\toprule", head, r"\midrule"]
     prev = None
@@ -168,4 +168,48 @@ def make_all(cfg: Config) -> list[str]:
     made.append(write(df, cfg, "tab6_diagnostics", "Dependence diagnostics and fitted model parameters.",
                       "tab:diag", "VR(q) = Var(q-day log return)/(q Var(daily)); 1 under i.i.d. returns. "
                       "z = (MC $-$ closed form)/MC SE over 4,150 stock-barrier-horizon cells."))
+    # ---- T7 out-of-sample indicator AUC (Phase 7) ---------------------------------
+    a = pd.read_csv(t / "oos_indicator_auc.csv")
+    order = ["SD", "VaR95", "CVaR95", "MaxDD", "CurDD", "Beta", "GBM_P", "NegMom"]
+    names = {"SD": "SD", "VaR95": "VaR95", "CVaR95": "CVaR95", "MaxDD": "Max DD", "CurDD": "Cur. DD",
+             "Beta": "Beta", "GBM_P": "GBM P", "NegMom": "$-$Mom."}
+    a["cell"] = [f"{v:.2f}" for v in a["AUC"]]
+    g = a.pivot_table(index=["barrier_loss", "T"], columns="indicator", values="cell", aggfunc="first")[order]
+    g.columns = [names[c] for c in order]
+    ns = a.groupby(["barrier_loss", "T"])["n_starts"].max()
+    g["Dates"] = ns.astype(int).astype(str)
+    g.index = pd.MultiIndex.from_tuples([(BL[b], f"{T}y") for b, T in g.index], names=["Loss", "Horizon"])
+    made.append(write(g, cfg, "tab7_oos_auc", "Out-of-sample discrimination of ruin by trailing risk indicators (AUC).",
+                      "tab:auc",
+                      "Indicators computed at each start date from the preceding 252 trading days only; outcome = "
+                      "first-passage ruin after the start date. AUC = probability that a subsequently ruined stock "
+                      "has a higher (riskier) indicator than a non-ruined one; 0.5 = no skill. Averaged over start "
+                      "dates with both outcomes (Dates); Newey--West SEs 0.004--0.07 at the 50\\% and 70\\% barriers "
+                      "and 0.008--0.11 at the 90\\% barrier. Max DD and Cur.\\ DD: maximum and current drawdown within the window; "
+                      "$-$Mom.: negative 12-month return; GBM P: GBM first-passage probability from trailing "
+                      "parameters.", col_format="ll" + "r" * 9))
+
+    # ---- T8 exit rules (Phase 7) -----------------------------------------------------
+    e = pd.read_csv(t / "exit_rules.csv")
+    lab = {"hold": "Hold", "fixed_30": "Stop $-$30%", "fixed_50": "Stop $-$50%",
+           "trailing_30": "Trail $-$30%", "trailing_50": "Trail $-$50%"}
+    rows = []
+    for _, r in e.iterrows():
+        rows.append({"Horizon": f"{int(r['T'])}y", "Strategy": lab[r["strategy"]],
+                     "Trig. (%)": "--" if pd.isna(r.get("trigger_rate")) else f"{r['trigger_rate'] * 100:.0f}",
+                     "P(loss$\\geq$90%) (%)": f"{r['ruin90'] * 100:.2f}",
+                     "P(end<0.5) (%)": f"{r['term_lt_half'] * 100:.1f}",
+                     "Median end": f"{r['median_term']:.2f}",
+                     "Regret (%)": "--" if pd.isna(r.get("regret_above_exit")) else f"{r['regret_above_exit'] * 100:.0f}",
+                     "Later $-$90% (%)": "--" if pd.isna(r.get("p_later90_given_trig")) else f"{r['p_later90_given_trig'] * 100:.1f}"})
+    df = pd.DataFrame(rows)
+    df["_o"] = df["Strategy"].map({v: i for i, v in enumerate(lab.values())})
+    df = df.sort_values(["Horizon", "_o"], key=lambda c: c.map(lambda x: int(x[:-1])) if c.name == "Horizon" else c)
+    df = df.drop(columns="_o").set_index(["Horizon", "Strategy"])
+    made.append(write(df, cfg, "tab8_exit_rules", "Exit rules versus buy-and-hold for single stocks.", "tab:exit",
+                      "Hold: buy and hold. Stop: fixed stop-loss below the purchase price. Trail: trailing stop below the running peak. Trig.: share of paths on which the rule fires. P(loss$\\geq$90\\%): probability that wealth ever falls to 10\\% of the initial value or below. P(end$<$0.5): share of paths ending below half the initial value. Median end: median terminal wealth (initial = 1). Regret: share of exited stocks whose price at the horizon exceeds the exit price. Later $-$90\\%: share of triggered paths that subsequently reach the 90\\% barrier. Exit at the first daily close at or below the stop (gaps realised) into cash earning 0\\%. "
+                      ""
+                      "Averages over monthly start dates of the single-stock paths used in Table~\\ref{tab:empirical}. Because failed firms are "
+                      "missing and cash earns nothing, the table overstates the cost of exiting.",
+                      col_format="ll" + "r" * 6))
     return made

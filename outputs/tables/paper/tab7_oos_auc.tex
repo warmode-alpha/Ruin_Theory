@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Out-of-sample discrimination of ruin by trailing risk indicators (AUC).}
+\label{tab:auc}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Loss & Horizon & SD & VaR95 & CVaR95 & Max DD & Cur. DD & Beta & GBM P & $-$Mom. & Dates \\
+\midrule
+50\% & 1y & 0.75 & 0.74 & 0.74 & 0.67 & 0.63 & 0.64 & 0.65 & 0.50 & 205 \\
+ & 3y & 0.72 & 0.73 & 0.72 & 0.70 & 0.65 & 0.69 & 0.63 & 0.57 & 207 \\
+ & 5y & 0.71 & 0.72 & 0.71 & 0.70 & 0.65 & 0.70 & 0.64 & 0.58 & 182 \\
+ & 10y & 0.70 & 0.72 & 0.71 & 0.70 & 0.65 & 0.72 & 0.63 & 0.58 & 121 \\
+\addlinespace
+70\% & 1y & 0.81 & 0.78 & 0.78 & 0.69 & 0.63 & 0.62 & 0.68 & 0.47 & 97 \\
+ & 3y & 0.76 & 0.76 & 0.76 & 0.74 & 0.68 & 0.68 & 0.68 & 0.59 & 182 \\
+ & 5y & 0.73 & 0.72 & 0.72 & 0.71 & 0.65 & 0.71 & 0.65 & 0.58 & 172 \\
+ & 10y & 0.71 & 0.72 & 0.71 & 0.71 & 0.66 & 0.75 & 0.64 & 0.59 & 121 \\
+\addlinespace
+90\% & 1y & 0.90 & 0.81 & 0.74 & 0.82 & 0.81 & 0.64 & 0.86 & 0.66 & 29 \\
+ & 3y & 0.79 & 0.72 & 0.69 & 0.81 & 0.77 & 0.57 & 0.81 & 0.70 & 80 \\
+ & 5y & 0.77 & 0.78 & 0.76 & 0.77 & 0.73 & 0.73 & 0.77 & 0.70 & 142 \\
+ & 10y & 0.73 & 0.76 & 0.73 & 0.70 & 0.65 & 0.73 & 0.64 & 0.59 & 121 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Indicators computed at each start date from the preceding 252 trading days only; outcome = first-passage ruin after the start date. AUC = probability that a subsequently ruined stock has a higher (riskier) indicator than a non-ruined one; 0.5 = no skill. Averaged over start dates with both outcomes (Dates); Newey--West SEs 0.004--0.07 at the 50\% and 70\% barriers and 0.008--0.11 at the 90\% barrier. Max DD and Cur.\ DD: maximum and current drawdown within the window; $-$Mom.: negative 12-month return; GBM P: GBM first-passage probability from trailing parameters.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

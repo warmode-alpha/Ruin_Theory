@@ -294,6 +294,27 @@ def fig_universe(cfg, tdir):
     return save(fig, cfg, "figA1_universe_over_time")
 
 
+def fig_oos_quintiles(cfg, tdir):
+    """P(ruin) by out-of-sample VaR95 quintile, 50% and 70% barriers, by horizon."""
+    q = pd.read_csv(tdir / "oos_indicator_quintiles.csv")
+    q = q[q["indicator"] == "VaR95"]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.4), sharey=False)
+    for ax, b in zip(axes, [0.5, 0.7]):
+        for T in [1, 3, 5, 10]:
+            r = q[(q["barrier_loss"] == b) & (q["T"] == T)].iloc[0]
+            ax.plot(range(1, 6), [r[f"Q{k}"] for k in range(1, 6)], color=SEQ[T], marker="o",
+                    markersize=3.5, label=f"{T}y")
+        ax.set_xticks(range(1, 6), ["Q1\n(lowest)", "Q2", "Q3", "Q4", "Q5\n(highest)"])
+        ax.set_xlabel("Trailing 1-year VaR95 quintile at purchase")
+        ax.set_title(BARRIER_LABEL[b], loc="left")
+        pct(ax)
+        ax.set_ylim(bottom=0)
+    axes[0].set_ylabel("P(ruin) after purchase")
+    axes[1].legend(title="Horizon", loc="upper left", title_fontsize=7)
+    fig.tight_layout()
+    return save(fig, cfg, "fig8_oos_var_quintiles")
+
+
 def make_all(cfg: Config) -> list[str]:
     global SHOW_TITLES
     SHOW_TITLES = bool(cfg.outputs.get("figure_titles", False))
@@ -301,7 +322,7 @@ def make_all(cfg: Config) -> list[str]:
     tdir = PROJECT_ROOT / cfg.outputs["tables_dir"]
     files = []
     for f in [fig_pruin_vs_size, fig_first_passage_vs_terminal, fig_model_vs_empirical, fig_ratio_by_size,
-              fig_spearman, fig_diagnostics, fig_universe]:
+              fig_spearman, fig_diagnostics, fig_universe, fig_oos_quintiles]:
         files += f(cfg, tdir)
     files += fig_by_start_year(cfg)
     return files

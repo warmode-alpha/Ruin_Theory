@@ -3,8 +3,22 @@
   "rounds": [
     {
       "round": 0,
-      "scores": {"originality": 3, "quality": 3, "clarity": 3, "significance": 3, "soundness": 3, "presentation": 3, "contribution": 3, "overall": 6},
-      "strengths": ["first-passage vs terminal contrast is clear and quantified", "data corrections documented and traceable", "drift-matched model comparison isolates distributional assumptions", "mechanism (dependence) tested with variance ratios, correlations and bootstrap"],
+      "scores": {
+        "originality": 3,
+        "quality": 3,
+        "clarity": 3,
+        "significance": 3,
+        "soundness": 3,
+        "presentation": 3,
+        "contribution": 3,
+        "overall": 6
+      },
+      "strengths": [
+        "first-passage vs terminal contrast is clear and quantified",
+        "data corrections documented and traceable",
+        "drift-matched model comparison isolates distributional assumptions",
+        "mechanism (dependence) tested with variance ratios, correlations and bootstrap"
+      ],
       "weaknesses": [
         "W1 Discussion claims diversification keeps 'most of the upside intact' - not shown in the paper and survivorship-biased",
         "W2 'to our knowledge, the first' novelty claim not backed by a systematic search",
@@ -14,22 +28,65 @@
         "W6 bibliography: all-caps titles and lost capitalisation (proper nouns)",
         "W7 several summary ranges in text inconsistent with tables (fixed before review: 24-33%, 67-76%, 0.52-0.68, 36%, 8-90%)"
       ],
-      "questions": ["Is the result sensitive to equal weighting of start dates?", "Why 35% thresholds for vendor-error review?", "Would out-of-sample estimation change the conclusion?", "How large would survivorship correction be?"]
+      "questions": [
+        "Is the result sensitive to equal weighting of start dates?",
+        "Why 35% thresholds for vendor-error review?",
+        "Would out-of-sample estimation change the conclusion?",
+        "How large would survivorship correction be?"
+      ]
     },
     {
       "round": 1,
-      "addressed_weaknesses": ["W1 removed upside claim", "W2 softened to 'not found in prior work on this market'", "W3 rewritten", "W4 added sentence: bootstrap is a diagnostic of mechanism, not a forecasting model", "W5 added CI statements (GBM excludes 1 at 5y/10y halving and all 70% horizons; all parametric portfolio cells upper bound <= 0.72)", "W6 title-case normalisation and case protection in BibTeX", "CI endpoints aligned to source table (0.54-0.90, 0.59-0.97, 0.05-0.45)"],
-      "integrated_answers": ["Weighting: pooled estimator differs by at most 2.1 pp (new robustness paragraph)", "Thresholds: unchanged; documented in Data section and methods.md"],
-      "deferred_to_author": ["Out-of-sample (rolling) estimation of model parameters - new experiment, not run", "Survivorship-free re-estimation (e.g. CMIE Prowess with delisting returns) - requires new data", "Independent (non-self) review before posting"],
-      "scores": {"originality": 3, "quality": 3, "clarity": 3, "significance": 3, "soundness": 4, "presentation": 3, "contribution": 3, "overall": 7},
+      "addressed_weaknesses": [
+        "W1 removed upside claim",
+        "W2 softened to 'not found in prior work on this market'",
+        "W3 rewritten",
+        "W4 added sentence: bootstrap is a diagnostic of mechanism, not a forecasting model",
+        "W5 added CI statements (GBM excludes 1 at 5y/10y halving and all 70% horizons; all parametric portfolio cells upper bound <= 0.72)",
+        "W6 title-case normalisation and case protection in BibTeX",
+        "CI endpoints aligned to source table (0.54-0.90, 0.59-0.97, 0.05-0.45)"
+      ],
+      "integrated_answers": [
+        "Weighting: pooled estimator differs by at most 2.1 pp (new robustness paragraph)",
+        "Thresholds: unchanged; documented in Data section and methods.md"
+      ],
+      "deferred_to_author": [
+        "Out-of-sample (rolling) estimation of model parameters - new experiment, not run",
+        "Survivorship-free re-estimation (e.g. CMIE Prowess with delisting returns) - requires new data",
+        "Independent (non-self) review before posting"
+      ],
+      "scores": {
+        "originality": 3,
+        "quality": 3,
+        "clarity": 3,
+        "significance": 3,
+        "soundness": 4,
+        "presentation": 3,
+        "contribution": 3,
+        "overall": 7
+      },
       "decision": "accepted (overall up, no sub-axis down)"
     },
     {
       "round": 2,
       "review": "No further concrete weaknesses beyond stylistic preferences; no revision made. Loop halted.",
       "decision": "stop"
+    },
+    {
+      "round": 3,
+      "change": "Added Section 6 (Phase 7: out-of-sample indicators, exit rules) with Tables 7-8 and Figure 8. Revised earlier claims that 'no standard measure identifies 90% wipe-outs' and that beta is uniformly poor: the in-sample cross-stock Spearman evidence is compressed by ties at zero, while out-of-sample AUC shows SD/VaR/CVaR discriminate (0.73-0.76 at 90%, 10y) and beta is weak only at short horizons. Abstract rewritten to 195 words.",
+      "decision": "accepted (corrects an inconsistency; no unsupported claims added)"
     }
   ],
-  "build": {"compiler": "pdflatex + bibtex (TeX Live, Debian)", "pages": 22, "errors": 0, "overfull_boxes": 0, "undefined_refs": 0,
-            "citations": {"verified_pool": 52, "cited": 52, "verified_without_abstract": 10}}
+  "build": {
+    "compiler": "pdflatex + bibtex (TeX Live, Debian)",
+    "pages": 26,
+    "errors": 0,
+    "overfull_boxes": 0,
+    "undefined_refs": 0,
+    "citations": {
+      "verified_pool": 57,
+      "cited": 57
+    }
+  }
 }
