@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "geospatial-and-cartographic-visualization": {
+      "source": "openai/plugins",
+      "commit": "981b02c0c44058b595f3b4180002c3ae3c806d40",
+      "sourceType": "github",
+      "skillPath": "plugins/build-web-data-visualization/skills/geospatial-and-cartographic-visualization/SKILL.md",
+      "computedHash": "a7733893b3b867389e74944ff35374b3c10076ad1737bc0cc77c777c79004ab5"
+    }
+  }
+}
