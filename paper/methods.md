@@ -163,3 +163,16 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
 - **Variance ratio:** VR(q) = Var(q-day log return) / (q · Var(daily)), with overlapping q-day sums, for each stock and for an equal-weight daily-rebalanced market portfolio. VR = 1 under i.i.d. daily returns.
   - Caveat: non-synchronous trading of less liquid stocks inflates the portfolio VR (Lo & MacKinlay 1990). The effect on drawdowns is nonetheless real for the investor.
 - **Average pairwise correlation** of daily returns, by calendar month: the mean of the off-diagonal elements, for stocks with at least 15 observations in the month.
+
+### 4.4 Results summary (numbers in `experimental_log.md`)
+- **Single stocks:** all parametric models underestimate empirical P(ruin) by 25–30% at the 50% barrier over 10 years. The GBM ratio is 0.70 (95% CI 0.55–0.90) and Student-t 0.76 (0.59–0.98)†. Deep losses over short horizons are underestimated most: at the 70% barrier within 1 year, GBM is 0.16 (0.06–0.45)†.
+- **Portfolios:** the parametric models capture 1–30% of empirical ruin. For 10 stocks, 50% barrier, 10 years, GBM is 0.09 (0.03–0.30)†. Fat tails, GARCH and both Merton variants change this by only about 0.01–0.03†.
+- **Block bootstrap**, which keeps multi-day dependence, raises the portfolio ratios to 0.26–0.79 at the 50% barrier†. Serial dependence, together with crisis co-movement, is therefore the main missing ingredient.
+  - Variance ratios: 2.2 for the equal-weight market at 1 year versus 1.1 for the median stock†.
+  - Average pairwise correlation: 0.30 during the GFC and 0.34 during Covid, against 0.21 overall†.
+- **Excluding 2007–08 start dates:** single-stock ratios rise to 0.76–0.87, and 10-year portfolio ratios approach or exceed 1. Short-horizon portfolio underestimation remains at 0.17–0.40†. Cells where empirical P is below 0.5% are uninformative because of tiny denominators.
+- **Rankings:**
+  - VaR95, CVaR95 and SD are almost the same ranking (ρ ≈ 0.97 with each other).
+  - All three correlate with 50% ruin at ρ ≈ 0.65–0.73; beta does so at only 0.45–0.56.
+  - At the 90% barrier every measure is weak (ρ = 0.12–0.58).
+  - Beta places 13 of the 75 highest-ruin stocks (5-year, 50%) in its lowest 40%†.
