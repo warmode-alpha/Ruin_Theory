@@ -1,8 +1,9 @@
-"""Phase 2 pipeline: download → clean → audit → save (parquet + CSV reports)."""
+"""Phase 2 pipeline: download -> snapshot -> clean -> eligibility -> audit -> save."""
 from __future__ import annotations
 
 import json
 import logging
+from datetime import date
 
 import pandas as pd
 
@@ -12,6 +13,7 @@ from . import nse_reference as nse
 from . import yfinance_source  # noqa: F401  (registers the source)
 from .base import get_source, validate_prices
 from .clean import clean, clean_benchmark
+from .eligibility import eligibility
 from .survivorship import audit
 
 log = logging.getLogger(__name__)
@@ -29,10 +31,22 @@ def download(cfg: Config) -> None:
     prices.to_parquet(raw_dir / "prices_raw.parquet", index=False)
     src.benchmark().to_parquet(raw_dir / "benchmark_raw.parquet", index=False)
     (raw_dir / "download_failed.json").write_text(json.dumps(failed, indent=1))
+    save_snapshot(cfg)
     log.info("downloaded %d tickers, %d failed", prices["ticker"].nunique(), len(failed))
 
 
-def clean_and_audit(cfg: Config) -> dict:
+def save_snapshot(cfg: Config, stamp: str | None = None) -> None:
+    """Commit-able, compressed, dated copy of the raw download (vendors revise history)."""
+    stamp = stamp or f"{date.today():%Y%m%d}"
+    out = cfg.data.snapshot_dir / stamp
+    out.mkdir(parents=True, exist_ok=True)
+    for name in ["prices_raw", "benchmark_raw"]:
+        pd.read_parquet(cfg.data.raw_dir / f"{name}.parquet").to_parquet(
+            out / f"{name}.parquet", compression="zstd", compression_level=19, index=False)
+    (out / "download_failed.json").write_text((cfg.data.raw_dir / "download_failed.json").read_text())
+
+
+def clean_and_audit(cfg: Config, run_audit: bool = True) -> dict:
     snap = snapshot_run(cfg, "data")
     ref, raw_dir, proc = cfg.data.reference_dir, cfg.data.raw_dir, cfg.data.processed_dir
     proc.mkdir(parents=True, exist_ok=True)
@@ -47,40 +61,69 @@ def clean_and_audit(cfg: Config) -> dict:
                                         res.calendar, cfg)
     bench.to_parquet(proc / "benchmark_clean.parquet")
 
-    res.stock_report.to_csv(ref / "stock_report.csv", index=False)
-    res.stock_report[res.stock_report["status"] != "included"].to_csv(ref / "exclusions.csv", index=False)
-    res.large_moves.to_csv(ref / "large_moves.csv", index=False)
-    res.long_gaps.to_csv(ref / "gaps_long.csv", index=False)
-    res.invalid_prices.to_csv(ref / "invalid_prices.csv", index=False)
-
-    surv = audit(cfg, uni, failed)
-    for k, df in surv.items():
-        df.to_csv(ref / f"survivorship_{k}.csv", index=False)
+    elig, elig_meta = eligibility(res.prices, res.calendar, cfg)
+    elig.to_parquet(proc / "eligibility.parquet", index=False)
 
     rep = res.stock_report
+    rep.to_csv(ref / "stock_report.csv", index=False)
+    rep[rep["status"] != "included"].to_csv(ref / "exclusions.csv", index=False)
+    res.large_moves.to_csv(ref / "large_moves.csv", index=False)
+    res.long_gaps.to_csv(ref / "gaps_long.csv", index=False)
+    res.vendor_fixes.to_csv(ref / "vendor_fixes.csv", index=False)
+    res.manual_log.to_csv(ref / "corporate_actions_applied.csv", index=False)
+    for stale in ["invalid_prices.csv"]:
+        (ref / stale).unlink(missing_ok=True)
+
+    elig_summary = (elig.groupby(elig["start_date"].dt.year)
+                    .agg(n_listed=("ticker", "size"), n_eligible=("eligible", "sum"))
+                    .rename_axis("year"))
+    # average per start date within year
+    per_start = elig.groupby("start_date").agg(listed=("ticker", "size"), eligible=("eligible", "sum"))
+    elig_year = per_start.groupby(per_start.index.year).mean().round(1).rename_axis("year")
+    elig_year.to_csv(ref / "eligibility_by_year.csv")
+    reasons = elig["reason"].value_counts().rename_axis("reason").to_frame("stock_months")
+    del elig_summary
+
+    surv = None
+    if run_audit:
+        surv = audit(cfg, uni, failed)
+        for k, df in surv.items():
+            df.to_csv(ref / f"survivorship_{k}.csv", index=False)
+
     status = rep["status"].value_counts().rename_axis("status").to_frame("n_stocks")
     inc = rep[rep["status"] == "included"]
+    fixes = res.vendor_fixes["rule"].value_counts().to_dict()
     summary = {
         "universe_size": len(uni),
-        "included": len(inc),
-        "calendar_start": str(res.calendar.min().date()),
-        "calendar_end": str(res.calendar.max().date()),
+        "included_static": len(inc),
+        "sample_start": str(res.calendar.min().date()),
+        "sample_end": str(res.calendar.max().date()),
         "n_trading_days": len(res.calendar),
-        "median_history_years_included": float(inc["history_years"].median()),
-        "included_with_10y_history": int((inc["history_years"] >= 10).sum()),
-        "included_full_window": int((inc["first_date"] <= res.calendar.min() + pd.Timedelta(days=10)).sum()),
+        "trading_days_per_calendar_year": round(len(res.calendar) /
+            ((res.calendar.max() - res.calendar.min()).days / 365.25), 1),
+        "median_observed_years_included": round(float(inc["observed_years"].median()), 2),
+        "manual_corrections_applied": int(len(res.manual_log)),
+        "vendor_fix_rows": {k: int(v) for k, v in fixes.items()},
         "ffilled_days_total": int(inc["n_ffilled"].sum()),
         "stocks_with_long_gaps": int((inc["n_long_gaps"] > 0).sum()),
-        "large_moves_flagged": int(len(res.large_moves[res.large_moves["status"] == "included"]))
-                                if len(res.large_moves) else 0,
+        "review_moves_included": int((res.large_moves["status"] == "included").sum())
+                                 if len(res.large_moves) else 0,
         "benchmark_start": str(bench.index.min().date()),
         "benchmark_long_gaps": len(bench_gaps),
+        "rolling_start_dates": int(elig["start_date"].nunique()),
+        "eligible_stock_months": int(elig["eligible"].sum()),
+        **elig_meta,
     }
-    (snap / "data_summary.json").write_text(json.dumps(summary, indent=2))
+    (snap / "data_summary.json").write_text(json.dumps(summary, indent=2, default=str))
 
     elog = ExperimentLog(cfg)
-    elog.section("Data: universe and cleaning",
+    elog.section("Data: universe and cleaning (v2: corrections + point-in-time eligibility)",
                  text="\n".join(f"- {k}: {v}" for k, v in summary.items()), table=status)
-    elog.section("Data: NSE delistings in sample window (survivorship audit)",
-                 table=surv["delisted_by_type"].set_index("delisting_type"))
-    return {"summary": summary, "status": status, "survivorship": surv, "result": res}
+    elog.section("Data: eligibility reasons (stock x start-month)", table=reasons)
+    elog.section("Data: average listed / eligible stocks per start date, by year", table=elig_year,
+                 floatfmt=".1f")
+    if surv is not None:
+        elog.section("Data: NSE delistings in sample window (survivorship audit)",
+                     table=surv["delisted_by_type"].set_index("delisting_type"))
+    return {"summary": summary, "status": status, "reasons": reasons, "elig_year": elig_year,
+            "result": res, "eligibility": elig}

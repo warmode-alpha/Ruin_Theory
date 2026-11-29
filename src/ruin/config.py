@@ -57,11 +57,21 @@ class EmpiricalCfg:
 @dataclass(frozen=True)
 class CleaningCfg:
     min_history_years: float
+    max_ffill_days: int
+    stale_min_days: int
+    spike_threshold: float
+    review_move_threshold: float
+    calendar_min_coverage: float
+
+
+@dataclass(frozen=True)
+class EligibilityCfg:
+    lookback_days: int
+    min_volume_days: int
     max_zero_volume_share: float
     min_median_traded_value_inr: float
-    max_ffill_days: int
-    split_jump_threshold: float
-    calendar_min_coverage: float
+    traded_value_base_year: int
+    cpi_source: str
 
 
 @dataclass(frozen=True)
@@ -72,12 +82,17 @@ class DataCfg:
     ticker_suffix: str
     benchmark_ticker: str
     start_date: str
+    sample_start: str
     end_date: str | None
     price_field: str
     raw_dir: Path
     processed_dir: Path
     reference_dir: Path
+    snapshot_dir: Path
+    corporate_actions_file: Path
+    long_gap_policy: str
     cleaning: CleaningCfg
+    eligibility: EligibilityCfg
 
 
 @dataclass(frozen=True)
@@ -118,20 +133,27 @@ def _validate(cfg: Config) -> None:
         )
 
 
+def _typed(cls, values: dict):
+    """Build a dataclass, casting each value to its annotated type.
+
+    (PyYAML reads e.g. ``1.0e7`` as a string, so we never trust YAML typing.)
+    """
+    casts = {"int": int, "float": float, "str": str, "bool": bool}
+    return cls(**{f.name: casts[f.type](values[f.name]) for f in fields(cls)})
+
+
 def load_config(path: str | Path | None = None) -> Config:
     """Load and validate the YAML config. Relative paths resolve to the project root."""
     path = Path(path) if path else DEFAULT_CONFIG
     raw = yaml.safe_load(path.read_text())
 
     d = raw["data"]
+    paths = {"raw_dir", "processed_dir", "reference_dir", "snapshot_dir", "corporate_actions_file"}
     data = DataCfg(
-        **{k: v for k, v in d.items() if k not in {"cleaning", "raw_dir", "processed_dir", "reference_dir"}},
-        raw_dir=PROJECT_ROOT / d["raw_dir"],
-        processed_dir=PROJECT_ROOT / d["processed_dir"],
-        reference_dir=PROJECT_ROOT / d["reference_dir"],
-        cleaning=CleaningCfg(**{f.name: f.type == "int" and int(d["cleaning"][f.name])
-                                or float(d["cleaning"][f.name])
-                                for f in fields(CleaningCfg)}),
+        **{k: v for k, v in d.items() if k not in paths | {"cleaning", "eligibility"}},
+        **{k: PROJECT_ROOT / d[k] for k in paths},
+        cleaning=_typed(CleaningCfg, d["cleaning"]),
+        eligibility=_typed(EligibilityCfg, d["eligibility"]),
     )
     r = raw["ruin"]
     p = raw["portfolios"]

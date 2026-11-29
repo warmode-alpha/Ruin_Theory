@@ -9,3 +9,4 @@ data/processed/*
 !data/**/.gitkeep
 outputs/logs/*
 !outputs/logs/.gitkeep
+!data/snapshots/

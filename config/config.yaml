@@ -42,21 +42,38 @@ data:
   universe_url: https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv
   ticker_suffix: ".NS"
   benchmark_ticker: "^NSEI"      # Nifty 50, for beta
-  start_date: "2005-01-01"
+  start_date: "2005-01-01"       # download start
+  sample_start: "2005-08-01"     # analysis start: vendor data before Aug-2005 has widespread
+                                 # scaling errors (see methods.md 1.6)
   end_date: null                 # null = latest available
   price_field: adj_close         # split- and dividend-adjusted (total-return proxy)
   raw_dir: data/raw
   processed_dir: data/processed
   reference_dir: data/reference
+  snapshot_dir: data/snapshots   # dated, committed copy of each raw download
+  corporate_actions_file: data/reference/corporate_actions_manual.csv
 
-  # Exclusion rules — every exclusion is logged with its reason, never silent.
+  # Static rules (per stock) and vendor-error rules — every action is logged.
   cleaning:
-    min_history_years: 3.0           # drop stocks with < 3 years of prices
-    max_zero_volume_share: 0.05      # drop if > 5% of trading days have zero volume
-    min_median_traded_value_inr: 10000000  # drop if median daily traded value < Rs 1 crore
-    max_ffill_days: 5                # forward-fill price gaps of at most 5 trading days
-    split_jump_threshold: 0.60       # |daily return| > 60% flagged for manual review (not dropped)
-    calendar_min_coverage: 0.20      # a date is an NSE trading day if >= 20% of stocks alive then have a price
+    min_history_years: 3.0           # exclude if < 3 years of OBSERVED prices (x 252 days)
+    max_ffill_days: 5                # forward-fill gaps of at most 5 trading days
+    stale_min_days: 5                # >= 5 days zero volume + unchanged price => vendor stale, set missing
+    spike_threshold: 0.35            # one-day |move| > 35% that fully reverses next day => vendor error
+    review_move_threshold: 0.35      # remaining |daily move| > 35% listed for review (not altered)
+    calendar_min_coverage: 0.20      # a date is an NSE trading day if >= 20% of live stocks have a price
+
+  # Point-in-time eligibility, evaluated at each rolling start date (no look-ahead).
+  eligibility:
+    lookback_days: 252               # trailing window
+    min_volume_days: 126             # need >= 126 days with known volume in window, else ineligible
+    max_zero_volume_share: 0.05      # share of no-trade days among days with known volume
+    min_median_traded_value_inr: 10000000   # Rs 1 crore in base-year rupees
+    traded_value_base_year: 2026     # threshold expressed in this year's rupees, deflated by CPI
+    cpi_source: worldbank_FP.CPI.TOTL  # India CPI (annual, 2010=100); latest missing year extrapolated
+
+  # Long data gaps (> max_ffill_days) stay missing. Ruin is checked only on observed days;
+  # wealth after a gap is computed from the next observed price (Phase 3).
+  long_gap_policy: barrier_on_observed_days
 
 # --- Models (Phase 4) ------------------------------------------------------
 models:

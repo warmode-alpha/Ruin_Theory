@@ -38,10 +38,17 @@ def cmd_download(args) -> None:
 
 def cmd_clean(args) -> None:
     from .data.pipeline import clean_and_audit
-    out = clean_and_audit(load_config(args.config))
+    out = clean_and_audit(load_config(args.config), run_audit=not args.skip_audit)
     for k, v in out["summary"].items():
         print(f"{k:32s} {v}")
     print(out["status"].to_string())
+    print(out["reasons"].to_string())
+    print(out["elig_year"].to_string())
+
+
+def cmd_snapshot(args) -> None:
+    from .data.pipeline import save_snapshot
+    save_snapshot(load_config(args.config), args.stamp)
 
 
 def main() -> None:
@@ -52,7 +59,12 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check").set_defaults(func=cmd_check)
     sub.add_parser("download", help="Phase 2: fetch universe + prices").set_defaults(func=cmd_download)
-    sub.add_parser("clean", help="Phase 2: clean, apply exclusions, survivorship audit").set_defaults(func=cmd_clean)
+    pc = sub.add_parser("clean", help="Phase 2: clean, corrections, eligibility, survivorship audit")
+    pc.add_argument("--skip-audit", action="store_true", help="skip the (slow) delisted-ticker probe")
+    pc.set_defaults(func=cmd_clean)
+    ps = sub.add_parser("snapshot", help="save dated compressed copy of raw download")
+    ps.add_argument("--stamp", default=None, help="YYYYMMDD label (default today)")
+    ps.set_defaults(func=cmd_snapshot)
     args = ap.parse_args()
     args.func(args)
 
