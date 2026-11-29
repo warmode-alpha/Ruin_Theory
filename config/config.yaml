@@ -81,16 +81,21 @@ models:
   n_sims_portfolio: 20000        # MC paths per portfolio-level run per model
   dt_days: 1                     # daily steps so barrier crossings are not missed
   estimation_window: full        # parameters estimated on each stock's full cleaned history
+  drift: match_sample_mean       # all models share the sample mean daily log return (isolates shape)
   enabled: [gbm_closed_form, gbm_mc, student_t_mc, garch_mc, merton_mc]
   student_t:
     fit: mle                     # degrees of freedom by maximum likelihood
+  portfolio_fits_per_size: 100  # random portfolios per size (3,5,10) for model-based P(ruin)
+  n_workers: 4                   # parallel processes (results independent of this: per-task seeds)
   garch:
     p: 1
     q: 1
     innovations: normal          # normal | t
+    burn_in: 500                 # days simulated before t=0 so start volatility is stationary
   merton:
     jump_threshold_sd: 3.0       # returns beyond 3 SD treated as jumps for initial estimates
     fit: mle
+    max_jumps_per_day: 5         # Poisson mixture truncation in the likelihood
 
 # --- Risk measures (Phase 5) ----------------------------------------------
 risk_measures:

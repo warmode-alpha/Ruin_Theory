@@ -59,6 +59,15 @@ def cmd_empirical(args) -> None:
         print(summ.to_string(index=False))
 
 
+def cmd_models(args) -> None:
+    from .model_pipeline import main as run_models, ALL_MODELS
+    import pandas as pd
+    agg = run_models(load_config(args.config))
+    grid = agg.pivot_table(index=["barrier_loss", "T", "n"], columns="model", values="p_model")[ALL_MODELS]
+    with pd.option_context("display.width", 220, "display.max_rows", 200):
+        print((grid * 100).round(2).to_string())
+
+
 def main() -> None:
     import logging
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -72,6 +81,7 @@ def main() -> None:
     pc.set_defaults(func=cmd_clean)
     sub.add_parser("empirical", help="Phase 3: empirical first-passage P(ruin)").set_defaults(
         func=cmd_empirical)
+    sub.add_parser("models", help="Phase 4: model-based P(ruin)").set_defaults(func=cmd_models)
     ps = sub.add_parser("snapshot", help="save dated compressed copy of raw download")
     ps.add_argument("--stamp", default=None, help="YYYYMMDD label (default today)")
     ps.set_defaults(func=cmd_snapshot)

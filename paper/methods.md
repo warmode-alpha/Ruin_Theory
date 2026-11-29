@@ -99,3 +99,30 @@ The 20–35% second pass verified as genuine: MPHASIS 2011 (results), Ruchi Soya
 ### 2.4 Robustness
 - **Global financial crisis:** a sensitivity table excludes start dates in 2007–2008. Diversified-portfolio ruin is concentrated in GFC start dates. Single-stock ruin is spread across all start years.
 - **Interpretation:** all estimates are lower bounds because of survivorship (§1.7).
+
+## 3. Model-based probability of ruin (Phase 4)
+
+### 3.1 Data for estimation
+Each stock's model is fitted to its full cleaned history of daily log returns r_t = ln(P_t/P_{t−1}). Only returns between adjacent observed (not forward-filled) trading days are used, so multi-day returns across gaps are excluded. This is **in-sample** estimation on the same data used for the empirical estimate. It gives the models every advantage, so any underestimation we find is conservative.
+
+### 3.2 Models
+All five are standard in the literature. One trading day is one time step.
+1. **GBM, closed form.** r_t ~ i.i.d. N(ν, σ²), with ν̂ the sample mean and σ̂ the sample SD of daily log returns. With a = ln b, continuous-monitoring first passage over H days has the reflection-principle formula P = Φ((a − νH)/(σ√H)) + e^{2νa/σ²} Φ((a + νH)/(σ√H)). We also report the Broadie–Glasserman–Kou daily-monitoring correction, which replaces a with a − 0.5826·σ√Δt, Δt = 1 day.
+2. **GBM, Monte Carlo.** The same model simulated with daily steps. It should match the corrected closed form; this is the implementation check (§3.4).
+3. **Student-t.** r_t = m + s·T_ν with i.i.d. Student-t innovations, fitted by maximum likelihood: fat tails, no volatility clustering.
+4. **GARCH(1,1).** r_t = μ + σ_t z_t with σ_t² = ω + α ε²_{t−1} + β σ²_{t−1} and normal z_t, fitted by quasi-maximum likelihood (`arch` 9.0). Each path starts from the sample variance and runs 500 burn-in days, so the starting volatility state is drawn from the model's stationary distribution. This matches the empirical design, which averages over calm and turbulent start dates.
+5. **Merton jump-diffusion.** r_t = m + s z_t + Σ_{k≤N_t} J_k, with N_t ~ Poisson(λ) and J_k ~ N(μ_J, s_J²). Fitted by maximum likelihood of the Poisson mixture density, truncated at 5 jumps per day. The optimiser starts from a 3-SD threshold split.
+
+### 3.3 Drift matching
+Different estimators imply different mean log returns. GARCH QMLE downweights high-variance days, and the Student-t location is a robust centre. Over multi-year horizons the drift dominates first-passage probabilities, so unmatched drifts would confound "distribution shape" with "estimated mean". For YESBANK, unmatched GARCH gave a 10-year P(ruin at 50%) of 28%, against 67% for GBM. We therefore set every model's expected daily log return to the sample mean ν̂: Student-t location = ν̂, GARCH μ = ν̂, Merton m = ν̂ − λμ_J. Each model's own scale, tail, clustering and jump parameters are left as fitted. The fitted locations are stored for reference.
+
+### 3.4 Simulation and precision
+- **Paths:** 5,000 per stock per model and 20,000 per portfolio per model. Each path is 2,520 daily steps, and every horizon is read from the same paths. Each (model, unit) uses its own random stream from the master seed.
+- **Monte Carlo SE:** √(p(1−p)/N), so at most 0.71 percentage points per stock.
+
+### 3.5 Portfolios
+For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a random empirical start date, then n distinct stocks eligible on that date. The models are fitted to the portfolio's own daily return series, as a risk manager would model portfolio P&L. That series is log(1 + mean of member simple returns) on days when every member has a return. This is an equal-weight, daily-rebalanced approximation to the buy-and-hold portfolio.
+
+### 3.6 Aggregation for comparison with the empirical estimate
+- **Size 1:** for each start date s, average the model P(ruin) of the stocks in the empirical population E(s, T), then average over start dates. The weights are identical to the empirical estimator, so any difference comes from the model, not from the mix of stocks.
+- **Sizes 3, 5, 10:** the mean over the 100 fitted portfolios.
