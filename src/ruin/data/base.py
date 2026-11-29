@@ -40,8 +40,8 @@ class PriceSource(ABC):
         """Return the investable universe in UNIVERSE_COLUMNS format."""
 
     @abstractmethod
-    def prices(self, tickers: list[str]) -> pd.DataFrame:
-        """Return daily prices in PRICE_COLUMNS format."""
+    def prices(self, tickers: list[str]) -> tuple[pd.DataFrame, list[str]]:
+        """Return (daily prices in PRICE_COLUMNS format, tickers that returned no data)."""
 
     @abstractmethod
     def benchmark(self) -> pd.DataFrame:

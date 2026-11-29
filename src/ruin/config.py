@@ -6,7 +6,7 @@ mid-run, and (c) every module reads settings from one place.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, fields
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +61,7 @@ class CleaningCfg:
     min_median_traded_value_inr: float
     max_ffill_days: int
     split_jump_threshold: float
+    calendar_min_coverage: float
 
 
 @dataclass(frozen=True)
@@ -128,7 +129,9 @@ def load_config(path: str | Path | None = None) -> Config:
         raw_dir=PROJECT_ROOT / d["raw_dir"],
         processed_dir=PROJECT_ROOT / d["processed_dir"],
         reference_dir=PROJECT_ROOT / d["reference_dir"],
-        cleaning=CleaningCfg(**d["cleaning"]),
+        cleaning=CleaningCfg(**{f.name: f.type == "int" and int(d["cleaning"][f.name])
+                                or float(d["cleaning"][f.name])
+                                for f in fields(CleaningCfg)}),
     )
     r = raw["ruin"]
     p = raw["portfolios"]

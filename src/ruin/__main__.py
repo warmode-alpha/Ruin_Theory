@@ -1,7 +1,9 @@
 """Command-line entry point: ``python -m ruin <command>``.
 
 Commands
-  check   validate config, print the design grid, write a run snapshot (Phase 1 smoke test)
+  check     validate config, print the design grid, write a run snapshot
+  download  fetch NSE reference files + Yahoo prices into data/raw
+  clean     clean prices, apply exclusion rules, survivorship audit -> data/processed
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ def cmd_check(args) -> None:
     print("horizons (years -> daily steps):",
           ", ".join(f"{h}y->{r.horizon_days(h)}d" for h in r.horizons_years))
     print(f"portfolio sizes: {cfg.portfolios.sizes}  draws/start-date: {cfg.portfolios.n_draws}")
-    print(f"MC sims: {cfg.models['n_sims']}  models: {cfg.models['enabled']}")
+    print(f"MC sims: stock {cfg.models['n_sims_stock']}, portfolio {cfg.models['n_sims_portfolio']}  models: {cfg.models['enabled']}")
     print(f"data source: {cfg.data.source}  universe: {cfg.data.universe}")
     n_cells = len(r.barrier_losses) * len(r.horizons_years) * len(cfg.portfolios.sizes)
     print(f"design grid: {n_cells} cells (barrier x horizon x size)")
@@ -29,11 +31,28 @@ def cmd_check(args) -> None:
     print(f"snapshot: {out}")
 
 
+def cmd_download(args) -> None:
+    from .data.pipeline import download
+    download(load_config(args.config))
+
+
+def cmd_clean(args) -> None:
+    from .data.pipeline import clean_and_audit
+    out = clean_and_audit(load_config(args.config))
+    for k, v in out["summary"].items():
+        print(f"{k:32s} {v}")
+    print(out["status"].to_string())
+
+
 def main() -> None:
+    import logging
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     ap = argparse.ArgumentParser(prog="ruin")
     ap.add_argument("--config", default=None, help="path to config.yaml")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("check").set_defaults(func=cmd_check)
+    sub.add_parser("download", help="Phase 2: fetch universe + prices").set_defaults(func=cmd_download)
+    sub.add_parser("clean", help="Phase 2: clean, apply exclusions, survivorship audit").set_defaults(func=cmd_clean)
     args = ap.parse_args()
     args.func(args)
 

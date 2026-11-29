@@ -53,13 +53,15 @@ data:
   cleaning:
     min_history_years: 3.0           # drop stocks with < 3 years of prices
     max_zero_volume_share: 0.05      # drop if > 5% of trading days have zero volume
-    min_median_traded_value_inr: 1.0e7   # drop if median daily traded value < Rs 1 crore
+    min_median_traded_value_inr: 10000000  # drop if median daily traded value < Rs 1 crore
     max_ffill_days: 5                # forward-fill price gaps of at most 5 trading days
     split_jump_threshold: 0.60       # |daily return| > 60% flagged for manual review (not dropped)
+    calendar_min_coverage: 0.20      # a date is an NSE trading day if >= 20% of stocks alive then have a price
 
 # --- Models (Phase 4) ------------------------------------------------------
 models:
-  n_sims: 20000                  # Monte Carlo paths per stock/portfolio per model
+  n_sims_stock: 5000             # MC paths per individual stock per model (SE <= 0.71 pp)
+  n_sims_portfolio: 20000        # MC paths per portfolio-level run per model
   dt_days: 1                     # daily steps so barrier crossings are not missed
   estimation_window: full        # parameters estimated on each stock's full cleaned history
   enabled: [gbm_closed_form, gbm_mc, student_t_mc, garch_mc, merton_mc]

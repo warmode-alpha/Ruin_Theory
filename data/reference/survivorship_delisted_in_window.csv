@@ -1,0 +1,301 @@
+ticker,name,delisted_date,delisting_type,vendor_has_data
+INDGYPSUM,India Gypsum Ltd,2005-01-12,Voluntary Delisting,False
+HINDSPG,Hindoostan Spinning and Weaving Mills Ltd,2005-04-05,Voluntary Delisting,False
+GFL,Godrej Foods Limited,2005-04-19,Voluntary Delisting,False
+ABGHEAVY,ABG Heavy Industries Ltd,2005-07-21,Voluntary Delisting,False
+WIMCOLTD,Wimco Limited,2005-12-14,Voluntary Delisting,False
+POLYCHEM,Polychem Ltd,2005-12-27,Voluntary Delisting,False
+DATTMEDI,Datt Mediproducts Limited,2006-01-23,Voluntary Delisting,False
+FSS,Flextronics Software Systems Limited,2006-02-10,Voluntary Delisting,False
+INTEGENT,Integrated Enterprises (India) Limited,2006-05-29,Voluntary Delisting,False
+ADITYAINTL,Aditya International Ltd.,2007-02-12,Voluntary Delisting,False
+EICHER,Eicher Limited,2007-03-13,Voluntary Delisting,False
+YOKOGAWA,Yokogawa India Limited,2007-05-10,Voluntary Delisting,False
+WARTSILA,Wartsila India Ltd,2007-06-19,Voluntary Delisting,False
+OENCONNECT,FCI OEN Connectors Limited,2007-09-17,Voluntary Delisting,False
+PAVCI,Panasonic AVC Networks India Co. Limited.,2007-12-14,Voluntary Delisting,False
+ESTL,Essar Steel Limited,2007-12-24,Voluntary Delisting,False
+IGS,iGate Global Solutions Limited,2008-02-04,Voluntary Delisting,False
+BOSCHCHASY,Bosch Chassis Systems India Ltd.,2008-11-07,Voluntary Delisting,False
+PENTACOMMU,Pentasoft Technologies Limited,2009-01-09,Voluntary Delisting,False
+PENTSFWARE,Pentamedia Graphics Limited,2009-01-09,Voluntary Delisting,False
+MALCO,The Madras Aluminium Co Ltd,2009-06-19,Voluntary Delisting,False
+LOTTEINDIA,Lotte India Corporation Limited,2009-07-31,Voluntary Delisting,False
+MATRIXLABS,Matrix Laboratories Limited,2009-08-21,Voluntary Delisting,False
+PEARLGLOBL,Pearl Global Ltd,2009-08-21,Voluntary Delisting,False
+SIGROUPIND,SI Group - India Limited,2009-09-23,Voluntary Delisting,False
+PHILCORP,PHIL Corporation Limited,2010-02-09,Voluntary Delisting,False
+MICRO,Micro Inks Limited,2010-04-13,Voluntary Delisting,False
+HINVDIR,HSBC InvestDirect (India) Limited,2010-07-15,Voluntary Delisting,False
+BINANICEM,Binani Cement Limited,2011-05-30,Voluntary Delisting,False
+UTVSOF,UTV Software Communications Limited,2012-03-16,Voluntary Delisting,False
+CAROLINFO,Carol Info Services Limited,2012-03-19,Voluntary Delisting,False
+NIRMA,Nirma Limited,2012-03-28,Voluntary Delisting,False
+ALFALAVAL,Alfa Laval (India) Limited,2012-04-19,Voluntary Delisting,False
+SHPRE,Shree Precoated Steels Limited,2012-05-10,Voluntary Delisting,False
+PATNI,Patni Computer Systems Limited,2012-05-28,Voluntary Delisting,False
+CHEMPLAST,Chemplast Sanmar Limited,2012-06-25,Voluntary Delisting,False
+BATLIBOI,Batliboi Limited,2012-06-28,Voluntary Delisting,True
+CHETTINAD,Chettinad Cement Corporation Limited,2013-06-07,Voluntary Delisting,False
+FKONCO,Fresenius Kabi Oncology Limited,2014-01-10,Voluntary Delisting,False
+RBN,Reliance Broadcast Network Limited,2014-03-28,Voluntary Delisting,False
+RELMEDIA,Reliance MediaWorks Limited,2014-05-06,Voluntary Delisting,False
+JDORGOCHEM,JD Orgochem Limited,2014-07-18,Voluntary Delisting,False
+PIRGLASS,Piramal Glass Limited,2014-07-28,Voluntary Delisting,False
+NOVOPANIND,Novopan Industries Limited,2014-11-10,Voluntary Delisting,False
+MANJUSHREE,Manjushree Technopack Limited,2015-03-24,Voluntary Delisting,False
+WINSOMEDJ,Winsome Diamonds and Jewellery Limited,2015-03-31,Voluntary Delisting,False
+GSLNOVA,GSL Nova Petrochemicals Limited,2015-04-22,Voluntary Delisting,False
+ESSARPORTS,Essar Ports Limited,2015-12-31,Voluntary Delisting,False
+ESSAROIL,Essar Oil Limited,2016-02-17,Voluntary Delisting,False
+BIRLACOT,Birla Cotsyn (India) Limited,2016-03-16,Voluntary Delisting,False
+ZENITHCOMP,Zenith Computers Limited,2016-03-18,Voluntary Delisting,False
+GUJSTATFIN,Gujarat State Financial Corporation,2016-03-18,Voluntary Delisting,False
+NOVAIRNSTL,Nova Iron & Steel Ltd,2016-07-04,Voluntary Delisting,False
+CHEMOXCHEM,Chemox Chemical Industries Limited,2016-08-31,Delisting - Liquidation,False
+GANAPATEXP,Ganapati Exports Limited,2016-08-31,Delisting - Liquidation,False
+HINDALLOYS,Hamco Mining & Smelting Limited,2016-08-31,Delisting - Liquidation,False
+MANSUKHIND,Mansukh Industries Limited,2016-08-31,Delisting - Liquidation,False
+MARDIACHEM,Mardia Chemicals Limited,2016-08-31,Delisting - Liquidation,False
+MARDIASTL,Mardia Steel Limited,2016-08-31,Delisting - Liquidation,False
+MOOLEXPORT,Moolchand Exports Limited,2016-08-31,Delisting - Liquidation,False
+MOTOROL,Motorol (I) Limited,2016-08-31,Delisting - Liquidation,False
+PALPEUGEOT,Pal Peugeot Limited,2016-08-31,Delisting - Liquidation,False
+PONNIORISA,Ponni Sugars (Orissa) Limited,2016-08-31,Delisting - Liquidation,False
+PRUDENTCM,Prudential Capital Markets Limited,2016-08-31,Delisting - Liquidation,False
+SIVIND,SIV Industries Limited,2016-08-31,Delisting - Liquidation,False
+SMZSCHEM,SMZS Chemicals Limited,2016-08-31,Delisting - Liquidation,False
+VIBRANTINV,Vibrant  Investment and Properties Limited,2016-08-31,Delisting - Liquidation,False
+ALPICFIN,Alpic Finance Limited,2016-09-12,Delisting - Liquidation,False
+ARIHANTCOT,Arihant Cotsyn Limited,2016-09-12,Delisting - Liquidation,False
+BHUPENIND,BIL Industries Limited,2016-09-12,Delisting - Liquidation,False
+BPLREFRIG,B S Refrigerators Limited,2016-09-12,Delisting - Liquidation,False
+BPLSANTECH,BST Limited,2016-09-12,Delisting - Liquidation,False
+CEATFIN,CFL Capital Financial Services Limited,2016-09-12,Delisting - Liquidation,False
+COMPUDYNE,Compudyne Winosystems Limited,2016-09-12,Delisting - Liquidation,False
+CYBERSPACE,Cyberspace Limited,2016-09-12,Delisting - Liquidation,False
+DRIND,DR Softech & Industries Limited,2016-09-12,Delisting - Liquidation,False
+DSJFINCORP,DSJ Finance Corporation Limited,2016-09-12,Delisting - Liquidation,False
+ENKTEXFOOD,Enkay Texofood Industries Limited,2016-09-12,Delisting - Liquidation,False
+HANILERA,Hanil Era Textiles Limited,2016-09-12,Delisting - Liquidation,False
+PATHEJAFOR,Patheja Forgings & Auto Parts Manufacturers Limited,2016-09-12,Delisting - Liquidation,False
+PSTL,Pyramid Saimira Theatre Limited,2016-09-12,Delisting - Liquidation,False
+SNOWCEMIND,Snowcem India Limited (SIL Business Enterprises Limited),2016-09-12,Delisting - Liquidation,False
+SOUNDCRAFT,Soundcraft Industries Limited,2016-09-12,Delisting - Liquidation,False
+SQUAREDBIO,Origin Agrostar Limited,2016-09-12,Delisting - Liquidation,False
+VINCARDS,Vintage Cards & Creations Limited,2016-09-12,Delisting - Liquidation,False
+WOPOLIN,Wopolin Plastics Limited,2016-09-12,Delisting - Liquidation,False
+BENTOLCHEM,Chemox�Laboratories Limited,2016-11-22,Compulsory Delisting,False
+CEPHAMILK,Cepham�Milk�Specialities�Limited,2016-11-22,Compulsory Delisting,False
+DAMANIACM,Damania�Capital Markets Limited,2016-11-22,Compulsory Delisting,False
+DARTLTD,Dataline�and Research Technologies Limited,2016-11-22,Compulsory Delisting,False
+GRAPCOGRAN,Grapco�Industries Limited,2016-11-22,Compulsory Delisting,False
+HMGIND,HMG Industries Limited,2016-11-22,Compulsory Delisting,False
+MANDUIND,Mandu�Industries Limited,2016-11-22,Compulsory Delisting,False
+NOVASTEEL,Nova Steel India Limited,2016-11-22,Compulsory Delisting,False
+RAJINPIPE,Rajinder�Pipes Limited,2016-11-22,Compulsory Delisting,False
+RAJINSTEEL,Rajinder�Steels Limited,2016-11-22,Compulsory Delisting,False
+RUPANGIMPX,Rupangi Impex Limited,2016-11-22,Compulsory Delisting,False
+SANDERIND,Sanderson Industries Limited,2016-11-22,Compulsory Delisting,False
+SUNSTARLUB,Sunstar�Lubricants Limited,2016-11-22,Compulsory Delisting,False
+ZENGLOBAL,Zen Global Finance Limited,2016-11-22,Compulsory Delisting,False
+ARIHANTRED,Arihant Threads Limited,2017-02-07,Compulsory Delisting,False
+KAMPERCONC,Kamper Concast Limited,2017-02-07,Compulsory Delisting,False
+KRISHNAENG,Krishna Engineering Works Limited,2017-02-07,Compulsory Delisting,False
+APOWERTOOL,Consortex Karl Doelitzsch (India) Limited,2017-03-24,Compulsory Delisting,False
+ARIHANTIND,Arihant Industries Limited,2017-03-24,Compulsory Delisting,False
+BHORIND,Bhor Industries Limited,2017-03-24,Compulsory Delisting,False
+BLUEBIRD,Blue Bird (India) Limited,2017-03-24,Delisting - Liquidation,False
+BPLENGG,BPL Engineering Limited,2017-03-24,Delisting - Liquidation,False
+CAUVERSOFT,Cauvery Software Engineering Systems Limited,2017-03-24,Compulsory Delisting,False
+CDRMEDICAL,CDR Medical Industries Limited,2017-03-24,Compulsory Delisting,False
+COMPUTECH,Computech International Limited,2017-03-24,Compulsory Delisting,False
+COREPARENT,Core Healthcare Limited,2017-03-24,Compulsory Delisting,False
+EIDERTELE,Eider Infotech Limited,2017-03-24,Compulsory Delisting,False
+ETPCORP,ETP Corporation Limited,2017-03-24,Compulsory Delisting,False
+EUROSOFTAL,European Software Alliances Limited,2017-03-24,Compulsory Delisting,False
+GUJCYPROM,Gujarat Cypromet Limited,2017-03-24,Compulsory Delisting,False
+HARYANSHET,Haryana Sheet Glass Limited,2017-03-24,Compulsory Delisting,False
+HITECHIJEW,Hitechi Jewellery Industries Limited,2017-03-24,Compulsory Delisting,False
+ITIL,Information Technologies India Limited,2017-03-24,Compulsory Delisting,False
+KMF,KMF Limited,2017-03-24,Compulsory Delisting,False
+LANESEDA,Lan Eseda Industries Limited,2017-03-24,Compulsory Delisting,False
+MBIND,MB Industries Limited,2017-03-24,Compulsory Delisting,False
+NOVAELEMAG,Nova Electro Magnetics Limited,2017-03-24,Compulsory Delisting,False
+PANCHMACEM,Panchmahal Cement Company Limited,2017-03-24,Compulsory Delisting,False
+PATWIDECOM,Patel's Widecom (India) Limited,2017-03-24,Compulsory Delisting,False
+RINKIPETRO,Motorol Enterprises Limited,2017-03-24,Compulsory Delisting,False
+ROOFITIND,Roofit Industries Limited,2017-03-24,Compulsory Delisting,False
+SCINTSOFT,Scintilla Software Technology Limited,2017-03-24,Compulsory Delisting,False
+SHRVINDPPR,Shree Vindhya Paper Mills Limited,2017-03-24,Compulsory Delisting,False
+SMFINANC,S M Finance Limited,2017-03-24,Compulsory Delisting,False
+SOMANICEM,Somani Cement Company Limited,2017-03-24,Compulsory Delisting,False
+SQRDSFWARE,DSQ Software Limited,2017-03-24,Compulsory Delisting,False
+STEELTUBES,Steel Tubes of India Limited,2017-03-24,Compulsory Delisting,False
+SUNEARTH,Sun Earth Ceramics Limited,2017-03-24,Compulsory Delisting,False
+SYNTHCHEM,Synthetics & Chemicals Limited,2017-03-24,Compulsory Delisting,False
+TELEDATAGL,Teledata Informatics Limited,2017-03-24,Compulsory Delisting,False
+VISHALEXPO,Vishal Exports Overseas Limited,2017-03-24,Compulsory Delisting,False
+VISIONLTD,Vision Organics Limited,2017-03-24,Compulsory Delisting,False
+WELLWININD,Wellwin Industry Limited,2017-03-24,Compulsory Delisting,False
+XEDDTELCOM,Xedd Telecom Limited,2017-03-24,Compulsory Delisting,False
+SANGHIPOLY,Sanghi Polyesters Limited,2017-03-24,Delisting - Liquidation,False
+ANKURDRUGS,Ankur Drugs and Pharma Limited,2017-05-12,Delisting - Liquidation,False
+ASHCONIUL,Ashco Niulab Industries Limited,2017-05-12,Delisting - Liquidation,False
+CORAL-HUB,Coral Hub Limited,2017-05-12,Compulsory Delisting,False
+CREWBOS,Crew B.O.S. Products Limited,2017-05-12,Delisting - Liquidation,False
+DCHL,Deccan Chronicle Holdings Limited,2017-05-12,Compulsory Delisting,False
+DHANUS,Dhanus Technologies Limited,2017-05-12,Delisting - Liquidation,False
+EVINIX,Evinix Accessories Limited (currently known as Evinix Industries Limited),2017-05-12,Compulsory Delisting,False
+IOLN,IOL Netcom Limited,2017-05-12,Delisting - Liquidation,False
+KOUTONS,Koutons Retail India Limited,2017-05-12,Delisting - Liquidation,False
+NUCHEM,Nuchem Limited,2017-05-12,Compulsory Delisting,False
+PAREKHPLAT,Parekh Platinum Limited,2017-05-12,Compulsory Delisting,False
+PASUPATI,Pasupati Fabrics Limited,2017-05-12,Compulsory Delisting,False
+POLARIND,Polar Industries Limited,2017-05-12,Compulsory Delisting,False
+SPANCO,Spanco Limited,2017-05-12,Compulsory Delisting,False
+TAKSHEEL,Taksheel Solutions Limited,2017-05-12,Compulsory Delisting,False
+TELEDATAIT,Teledata Technology Solutions Limited,2017-05-12,Delisting - Liquidation,False
+TELEMARINE,Teledata Marine Solutions Limited,2017-05-12,Delisting - Liquidation,False
+VIKASHMET,Vikash Metal & Power Limited,2017-05-12,Compulsory Delisting,False
+KRISNAFILA,Krishna Filament Limited ,2017-05-02,Voluntary Delisting,False
+AMTL,Advance Metering Technology Limited,2017-05-02,Voluntary Delisting,False
+SRGINFOTEC,SRG Infotec (India) Limited,2017-06-30,Voluntary Delisting,False
+HOCL,Hindustan Organic Chemicals Limited,2017-08-24,Voluntary Delisting,False
+ARAVALIIND,Aravali Industries Limited,2017-09-15,Compulsory Delisting,False
+GROWTECHNO,Growth Techno Projects Limited,2017-09-15,Compulsory Delisting,False
+NAMASTEXP,Namaste Exports Limited,2017-09-15,Compulsory Delisting,False
+NEPCAGRO,NEPC Agro Foods Limited,2017-09-15,Compulsory Delisting,False
+NEPCTEX,NEPC Textiles Limited,2017-09-15,Compulsory Delisting,False
+ORGINFO,ORG Informatics Limited,2017-09-15,Compulsory Delisting,False
+SB&TINTL,SB&T International Limited,2017-09-15,Compulsory Delisting,False
+PADMALAYAT,Padmalaya Telefilms Limited,2017-09-25,Voluntary Delisting,False
+PEPL,Pearl Engineering Polymers Limited,2018-02-26,Compulsory Delisting,False
+ISPATPROF,Ispat Profile (I) Limited ,2018-02-26,Delisting - Liquidation,False
+MAARSOFTW,Maars Software International Limited,2018-03-26,Compulsory Delisting,False
+EMTEXIND,Emtex Industries ( India ) Limited,2018-03-26,Compulsory Delisting,False
+KLGSYSTEL,KLG Systel Limited,2018-04-24,Compulsory Delisting,False
+BPLSANUTIL,B S Appliances Limited ,2018-05-22,Compulsory Delisting,False
+SAITELE,Sai Television Limited ,2018-05-22,Compulsory Delisting,False
+KSOILS,K S Oil Limited ,2018-05-22,Compulsory Delisting,False
+AGRODUTCH,Agro Dutch Industries Limited,2018-05-30,Compulsory Delisting,False
+BROADCAST,Broadcast Initiatives Limited,2018-05-30,Compulsory Delisting,False
+CRESTANI,Crest Animation Studios Limited,2018-05-30,Compulsory Delisting,False
+KOPDRUGS,KDL Biotech Limited,2018-05-30,Compulsory Delisting,False
+KEMROCK,Kemrock Industries and Exports Limited,2018-05-30,Compulsory Delisting,False
+KFA,Kingfisher Airlines Limited,2018-05-30,Compulsory Delisting,False
+LUMAXAUTO,Lumax Automotive Systems Limited,2018-05-30,Compulsory Delisting,False
+NCOPPER,Nissan Copper Limited,2018-05-30,Compulsory Delisting,False
+PLETHICO,Plethico Pharmaceuticals Limited,2018-05-30,Compulsory Delisting,False
+SHRIASTER,Shri Aster Silicates Limited,2018-05-30,Compulsory Delisting,False
+SURYAPHARM,Surya Pharmaceuticals Limited,2018-05-30,Compulsory Delisting,False
+BRANDHOUSE,Brandhouse Retails Limited,2018-05-30,Delisting - Liquidation,False
+ELDERPHARM,Elder Pharmaceuticals Limited,2018-05-30,Delisting - Liquidation,False
+FIRSTLEASE,First Leasing Company India Limited,2018-05-30,Delisting - Liquidation,False
+GLODYNE,Glodyne Technoserve Limited,2018-05-30,Delisting - Liquidation,False
+HELIOSMATH,Helios and Matheson Information Technology Limited,2018-05-30,Delisting - Liquidation,False
+TULIP,Tulip Telecom Limited,2018-05-30,Delisting - Liquidation,False
+VARUN,Varun Industries Limited,2018-05-30,Delisting - Liquidation,False
+AQUA,Aqua Logistics Limited,2018-07-02,Delisting - Liquidation,False
+ASIANELEC,Asian Electronics Limited,2018-07-02,Delisting - Liquidation,False
+BIRLAPOWER,Birla Power Solutions Limited,2018-07-02,Delisting - Liquidation,False
+CLASSIC,Classic Diamonds (India) Limited,2018-07-02,Delisting - Liquidation,False
+CLUTCHAUTO,Clutch Auto Limited,2018-07-02,Delisting - Liquidation,False
+COREEDUTEC,Core Education & Technologies Limited,2018-07-02,Delisting - Liquidation,False
+DRDATSONS,Dr. Datson's Labs Limited,2018-07-02,Delisting - Liquidation,False
+EDSERV,Edserv Softsystems Limited,2018-07-02,Delisting - Liquidation,False
+EVERONN,Everonn Education Limited,2018-07-02,Delisting - Liquidation,False
+GLORY,Glory Polyfilms Limited,2018-07-02,Delisting - Liquidation,False
+GTOFFSHORE,GOL Offshore Limited,2018-07-02,Delisting - Liquidation,False
+INNOIND,Innoventive Industries Limited,2018-07-02,Delisting - Liquidation,False
+JCTEL,JCT Electronics Limited,2018-07-02,Delisting - Liquidation,False
+LLOYDFIN,Lloyds Finance Limited,2018-07-02,Delisting - Liquidation,False
+MICROTECH,Micro Technologies (India) Limited,2018-07-02,Delisting - Liquidation,False
+PARAPRINT,Paramount Printpackaging Limited,2018-07-02,Delisting - Liquidation,False
+SHREEASHTA,Shree Ashtavinayak Cine Vision Limited,2018-07-02,Delisting - Liquidation,False
+SVOGL,SVOGL Oil Gas & Energy Limited,2018-07-02,Delisting - Liquidation,False
+TIMBOR,Timbor Home Limited,2018-07-02,Delisting - Liquidation,False
+TRICOM,Tricom India Limited,2018-07-02,Delisting - Liquidation,False
+TWILITAKA,Twilight Litaka Pharma Limited,2018-07-02,Delisting - Liquidation,False
+UBENGG,UB Engineering Limited,2018-07-02,Delisting - Liquidation,False
+ZENITHINFO,Zenith Infotech Limited,2018-07-02,Delisting - Liquidation,False
+POLARIS,Polaris Consulting & Services Limited,2018-08-01,Voluntary Delisting,False
+ACROPETAL,Acropetal Technologies Limited,2018-08-08,Compulsory Delisting,False
+AFTEK,Aftek Limited,2018-08-08,Compulsory Delisting,False
+ARVINDREM,Arvind Remedies Limited,2018-08-08,Compulsory Delisting,False
+CMAHENDRA,C Mahendra Exports Limited,2018-08-08,Compulsory Delisting,False
+ERAINFRA,Era Infra Engineering Limited,2018-08-08,Compulsory Delisting,False
+GEINDSYS,Gei Industrial Systems Limited,2018-08-08,Compulsory Delisting,False
+HINDEVELOP,Hindustan Development Corporation Limited,2018-08-08,Compulsory Delisting,False
+KNDENGTECH,KND Engineering Technologies Limited,2018-08-08,Compulsory Delisting,False
+MURLIIND,Murli Industries Limited,2018-08-08,Compulsory Delisting,False
+NEPCMICON,NEPC India Limited,2018-08-08,Compulsory Delisting,False
+NRC,NRC Limited,2018-08-08,Compulsory Delisting,False
+ORBITCORP,Orbit Corporation Limited,2018-08-08,Compulsory Delisting,False
+PARAL,Parekh Aluminex Limited,2018-08-08,Compulsory Delisting,False
+SGJHL,Shree Ganesh Jewellery House (I) Limited,2018-08-08,Compulsory Delisting,False
+SHRENUJ,Shrenuj & Company Limited,2018-08-08,Compulsory Delisting,False
+SPECTACLE,Spectacle Ventures Ltd,2018-08-08,Compulsory Delisting,False
+SUPERFORGE,Super Forgings & Steels Limited,2018-08-08,Compulsory Delisting,False
+SURYAJYOTI,Suryajyoti Spinning Mills Limited,2018-08-08,Compulsory Delisting,False
+TECPRO,Tecpro Systems Limited,2018-08-08,Compulsory Delisting,False
+VATSMUSC,Vatsa Music Limited,2018-08-08,Compulsory Delisting,False
+OMNITECH,Omnitech Infosolutions Limited,2018-08-08,Delisting - Liquidation,False
+KARUNACAB,Karuna Cables Limited,2018-08-08,Voluntary Delisting,False
+CRANESSOFT,Cranes Software International Limited,2018-08-08,Voluntary Delisting,False
+DECOLIGHT,Decolight Ceramics Limited,2018-09-11,Delisting - Liquidation,False
+DUNCANSLTD,Duncans Industries Limited,2018-09-11,Compulsory Delisting,False
+GEODESIC,Geodesic Limited,2018-09-11,Delisting - Liquidation,False
+MALWACOTT,Malwa Cotton Spg. Mills Limited,2018-09-11,Compulsory Delisting,False
+NET4,Net 4 India Limited,2018-09-11,Compulsory Delisting,False
+NETVISTAIT,Netvista Information Technology Ltd,2018-09-11,Compulsory Delisting,False
+PRITHVI,Prithvi Information Solutions Limited,2018-09-11,Compulsory Delisting,False
+REIAGROLTD,Rei Agro Limited,2018-09-11,Delisting - Liquidation,False
+REISIXTEN,REI Six Ten Retail Limited,2018-09-11,Compulsory Delisting,False
+SOFTTECHGR,Software Technology Group International Limited,2018-09-11,Compulsory Delisting,False
+SUDAR,Sudar Industries Limited,2018-09-11,Compulsory Delisting,False
+UBHOLDINGS,United Breweries (Holdings) Limited,2018-09-11,Delisting - Liquidation,False
+VATSALTD,Vatsa Corporations Ltd,2018-09-11,Compulsory Delisting,False
+VKSPL,VKS Projects Limited,2018-09-11,Compulsory Delisting,False
+AICHAMP,AI Champdany Industries Limited,2018-10-17,Voluntary Delisting,False
+ELECTROSL,ELECTROSTEEL STEELS LIMITED,2018-12-20,Voluntary Delisting,False
+INFINITE,Infinite Computer Solutions (India) Limited,2018-12-21,Voluntary Delisting,False
+VITALCOMM,Vital Communications Limited,2018-12-27,Compulsory Delisting,False
+JENSONICOL,Jenson & Nicholson (lndia) Limited ,2019-02-13,Delisting - Liquidation,False
+INDUSFILA,Indus Fila Limited,2019-02-20,Compulsory Delisting,False
+SIRPAPER,The Sirpur Paper Mills Limited,2019-03-19,Voluntary Delisting,False
+SALORAINTL,Salora International Limited,2019-04-25,Voluntary Delisting,False
+ECEIND,ECE Industries Limited,2019-05-17,Voluntary Delisting,False
+RAMGOPOLY,Ramgopal Polytex Limited,2019-07-25,Voluntary Delisting,False
+KITPLYIND,Kitply Industries Limited ,2019-08-20,Voluntary Delisting,False
+ELAND,E-Land Apparel Limited,2019-10-01,Voluntary Delisting,False
+AMAR,Amar Remedies Limited,2019-10-17,Delisting - Liquidation,False
+SUPREMETEX,Supreme Tex Mart Limited,2019-10-17,Delisting - Liquidation,False
+SAMTEL,Samtel Color Limited,2019-10-17,Delisting - Liquidation,False
+HINDDORROL,Hindustan Dorr-Oliver Limited,2019-10-17,Delisting - Liquidation,False
+SERVALL,Servalakshmi Paper Limited,2019-10-17,Delisting - Liquidation,False
+LML,LML Limited,2019-10-17,Delisting - Liquidation,False
+HANUNG,Hanung Toys and Textiles Limited,2019-10-17,Delisting - Liquidation,False
+MOSERBAER,Moser-Baer (I) Limited,2019-10-17,Delisting - Liquidation,False
+LITL,Lanco Infratech Limited,2019-10-17,Delisting - Liquidation,False
+NITESHEST,NEL Holdings Limited,2019-11-07,Voluntary Delisting,False
+KESARENT,Kesar Enterprises Limited,2020-01-07,Voluntary Delisting,False
+KTIL,Kesar Terminals & Infrastructure Limited,2020-01-07,Voluntary Delisting,False
+ASSAMCO,Assam Company India Limited,2020-01-20,Voluntary Delisting,False
+RAJASPETRO,Rajasthan Petro Synthetics Limited,2020-02-13,Voluntary Delisting,False
+ENTEGRA,Entegra Limited,2020-03-02,Compulsory Delisting,False
+ABGSHIP,ABG Shipyard Limited,2020-03-02,Delisting - Liquidation,False
+GEMINI,Gemini Communication Limited,2020-03-02,Delisting - Liquidation,False
+SHILPI,Shilpi Cable Technologies Limited,2020-03-02,Delisting - Liquidation,False
+SURANAIND,Surana Industries Limited,2020-03-02,Delisting - Liquidation,False
+TODAYS,Todays Writing Instruments Limited,2020-03-02,Delisting - Liquidation,False
+USHERAGRO,Usher Agro Limited,2020-03-02,Delisting - Liquidation,False
+PRASGLOFIN,Silicon Valley Infotech Limited,2020-03-17,Voluntary Delisting,False
+FIRSTWIN,First Winner Industries Limited,2020-07-10,Compulsory Delisting,False
+PANORAMUNI,Panoramic Universal Limited,2020-07-10,Compulsory Delisting,False
+FARMAXIND,Farmax India Limited,2020-07-10,Compulsory Delisting,False
+ANGIND,ANG Industries Limited,2020-07-10,Delisting - Liquidation,False
+NICCO,Nicco Corporation Limited,2020-07-10,Delisting - Liquidation,False
+RASOYPR,Rasoya Proteins Limited,2020-07-10,Delisting - Liquidation,False
+EDL,Empee Distilleries Limited,2020-07-24,Voluntary Delisting,False
+HEXAWARE,Hexaware Technologies Limited,2020-11-09,Voluntary Delisting,False

@@ -1,0 +1,315 @@
+ticker,name,listing_date
+MRPL,Mangalore Refinery & Petrochemicals Ltd.,2005-01-07
+JSWSTEEL,JSW Steel Ltd.,2005-03-23
+JPPOWER,Jaiprakash Power Ventures Ltd.,2005-04-18
+GABRIEL,Gabriel India Ltd.,2005-04-20
+IIFL,IIFL Finance Ltd.,2005-05-17
+WELCORP,Welspun Corp Ltd.,2005-05-24
+GRANULES,Granules India Ltd.,2005-06-20
+YESBANK,Yes Bank Ltd.,2005-07-12
+SUZLON,Suzlon Energy Ltd.,2005-10-19
+AIAENG,AIA Engineering Ltd.,2005-12-14
+PVRINOX,PVR INOX Ltd.,2006-01-04
+BALKRISIND,Balkrishna Industries Ltd.,2006-01-27
+KEC,Kec International Ltd.,2006-03-10
+JKCEMENT,J.K. Cement Ltd.,2006-03-14
+M&MFIN,Mahindra & Mahindra Financial Services Ltd.,2006-03-17
+KEI,KEI Industries Ltd.,2006-03-23
+SOLARINDS,Solar Industries India Ltd.,2006-04-03
+GALLANTT,Gallantt Ispat Ltd.,2006-04-04
+SUNTV,Sun TV Network Ltd.,2006-04-24
+GPIL,Godawari Power & Ispat Ltd.,2006-04-25
+PFOCUS,Prime Focus Ltd.,2006-06-20
+EMAMILTD,Emami Ltd.,2006-08-03
+GMRAIRPORT,GMR Airports Ltd.,2006-08-21
+TECHM,Tech Mahindra Ltd.,2006-08-28
+ACE,Action Construction Equipment Ltd.,2006-09-26
+ANANTRAJ,Anant Raj Ltd.,2006-09-27
+ELECON,Elecon Engineering Co. Ltd.,2006-09-29
+JMFINANCIL,JM Financial Ltd.,2006-10-10
+HINDZINC,Hindustan Zinc Ltd.,2006-11-21
+NAUKRI,Info Edge (India) Ltd.,2006-11-21
+GESHIP,Great Eastern Shipping Co. Ltd.,2006-11-27
+TORNTPOWER,Torrent Power Ltd.,2006-11-28
+LTFOODS,LT Foods Ltd.,2006-12-18
+SOBHA,Sobha Ltd.,2006-12-20
+HBLENGINE,HBL Engineering Ltd.,2007-01-04
+UNOMINDA,UNO Minda Ltd.,2007-02-02
+TIMKEN,Timken India Ltd.,2007-02-06
+REDINGTON,Redington Ltd.,2007-02-15
+FSL,Firstsource Solutions Ltd.,2007-02-22
+PFC,Power Finance Corporation Ltd.,2007-02-23
+INDIANB,Indian Bank,2007-03-01
+HSCL,Himadri Speciality Chemical Ltd.,2007-03-02
+IDEA,Vodafone Idea Ltd.,2007-03-09
+PAGEIND,Page Industries Ltd.,2007-03-16
+JKTYRE,JK Tyre & Industries Ltd.,2007-03-19
+ASTRAL,Astral Ltd.,2007-03-20
+PHOENIXLTD,Phoenix Mills Ltd.,2007-04-23
+FORTIS,Fortis Healthcare Ltd.,2007-05-09
+NAVINFLUOR,Navin Fluorine International Ltd.,2007-06-01
+DLF,DLF Ltd.,2007-07-05
+CENTRALBK,Central Bank of India,2007-08-21
+KPRMILL,K.P.R. Mill Ltd.,2007-08-28
+CIEINDIA,CIE Automotive India Ltd.,2007-08-30
+MOTILALOFS,Motilal Oswal Financial Services Ltd.,2007-09-11
+POWERGRID,Power Grid Corporation of India Ltd.,2007-10-05
+ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,2007-11-27
+COLPAL,Colgate Palmolive (India) Ltd.,2007-12-17
+TARIL,Transformers And Rectifiers (India) Ltd.,2007-12-28
+ECLERX,eClerx Services Ltd.,2007-12-31
+BRIGADE,Brigade Enterprises Ltd.,2007-12-31
+CEATLTD,Ceat Ltd.,2008-02-01
+RPOWER,Reliance Power Ltd.,2008-02-11
+IRB,IRB Infrastructure Developers Ltd.,2008-02-25
+NMDC,NMDC Ltd.,2008-03-03
+RECLTD,REC Ltd.,2008-03-12
+TITAGARH,Titagarh Rail Systems Ltd.,2008-04-21
+BAJAJFINSV,Bajaj Finserv Ltd.,2008-05-26
+BAJAJ-AUTO,Bajaj Auto Ltd.,2008-05-26
+GVT&D,GE Vernova T&D India Ltd.,2008-06-30
+UBL,United Breweries Ltd.,2008-07-28
+ZFCVINDIA,ZF Commercial Vehicle Control Systems India Ltd.,2008-10-01
+NEULANDLAB,Neuland Laboratories Ltd.,2008-10-13
+ADANIPOWER,Adani Power Ltd.,2009-08-20
+NHPC,NHPC Ltd.,2009-09-01
+OIL,Oil India Ltd.,2009-09-30
+ZYDUSWELL,Zydus Wellness Ltd.,2009-11-13
+SARDAEN,Sarda Energy and Minerals Ltd.,2009-12-03
+JSWENERGY,JSW Energy Ltd.,2010-01-04
+GODREJPROP,Godrej Properties Ltd.,2010-01-05
+ABBOTINDIA,Abbott India Ltd.,2010-01-08
+JUBLFOOD,Jubilant Foodworks Ltd.,2010-02-08
+THANGAMAYL,Thangamayil Jewellery Ltd.,2010-02-19
+WHIRLPOOL,Whirlpool of India Ltd.,2010-04-06
+PERSISTENT,Persistent Systems Ltd.,2010-04-06
+KIRLOSBROS,Kirloskar Brothers Ltd.,2010-04-20
+SJVN,SJVN Ltd.,2010-05-20
+HINDCOPPER,Hindustan Copper Ltd.,2010-09-15
+DEEPAKNTR,Deepak Nitrite Ltd.,2010-09-29
+JWL,Jupiter Wagons Ltd.,2010-10-18
+OBEROIRLTY,Oberoi Realty Ltd.,2010-10-20
+PRESTIGE,Prestige Estates Projects Ltd.,2010-10-27
+CGCL,Capri Global Capital Ltd.,2010-10-29
+COALINDIA,Coal India Ltd.,2010-11-04
+GRAVITA,Gravita India Ltd.,2010-11-16
+KIRLOSENG,Kirloskar Oil Eng Ltd.,2010-12-24
+HFCL,HFCL Ltd.,2011-03-09
+MUTHOOTFIN,Muthoot Finance Ltd.,2011-05-06
+PIIND,PI Industries Ltd.,2011-06-15
+LTF,L&T Finance Ltd.,2011-08-12
+TDPOWERSYS,TD Power Systems Ltd.,2011-09-08
+PGEL,PG Electroplast Ltd.,2011-09-26
+TRITURBINE,Triveni Turbine Ltd.,2011-10-28
+POLYMED,Poly Medicure Ltd.,2011-12-07
+APLAPOLLO,APL Apollo Tubes Ltd.,2011-12-14
+MCX,Multi Commodity Exchange of India Ltd.,2012-03-09
+RHIM,RHI MAGNESITA INDIA LTD.,2012-03-12
+SCHNEIDER,Schneider Electric Infrastructure Ltd.,2012-03-20
+MMTC,MMTC Ltd.,2012-04-09
+NBCC,NBCC (India) Ltd.,2012-04-12
+SWANCORP,Swan Corp Ltd.,2012-05-29
+INDUSTOWER,Indus Towers Ltd.,2012-12-28
+SAMMAANCAP,Sammaan Capital Ltd.,2013-07-23
+CASTROLIND,Castrol India Ltd.,2014-03-14
+CAPLIPOINT,Caplin Point Laboratories Ltd.,2014-06-23
+MINDACORP,Minda Corporation Ltd.,2014-10-16
+MANAPPURAM,Manappuram Finance Ltd.,2014-12-01
+INTELLECT,Intellect Design Arena Ltd.,2014-12-18
+ZENTEC,Zen Technologies Ltd.,2015-03-30
+INOXWIND,Inox Wind Ltd.,2015-04-09
+AVANTIFEED,Avanti Feeds Ltd.,2015-04-15
+PRIVISCL,Privi Speciality Chemicals Ltd.,2015-05-08
+ADANIENSOL,Adani Energy Solutions Ltd.,2015-07-31
+SYNGENE,Syngene International Ltd.,2015-08-11
+IDFCFIRSTB,IDFC First Bank Ltd.,2015-11-06
+INDIGO,InterGlobe Aviation Ltd.,2015-11-10
+ALKEM,Alkem Laboratories Ltd.,2015-12-23
+LALPATHLAB,Dr. Lal Path Labs Ltd.,2015-12-23
+NH,Narayana Hrudayalaya Ltd.,2016-01-06
+CROMPTON,Crompton Greaves Consumer Electricals Ltd.,2016-05-13
+SHRIPISTON,SPR Auto Technologies Ltd.,2016-06-02
+BLS,BLS International Services Ltd.,2016-06-14
+MGL,Mahanagar Gas Ltd.,2016-07-01
+LTM,LTM Ltd.,2016-07-21
+RBLBANK,RBL Bank Ltd.,2016-08-31
+CUPID,Cupid Ltd.,2016-09-16
+LTTS,L&T Technology Services Ltd.,2016-09-23
+ICICILIFE,ICICI Life Insurance Ltd.,2016-09-29
+ENDURANCE,Endurance Technologies Ltd.,2016-10-19
+PNBHOUSING,PNB Housing Finance Ltd.,2016-11-07
+VBL,Varun Beverages Ltd.,2016-11-08
+LAURUSLABS,Laurus Labs Ltd.,2016-12-19
+BSE,BSE Ltd.,2017-02-03
+DMART,Avenue Supermarts Ltd.,2017-03-21
+HUDCO,Housing & Urban Development Corporation Ltd.,2017-05-19
+TEJASNET,Tejas Networks Ltd.,2017-06-27
+CDSL,Central Depository Services (India) Ltd.,2017-06-30
+AUBANK,AU Small Finance Bank Ltd.,2017-07-10
+COCHINSHIP,Cochin Shipyard Ltd.,2017-08-11
+ABCAPITAL,Aditya Birla Capital Ltd.,2017-09-01
+DIXON,Dixon Technologies (India) Ltd.,2017-09-18
+CHOLAHLDNG,Cholamandalam Financial Holdings Ltd.,2017-09-25
+ICICIGI,ICICI Lombard General Insurance Company Ltd.,2017-09-27
+SBILIFE,SBI Life Insurance Company Ltd.,2017-10-03
+IEX,Indian Energy Exchange Ltd.,2017-10-23
+GICRE,General Insurance Corporation of India,2017-10-25
+TIINDIA,Tube Investments of India Ltd.,2017-11-02
+NAM-INDIA,Nippon Life India Asset Management Ltd.,2017-11-06
+NIACL,The New India Assurance Company Ltd.,2017-11-13
+HDFCLIFE,HDFC Life Insurance Company Ltd.,2017-11-17
+AMBER,Amber Enterprises India Ltd.,2018-01-30
+ASTERDM,Aster DM Quality Care Ltd.,2018-02-26
+BDL,Bharat Dynamics Ltd.,2018-03-23
+BANDHANBNK,Bandhan Bank Ltd.,2018-03-27
+HAL,Hindustan Aeronautics Ltd.,2018-03-28
+LEMONTREE,Lemon Tree Hotels Ltd.,2018-04-09
+ADANIGREEN,Adani Green Energy Ltd.,2018-06-18
+RITES,RITES Ltd.,2018-07-02
+HDFCAMC,HDFC Asset Management Company Ltd.,2018-08-06
+CREDITACC,CreditAccess Grameen Ltd.,2018-08-23
+IRCON,IRCON International Ltd.,2018-09-28
+AAVAS,Aavas Financiers Ltd.,2018-10-08
+GRSE,Garden Reach Shipbuilders & Engineers Ltd.,2018-10-10
+ATGL,Adani Total Gas Ltd.,2018-11-05
+TECHNOE,Techno Electric & Engineering Company Ltd.,2018-12-04
+DALBHARAT,Dalmia Bharat Ltd.,2019-01-22
+RVNL,Rail Vikas Nigam Ltd.,2019-04-11
+POLYCAB,Polycab India Ltd.,2019-04-16
+KPITTECH,KPIT Technologies Ltd.,2019-04-22
+INDIAMART,Indiamart Intermesh Ltd.,2019-07-04
+AFFLE,Affle 3i Ltd.,2019-08-08
+360ONE,360 ONE WAM Ltd.,2019-09-19
+IRCTC,Indian Railway Catering And Tourism Corporation Ltd.,2019-10-14
+FLUOROCHEM,Gujarat Fluorochemicals Ltd.,2019-10-16
+PATANJALI,Patanjali Foods Ltd.,2020-01-24
+SUMICHEM,Sumitomo Chemical India Ltd.,2020-01-27
+COHANCE,Cohance Lifesciences Ltd.,2020-03-09
+SBICARD,SBI Cards and Payment Services Ltd.,2020-03-16
+POWERINDIA,Hitachi Energy India Ltd.,2020-03-30
+MAXHEALTH,Max Healthcare Institute Ltd.,2020-08-21
+ANGELONE,Angel One Ltd.,2020-10-05
+UTIAMC,UTI Asset Management Company Ltd.,2020-10-12
+MAZDOCK,Mazagoan Dock Shipbuilders Ltd.,2020-10-12
+GLAND,Gland Pharma Ltd.,2020-11-20
+IRFC,Indian Railway Finance Corporation Ltd.,2021-01-29
+HOMEFIRST,Home First Finance Company India Ltd.,2021-02-03
+RAILTEL,Railtel Corporation Of India Ltd.,2021-02-26
+MTARTECH,MTAR Technologies Ltd.,2021-03-15
+JUBLINGREA,Jubilant Ingrevia Ltd.,2021-03-19
+ANURAS,Anupam Rasayan India Ltd.,2021-03-24
+CRAFTSMAN,Craftsman Automation Ltd.,2021-03-25
+KALYANKJIL,Kalyan Jewellers India Ltd.,2021-03-26
+LODHA,Lodha Developers Ltd.,2021-04-19
+CAMS,Computer Age Management Services Ltd.,2021-05-07
+SHYAMMETL,Shyam Metalics and Energy Ltd.,2021-06-24
+SONACOMS,Sona BLW Precision Forgings Ltd.,2021-06-24
+KIMS,Krishna Institute of Medical Sciences Ltd.,2021-06-28
+CLEAN,Clean Science and Technology Ltd.,2021-07-19
+ETERNAL,Eternal Ltd.,2021-07-23
+DEVYANI,Devyani International Ltd.,2021-08-16
+CARTRADE,Cartrade Tech Ltd.,2021-08-20
+NUVOCO,Nuvoco Vistas Corporation Ltd.,2021-08-23
+APTUS,Aptus Value Housing Finance India Ltd.,2021-08-24
+VIJAYA,Vijaya Diagnostic Centre Ltd.,2021-09-14
+ACUTAAS,Acutaas Chemicals Ltd.,2021-09-14
+SANSERA,Sansera Engineering Ltd.,2021-09-24
+ABSLAMC,Aditya Birla Sun Life AMC Ltd.,2021-10-11
+NYKAA,FSN E-Commerce Ventures Ltd.,2021-11-10
+POLICYBZR,PB Fintech Ltd.,2021-11-15
+PAYTM,One 97 Communications Ltd.,2021-11-18
+STARHEALTH,Star Health and Allied Insurance Company Ltd.,2021-12-10
+TEGA,Tega Industries Ltd.,2021-12-13
+ANANDRATHI,Anand Rathi Wealth Ltd.,2021-12-14
+DATAPATTNS,Data Patterns (India) Ltd.,2021-12-24
+AWL,AWL Agri Business Ltd.,2022-02-08
+MSUMI,Motherson Sumi Wiring India Ltd.,2022-03-28
+CHOICEIN,Choice International Ltd.,2022-04-08
+RAINBOW,Rainbow Childrens Medicare Ltd.,2022-05-10
+LICI,Life Insurance Corporation of India,2022-05-17
+DELHIVERY,Delhivery Ltd.,2022-05-24
+PARADEEP,Paradeep Phosphates Ltd.,2022-05-27
+AETHER,Aether Industries Ltd.,2022-06-03
+SYRMA,Syrma SGS Technology Ltd.,2022-08-26
+PPLPHARMA,Piramal Pharma Ltd.,2022-10-19
+MEDANTA,Global Health Ltd.,2022-11-16
+FIVESTAR,Five-Star Business Finance Ltd.,2022-11-21
+KAYNES,Kaynes Technology India Ltd.,2022-11-22
+KFINTECH,Kfin Technologies Ltd.,2022-12-29
+NSLNISP,NMDC Steel Ltd.,2023-02-20
+MANKIND,Mankind Pharma Ltd.,2023-05-09
+PTCIL,PTC Industries Ltd.,2023-06-09
+LLOYDSME,Lloyds Metals And Energy Ltd.,2023-07-17
+NETWEB,Netweb Technologies India Ltd.,2023-07-27
+NESTLEIND,Nestle India Ltd.,2023-08-01
+CONCORDBIO,Concord Biotech Ltd.,2023-08-18
+JIOFIN,Jio Financial Services Ltd.,2023-08-21
+RRKABEL,R R Kabel Ltd.,2023-09-20
+NUVAMA,Nuvama Wealth Management Ltd.,2023-09-26
+SIGNATURE,Signatureglobal (India) Ltd.,2023-09-27
+JSWINFRA,JSW Infrastructure Ltd.,2023-10-03
+HONASA,Honasa Consumer Ltd.,2023-11-07
+IREDA,Indian Renewable Energy Development Agency Ltd.,2023-11-29
+TATATECH,Tata Technologies Ltd.,2023-11-30
+DOMS,DOMS Industries Ltd.,2023-12-20
+INOXINDIA,INOX India Ltd.,2023-12-21
+AZAD,Azad Engineering Ltd.,2023-12-28
+JYOTICNC,Jyoti CNC Automation Ltd.,2024-01-16
+FORCEMOT,Force Motors Ltd.,2024-02-14
+BHARTIHEXA,Bharti Hexacom Ltd.,2024-04-12
+AIIL,Authum Investment & Infrastructure Ltd.,2024-04-23
+AADHARHFC,Aadhar Housing Finance Ltd.,2024-05-15
+TBOTEK,TBO Tek Ltd.,2024-05-15
+ABDL,Allied Blenders and Distillers Ltd.,2024-07-02
+EMCURE,Emcure Pharmaceuticals Ltd.,2024-07-10
+OLAELEC,Ola Electric Mobility Ltd.,2024-08-09
+FIRSTCRY,Brainbees Solutions Ltd.,2024-08-13
+PREMIERENE,Premier Energies Ltd.,2024-09-03
+BAJAJHFL,Bajaj Housing Finance Ltd.,2024-09-16
+HYUNDAI,Hyundai Motor India Ltd.,2024-10-22
+WAAREEENER,Waaree Energies Ltd.,2024-10-28
+AFCONS,Afcons Infrastructure Ltd.,2024-11-04
+SAGILITY,Sagility Ltd.,2024-11-12
+ACMESOLAR,ACME Solar Holdings Ltd.,2024-11-13
+SWIGGY,Swiggy Ltd.,2024-11-13
+NTPCGREEN,NTPC Green Energy Ltd.,2024-11-27
+SAILIFE,Sai Life Sciences Ltd.,2024-12-18
+VMM,Vishal Mega Mart Ltd.,2024-12-18
+IKS,Inventurus Knowledge Solutions Ltd.,2024-12-19
+IGIL,International Gemological Institute Ltd.,2024-12-20
+ONESOURCE,Onesource Specialty Pharma Ltd.,2025-01-24
+ITCHOTELS,ITC Hotels Ltd.,2025-01-29
+HEXT,Hexaware Technologies Ltd.,2025-02-19
+ATHERENERG,Ather Energy Ltd.,2025-05-06
+BELRISE,Belrise Industries Ltd.,2025-05-28
+AEGISVOPAK,Aegis Vopak Terminals Ltd.,2025-06-02
+ENRIN,Siemens Energy India Ltd.,2025-06-19
+HDBFS,HDB Financial Services Ltd.,2025-07-02
+ANTHEM,Anthem Biosciences Ltd.,2025-07-21
+CPPLUS,Aditya Infotech Ltd.,2025-08-05
+JSWCEMENT,JSW Cement Ltd.,2025-08-14
+URBANCO,Urban Company Ltd.,2025-09-17
+JAINREC,Jain Resource Recycling Ltd.,2025-10-01
+TATACAP,Tata Capital Ltd.,2025-10-13
+LGEINDIA,LG Electronics India Ltd.,2025-10-14
+RUBICON,Rubicon Research Ltd.,2025-10-16
+CANHLIFE,Canara HSBC Life Insurance Company Ltd.,2025-10-17
+PIRAMALFIN,Piramal Finance Ltd.,2025-11-07
+LENSKART,Lenskart Solutions Ltd.,2025-11-10
+GROWW,Billionbrains Garage Ventures Ltd.,2025-11-12
+TMCV,Tata Motors Ltd.,2025-11-12
+PINELABS,Pine Labs Ltd.,2025-11-14
+PWL,Physicswallah Ltd.,2025-11-18
+EMMVEE,Emmvee Photovoltaic Power Ltd.,2025-11-18
+TENNIND,Tenneco Clean Air India Ltd.,2025-11-19
+MEESHO,Meesho Ltd.,2025-12-10
+ICICIAMC,ICICI Prudential Asset Management Company Ltd.,2025-12-19
+BHARATCOAL,Bharat Coking Coal Ltd.,2026-01-19
+FRACTAL,Fractal Analytics Ltd.,2026-02-16
+CLEANMAX,Clean Max Enviro Energy Solutions Ltd.,2026-03-02
+CMPDI,Central Mine Planning & Design Institute Ltd.,2026-03-30
+VEDPOWER,Vedanta Power Ltd.,2026-06-15
+VISL,Vedanta Iron and Steel Ltd.,2026-06-15
+VAML,Vedanta Aluminium Metal Ltd.,2026-06-15
+VOGL,Vedanta Oil and Gas Ltd.,2026-06-15
+HEGRAPHITE,HEG Ltd.,2026-11-27
