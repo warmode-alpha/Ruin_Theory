@@ -112,3 +112,4 @@ outputs:
   experimental_log: paper/experimental_log.md
   figure_formats: [png, pdf]
   figure_dpi: 300
+  figure_titles: false           # no headline titles inside images (LaTeX captions describe figures)

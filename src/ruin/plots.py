@@ -40,6 +40,14 @@ MODEL_NAMES = {"gbm_cf_disc": "GBM (closed form)", "student_t_mc": "Student-t", 
                "bootstrap_mc": "Block bootstrap"}
 BARRIER_LABEL = {0.5: "50% loss", 0.7: "70% loss", 0.9: "90% loss"}
 SINGLE, DOUBLE = 3.5, 7.2          # inches: one-column / two-column widths
+SHOW_TITLES = False                # headline titles inside images; off for the paper (captions carry them)
+
+
+def _headline(obj, text, **kw):
+    """Figure/axes headline, drawn only when config outputs.figure_titles is true."""
+    if not SHOW_TITLES:
+        return
+    (obj.suptitle if hasattr(obj, "suptitle") else obj.set_title)(text, **kw)
 
 
 def style():
@@ -65,10 +73,11 @@ def save(fig, cfg: Config, name: str):
     return [str(out / f"{name}.{e}") for e in cfg.outputs["figure_formats"]]
 
 
-def pct(ax, axis="y", decimals=0):
-    from matplotlib.ticker import FuncFormatter
-    f = FuncFormatter(lambda v, _: f"{v * 100:.{decimals}f}%")
-    (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(f)
+def pct(ax, axis="y", decimals=None):
+    """Percent axis; decimals=None lets matplotlib choose enough decimals for the tick step,
+    so a 2.5% step is never shown as a rounded '2%'."""
+    from matplotlib.ticker import PercentFormatter
+    (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(PercentFormatter(xmax=1, decimals=decimals))
 
 
 # ---------------------------------------------------------------------------
@@ -86,11 +95,11 @@ def fig_pruin_vs_size(cfg, tdir):
         ax.set_xticklabels(["1", "2", "3", "5", "10", "20", "30"])
         ax.set_title(BARRIER_LABEL[b], loc="left")
         ax.set_xlabel("Stocks in portfolio (equal weight)")
-        pct(ax, decimals=0 if b < 0.9 else 1)
+        pct(ax)
         ax.set_ylim(bottom=0)
     axes[0].set_ylabel("P(ruin) within horizon")
     axes[2].legend(title="Horizon", loc="upper right", title_fontsize=7)
-    fig.suptitle("Empirical probability of ruin falls steeply with the first few stocks",
+    _headline(fig, "Empirical probability of ruin falls steeply with the first few stocks",
                  x=0.01, ha="left", fontsize=9, fontweight="bold")
     fig.tight_layout()
     return save(fig, cfg, "fig1_pruin_vs_portfolio_size")
@@ -120,7 +129,7 @@ def fig_first_passage_vs_terminal(cfg, tdir):
     axes[0].set_ylabel("Probability")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle("Ending-value measures miss most ruin events (whiskers: 95% Newey-West CI; labels: end-of-horizon %)",
+    _headline(fig, "Ending-value measures miss most ruin events (whiskers: 95% Newey-West CI; labels: end-of-horizon %)",
                  x=0.01, ha="left", fontsize=9, fontweight="bold")
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     return save(fig, cfg, "fig2_first_passage_vs_terminal")
@@ -153,7 +162,7 @@ def fig_model_vs_empirical(cfg, tdir):
     axes[0].set_ylabel("P(ruin)")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=8, bbox_to_anchor=(0.5, -0.06), fontsize=6.5)
-    fig.suptitle("Parametric models understate ruin; the gap is largest for diversified portfolios",
+    _headline(fig, "Parametric models understate ruin; the gap is largest for diversified portfolios",
                  x=0.01, ha="left", fontsize=9, fontweight="bold")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     return save(fig, cfg, "fig3_model_vs_empirical")
@@ -186,7 +195,7 @@ def fig_ratio_by_size(cfg, tdir):
                      fontsize=6.5, color=INK2)
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.06), fontsize=6.5)
-    fig.suptitle("Model underestimation grows with diversification (50% barrier; shaded: 95% CI)",
+    _headline(fig, "Model underestimation grows with diversification (50% barrier; shaded: 95% CI)",
                  x=0.01, ha="left", fontsize=9, fontweight="bold")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     return save(fig, cfg, "fig4_ratio_by_portfolio_size")
@@ -215,7 +224,7 @@ def fig_spearman(cfg, tdir):
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("Spearman rho with empirical P(ruin)", fontsize=7)
     cb.outline.set_visible(False)
-    ax.set_title("Traditional risk measures rank catastrophic-loss\nstocks poorly; beta is weakest", loc="left",
+    _headline(ax, "Traditional risk measures rank catastrophic-loss\nstocks poorly; beta is weakest", loc="left",
                  fontweight="bold")
     return save(fig, cfg, "fig5_spearman_risk_measures")
 
@@ -234,7 +243,7 @@ def fig_diagnostics(cfg, tdir):
     a1.set_xticks([5, 21, 63, 252], ["1w", "1m", "3m", "1y"])
     a1.set_xlabel("Return horizon q")
     a1.set_ylabel("Variance ratio VR(q)\n(1 = i.i.d. daily returns)")
-    a1.set_title("Losses persist across days in portfolios", loc="left")
+    a1.set_title("(a) Variance ratio by return horizon", loc="left")
     a1.legend(loc="lower right", bbox_to_anchor=(1, 0.1))
     a2.plot(ac.index, ac.values, color=CAT[0], lw=1.2)
     for (s, e, lab) in [("2008-01-01", "2009-03-31", "GFC"), ("2020-02-01", "2020-04-30", "Covid")]:
@@ -244,8 +253,8 @@ def fig_diagnostics(cfg, tdir):
     a2.text(pd.Timestamp("2012-06-01"), 0.565, f"dashed: mean {ac.mean():.2f}", fontsize=6.5, color=INK2)
     a2.set_ylim(0, 0.62)
     a2.set_ylabel("Average pairwise correlation\n(daily returns, by month)")
-    a2.set_title("Correlations rise in crises", loc="left")
-    fig.suptitle("Why diversified ruin is underestimated by i.i.d. daily models", x=0.01, ha="left",
+    a2.set_title("(b) Average pairwise correlation by month", loc="left")
+    _headline(fig, "Why diversified ruin is underestimated by i.i.d. daily models", x=0.01, ha="left",
                  fontsize=9, fontweight="bold")
     fig.tight_layout()
     return save(fig, cfg, "fig6_diagnostics_dependence")
@@ -266,7 +275,7 @@ def fig_by_start_year(cfg):
     ax.set_ylabel("P(50% loss within 1 year)")
     pct(ax)
     ax.legend(loc="upper right")
-    ax.set_title("Single-stock ruin occurs in every period; diversified ruin is concentrated in crisis start "
+    _headline(ax, "Single-stock ruin occurs in every period; diversified ruin is concentrated in crisis start "
                  "dates", loc="left", fontweight="bold", fontsize=9)
     return save(fig, cfg, "fig7_pruin_by_start_year")
 
@@ -281,11 +290,13 @@ def fig_universe(cfg, tdir):
     ax.set_ylabel("Stocks per start date")
     ax.set_ylim(0, 470)
     ax.legend(loc="lower right")
-    ax.set_title("Sample size grows over time (current Nifty 500)", loc="left", fontweight="bold")
+    _headline(ax, "Sample size grows over time (current Nifty 500)", loc="left", fontweight="bold")
     return save(fig, cfg, "figA1_universe_over_time")
 
 
 def make_all(cfg: Config) -> list[str]:
+    global SHOW_TITLES
+    SHOW_TITLES = bool(cfg.outputs.get("figure_titles", False))
     style()
     tdir = PROJECT_ROOT / cfg.outputs["tables_dir"]
     files = []
