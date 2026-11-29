@@ -210,6 +210,38 @@ def make_all(cfg: Config) -> list[str]:
                       "Hold: buy and hold. Stop: fixed stop-loss below the purchase price. Trail: trailing stop below the running peak. Trig.: share of paths on which the rule fires. P(loss$\\geq$90\\%): probability that wealth ever falls to 10\\% of the initial value or below. P(end$<$0.5): share of paths ending below half the initial value. Median end: median terminal wealth (initial = 1). Regret: share of exited stocks whose price at the horizon exceeds the exit price. Later $-$90\\%: share of triggered paths that subsequently reach the 90\\% barrier. Exit at the first daily close at or below the stop (gaps realised) into cash earning 0\\%. "
                       ""
                       "Averages over monthly start dates of the single-stock paths used in Table~\\ref{tab:empirical}. Because failed firms are "
-                      "missing and cash earns nothing, the table overstates the cost of exiting.",
+                      "missing and cash earns nothing, the table overstates the cost of exiting; Table~\\ref{tab:reinvest} "
+                      "reinvests the proceeds.",
+                      col_format="ll" + "r" * 6))
+    # ---- T9 exit rules with reinvestment (Phase 7 extension) -------------------------
+    rv = pd.read_csv(t / "exit_rules_reinvest.csv")
+    lab2 = {"hold": "Hold", "fixed_30": "Stop $-$30%", "fixed_50": "Stop $-$50%",
+            "trailing_30": "Trail $-$30%", "trailing_50": "Trail $-$50%"}
+    rows = []
+    for (T, strat), g in rv.groupby(["T", "strategy"]):
+        v = g.set_index("variant")
+        rows.append({"Horizon": f"{int(T)}y", "Strategy": lab2[strat],
+                     "Med. cash": f"{v.loc['cash_nifty_window', 'median_term']:.2f}",
+                     "Med. Nifty": f"{v.loc['nifty50', 'median_term']:.2f}",
+                     "Med. EW": f"{v.loc['ew_sample', 'median_term']:.2f}",
+                     "End<0.5 cash (%)": f"{v.loc['cash_nifty_window', 'term_lt_half'] * 100:.1f}",
+                     "End<0.5 Nifty (%)": f"{v.loc['nifty50', 'term_lt_half'] * 100:.1f}",
+                     "Hold better (%)": "--" if strat == "hold" else
+                     f"{v.loc['nifty50', 'hold_beats_exit_if_trig'] * 100:.0f}"})
+    df = pd.DataFrame(rows)
+    df["_o"] = df["Strategy"].map({v: i for i, v in enumerate(lab2.values())})
+    df["_h"] = df["Horizon"].str[:-1].astype(int)
+    df = df.sort_values(["_h", "_o"]).drop(columns=["_o", "_h"]).set_index(["Horizon", "Strategy"])
+    made.append(write(df, cfg, "tab9_exit_reinvest", "Exit rules when proceeds are reinvested in an index.",
+                      "tab:reinvest",
+                      "Med.: median terminal wealth (initial = 1). End<0.5: share of paths ending below half the initial value. Same paths and rules as Table~\\ref{tab:exit}, restricted to start dates for which the "
+                      "Nifty~50 is available over the whole window (from September 2007). Cash: proceeds earn 0\\%. "
+                      "Nifty: proceeds reinvested in the Nifty~50 price index until the horizon end (dividends "
+                      "excluded, which slightly understates reinvestment). EW sample: proceeds reinvested in an "
+                      "equal-weight index of the sample stocks over all start dates; because the sample contains "
+                      "only survivors, this variant embeds look-ahead and overstates the benefit of exiting. "
+                      "Hold better: share of triggered paths on which holding the stock ends above exiting into the "
+                      "Nifty. Losses after reinvestment are counted; under every rule the probability of a 90\\% loss is "
+                      "at most 0.01\\% (gaps through the stop).",
                       col_format="ll" + "r" * 6))
     return made

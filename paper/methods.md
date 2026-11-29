@@ -276,3 +276,14 @@ These are working pointers only. Under the research-paper-orchestra workflow eac
   - 0% cash ignores interest and any reinvestment, which would favour exiting.
 
   The median-wealth cost is therefore an upper bound.
+
+### 8.3 Test 2b: exit rules with reinvestment
+- **Design:** the same paths and rules as §8.2, but exit proceeds are reinvested until the horizon end in:
+  - **(a) the Nifty 50 price index.** Only start dates with the index available over the whole window are used (from September 2007; 169 five-year and 108 ten-year start dates). Dividends are excluded, which slightly understates reinvestment. Buy-and-hold and cash are re-measured on the same dates.
+  - **(b) an equal-weight, daily-rebalanced index of the sample stocks.** This is survivor-only and therefore embeds look-ahead; it is an upper bound only.
+- **Losses after reinvestment** are counted (unit test included).
+- **Results (Nifty 50):**
+  - Median 10-year wealth is 2.59–3.26× under the four rules against 3.99× for holding, i.e. 18–35% lower (SEs 0.06–0.21); 13–23% lower at 5 years†.
+  - The share of outcomes below half the initial value falls from 7.0% to at most 0.2%, and P(90% loss) is at most 0.01%†.
+  - Holding still ends higher on 59–62% of triggered 10-year paths†.
+- **Equal-weight sample index:** exits beat holding (median up to 7.96×), but this reflects look-ahead in a survivor index and is not used for conclusions.

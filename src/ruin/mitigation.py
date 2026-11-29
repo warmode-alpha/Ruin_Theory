@@ -192,8 +192,17 @@ def _last_obs(W: np.ndarray) -> np.ndarray:
 
 
 def exit_rule_study(cfg: Config, prices: pd.DataFrame, paths: pd.DataFrame, horizons=(5, 10),
-                    rules=(("fixed", 0.7), ("fixed", 0.5), ("trailing", 0.7), ("trailing", 0.5))):
+                    rules=(("fixed", 0.7), ("fixed", 0.5), ("trailing", 0.7), ("trailing", 0.5)),
+                    reinvest: pd.Series | None = None):
+    """Exit-rule study. ``reinvest``: index levels on the trading calendar. If given, exit
+    proceeds are reinvested in that index until the horizon end (otherwise held as cash at 0%),
+    and only start dates for which the index is available over the whole window are used.
+    Ruin after reinvestment (the index itself falling) is counted.
+    """
     cal = prices.index
+    I = None
+    if reinvest is not None:
+        I = reinvest.reindex(cal).ffill().to_numpy(float)
     P = prices.to_numpy(float)
     col = {t: j for j, t in enumerate(prices.columns)}
     per_start = []
@@ -201,6 +210,8 @@ def exit_rule_study(cfg: Config, prices: pd.DataFrame, paths: pd.DataFrame, hori
         H = cfg.ruin.horizon_days(T)
         for s, g in paths[paths["T"] == T].groupby("start_date"):
             i0 = cal.get_loc(s)
+            if I is not None and not np.isfinite(I[i0:i0 + H + 1]).all():
+                continue                      # index not available over the whole window
             js = np.array([col[t] for t in g["ticker"]])
             W = P[i0:i0 + H + 1, js] / P[i0, js]
             term = _last_obs(W)
@@ -212,9 +223,18 @@ def exit_rule_study(cfg: Config, prices: pd.DataFrame, paths: pd.DataFrame, hori
             for kind, lvl in rules:
                 trig, idx = apply_exit_rule(W, kind, lvl)
                 exit_w = np.where(trig, W[np.clip(idx, 0, None), np.arange(W.shape[1])], np.nan)
-                strat_term = np.where(trig, exit_w, term)
-                # ruin under the strategy: wealth path up to exit (or full path if never triggered)
-                ruin = np.where(trig, exit_w <= 0.1, mn <= 0.1)
+                if I is None:
+                    after_end = np.ones(W.shape[1])
+                    after_min = np.ones(W.shape[1])
+                else:                          # reinvest in the index from the exit day to s+H
+                    seg = I[i0:i0 + H + 1]
+                    runmin_rev = np.minimum.accumulate(seg[::-1])[::-1]      # min over [t, H]
+                    k = np.clip(idx, 0, None)
+                    after_end = np.where(trig, seg[-1] / seg[k], 1.0)
+                    after_min = np.where(trig, runmin_rev[k] / seg[k], 1.0)
+                strat_term = np.where(trig, exit_w * after_end, term)
+                # ruin under the strategy: path up to exit, then the reinvested index path
+                ruin = np.where(trig, exit_w * after_min <= 0.1, mn <= 0.1)
                 # after-trigger behaviour of the held stock
                 later90 = np.array([np.nanmin(W[i:, k]) <= 0.1 if t else False
                                     for k, (t, i) in enumerate(zip(trig, idx))])
@@ -227,7 +247,8 @@ def exit_rule_study(cfg: Config, prices: pd.DataFrame, paths: pd.DataFrame, hori
                                   "regret_above_exit": (term[trig] > exit_w[trig]).mean() if ntr else np.nan,
                                   "recover_above_start": (term[trig] >= 1).mean() if ntr else np.nan,
                                   "median_exit_wealth": np.median(exit_w[trig]) if ntr else np.nan,
-                                  "median_hold_term_if_trig": np.median(term[trig]) if ntr else np.nan})
+                                  "median_hold_term_if_trig": np.median(term[trig]) if ntr else np.nan,
+                                  "hold_beats_exit_if_trig": (term[trig] > strat_term[trig]).mean() if ntr else np.nan})
     ps = pd.DataFrame(per_start)
     rows = []
     for (T, strat), g in ps.groupby(["T", "strategy"]):
@@ -235,7 +256,8 @@ def exit_rule_study(cfg: Config, prices: pd.DataFrame, paths: pd.DataFrame, hori
         g = g.set_index("start_date")
         r = {"T": T, "strategy": strat, "n_starts": len(g)}
         for c in ["ruin90", "term_lt_half", "median_term", "mean_term", "trigger_rate", "p_later90_given_trig",
-                  "regret_above_exit", "recover_above_start", "median_exit_wealth", "median_hold_term_if_trig"]:
+                  "regret_above_exit", "recover_above_start", "median_exit_wealth", "median_hold_term_if_trig",
+                  "hold_beats_exit_if_trig"]:
             if c in g:
                 r[c] = g[c].mean()
         for c in ["ruin90", "term_lt_half", "median_term"]:

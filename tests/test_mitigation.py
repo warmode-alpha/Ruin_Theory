@@ -63,3 +63,40 @@ def test_vectorised_gbm_matches_closed_form():
     pnl = indicator_panel(cfg, prices, bench, paths, window=252)
     for _, r in pnl.iterrows():
         assert r["GBM_P_0.50"] == pytest.approx(gbm.first_passage_prob(r["_nu"], r["_sigma"], 0.5, 252, True), rel=1e-9)
+
+
+def test_exit_reinvestment_in_index():
+    import pandas as pd
+    from ruin.config import load_config
+    from ruin.mitigation import exit_rule_study
+    cfg = load_config()
+    H = cfg.ruin.horizon_days(1)
+    cal = pd.bdate_range("2015-01-01", periods=H + 1)
+    stock = np.r_[1.0, 0.45, np.full(H - 1, 0.45)]               # falls 55% on day 1, stays
+    idx = np.r_[100.0, 100.0, np.linspace(100, 150, H - 1)]       # index +50% after the exit day
+    prices = pd.DataFrame({"X": stock}, index=cal)
+    paths = pd.DataFrame({"start_date": [cal[0]], "T": [1], "ticker": ["X"]})
+    cash, _ = exit_rule_study(cfg, prices, paths, horizons=(1,), rules=(("fixed", 0.5),))
+    inv, _ = exit_rule_study(cfg, prices, paths, horizons=(1,), rules=(("fixed", 0.5),),
+                             reinvest=pd.Series(idx, index=cal))
+    c = cash.set_index("strategy").loc["fixed_50"]
+    r = inv.set_index("strategy").loc["fixed_50"]
+    assert c["median_term"] == pytest.approx(0.45)
+    assert r["median_term"] == pytest.approx(0.45 * 1.5)
+    assert r["hold_beats_exit_if_trig"] == 0.0
+
+
+def test_reinvested_ruin_counts_index_crash():
+    import pandas as pd
+    from ruin.config import load_config
+    from ruin.mitigation import exit_rule_study
+    cfg = load_config()
+    H = cfg.ruin.horizon_days(1)
+    cal = pd.bdate_range("2015-01-01", periods=H + 1)
+    stock = np.r_[1.0, 0.5, np.full(H - 1, 0.5)]
+    idx = np.r_[100.0, 100.0, np.full(H - 1, 15.0)]               # index then falls 85%: 0.5*0.15 < 0.1
+    prices = pd.DataFrame({"X": stock}, index=cal)
+    paths = pd.DataFrame({"start_date": [cal[0]], "T": [1], "ticker": ["X"]})
+    inv, _ = exit_rule_study(cfg, prices, paths, horizons=(1,), rules=(("fixed", 0.5),),
+                             reinvest=pd.Series(idx, index=cal))
+    assert inv.set_index("strategy").loc["fixed_50", "ruin90"] == 1.0
