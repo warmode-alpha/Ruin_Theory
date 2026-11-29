@@ -248,3 +248,31 @@ These are working pointers only. Under the research-paper-orchestra workflow eac
 - Literature on survivorship bias in returns (e.g. Brown, Goetzmann, Ibbotson & Ross 1992).
 - Literature on idiosyncratic risk and concentration (e.g. Campbell, Lettau, Malkiel & Xu 2001; Bessembinder 2018 on skewed stock returns).
 - Literature on correlation asymmetry in crises (e.g. Longin & Solnik 2001; Ang & Chen 2002).
+
+## 8. Phase 7: anticipating and limiting ruin
+
+### 8.1 Test 1: out-of-sample indicators
+- **Design:** at each monthly start date, indicators are computed from the trailing 252 trading days only: SD, beta, VaR95, CVaR95, window max drawdown, current drawdown from the 1-year high, negative 12-month momentum, and trailing-parameter GBM P(ruin). They are scored against ruin realised after the start date (the Phase 3 paths), so there is no look-ahead (a unit test verifies this).
+- **Scores:**
+  - within-date AUC averaged over start dates, with a Newey–West SE (lag 12T);
+  - P(ruin) by within-date quintile, with the Q5−Q1 difference.
+- **Results:**
+  - SD, VaR95 and CVaR95 discriminate best for 50% and 70% losses (AUC ≈ 0.70–0.81).
+  - Beta is weak at short horizons (AUC 0.62–0.64 at 1 year) but competitive at 10 years (0.72–0.75).
+  - Momentum is near uninformative (AUC 0.47–0.70).
+  - For a 50% loss within 10 years, stocks in the riskiest VaR quintile were ruined 58.2% of the time against 14.7% in the safest quintile (difference 43.4 pp, SE 1.3)†.
+  - 90% barrier, 1–3-year cells rest on only 29–80 start dates.
+
+### 8.2 Test 2: exit rules
+- **Rules:** fixed stop-losses at −30% and −50% from the purchase price, and trailing stops at −30% and −50% from the running peak. The exit happens at the actual close on the trigger day (gaps through the stop are realised) into cash earning 0%.
+- **Results:**
+  - Every rule essentially eliminates ruin at −90%: over 10 years it falls from 3.43% to 0.00%†.
+  - Rules trigger often: 37% of 10-year paths for the −50% fixed stop, 98% for the −30% trailing stop.
+  - Most exited stocks later recover: 82–86% end above the exit price†.
+  - Median 10-year terminal wealth falls from 3.97× (hold) to 1.07–2.79×†.
+  - After a −50% fixed trigger, 10.1% of stocks go on to lose 90% within the 10-year window, against 3.4% unconditionally.
+- **Caveats:**
+  - Survivorship strongly favours holding, because failed firms, which would hit the stop and keep falling, are missing.
+  - 0% cash ignores interest and any reinvestment, which would favour exiting.
+
+  The median-wealth cost is therefore an upper bound.
