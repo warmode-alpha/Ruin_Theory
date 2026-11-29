@@ -68,6 +68,17 @@ def cmd_models(args) -> None:
         print((grid * 100).round(2).to_string())
 
 
+def cmd_compare(args) -> None:
+    from .compare_pipeline import main as run_cmp
+    import pandas as pd
+    out = run_cmp(load_config(args.config))
+    with pd.option_context("display.width", 220, "display.max_rows", 200):
+        for k in ["ratio_grid", "ratio_grid_ex", "spearman", "vr", "size"]:
+            print(f"\n== {k} ==")
+            print(out[k].round(3).to_string())
+        print(out["corr"])
+
+
 def main() -> None:
     import logging
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -82,6 +93,7 @@ def main() -> None:
     sub.add_parser("empirical", help="Phase 3: empirical first-passage P(ruin)").set_defaults(
         func=cmd_empirical)
     sub.add_parser("models", help="Phase 4: model-based P(ruin)").set_defaults(func=cmd_models)
+    sub.add_parser("compare", help="Phase 5: comparisons, rankings, diagnostics").set_defaults(func=cmd_compare)
     ps = sub.add_parser("snapshot", help="save dated compressed copy of raw download")
     ps.add_argument("--stamp", default=None, help="YYYYMMDD label (default today)")
     ps.set_defaults(func=cmd_snapshot)

@@ -87,6 +87,7 @@ models:
     fit: mle                     # degrees of freedom by maximum likelihood
   portfolio_fits_per_size: 100  # random portfolios per size (3,5,10) for model-based P(ruin)
   n_workers: 4                   # parallel processes (results independent of this: per-task seeds)
+  bootstrap_mean_block: 63       # Phase 5 diagnostic: stationary block bootstrap, mean block ~3 months
   garch:
     p: 1
     q: 1

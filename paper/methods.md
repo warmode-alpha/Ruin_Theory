@@ -135,3 +135,31 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
   - GARCH persistence α+β = 0.94 (4 stocks at or above 1, i.e. non-stationary; simulated as fitted from the sample variance with burn-in);
   - Merton: λ = 103 jumps per year, μ_J = +0.4%, jumps account for 65% of variance.
 - **Merton identification caveat:** the maximum-likelihood fit treats "jumps" as frequent, small, symmetric shocks, which effectively makes it a second fat-tailed distribution, rather than rare crashes. This is a known identification problem for Merton fitted to daily data. A robustness variant with rare crash jumps (λ capped, or calibrated by threshold) is planned for Phase 5.
+
+## 4. Comparison (Phase 5)
+
+### 4.1 Model versus empirical
+- **Ratio:** model ÷ empirical P(ruin) for every barrier × horizon × size cell. A ratio of 1 means unbiased; below 1 means the model underestimates.
+- **Confidence interval:** 95%, by the delta method on logs, var(ln ratio) ≈ (SE_model/p_model)² + (SE_emp/p_emp)². SE_emp is the Newey–West SE. SE_model is the Monte Carlo SE for stocks and the between-portfolio SE for portfolios.
+- **Cells with empirical P = 0:** reported as differences in percentage points only.
+- **Size-1 weighting:** model P(ruin) is aggregated with the empirical start-date weights, so the stock mix is identical.
+- **Robustness:**
+  - comparisons recomputed excluding 2007–2008 start dates;
+  - a threshold-calibrated "rare-crash" Merton variant, in which jumps are returns beyond 3 robust SDs (1.4826 × MAD), with drift matched;
+  - a stationary block bootstrap (Politis–Romano, mean block 63 days) of each unit's own returns. This diagnostic model keeps multi-day dependence, so it tests whether serial dependence explains the gap.
+
+### 4.2 Risk measures and rankings
+- **Measures per stock** (full cleaned history):
+  - annualised SD of daily log returns;
+  - beta against the Nifty 50 (overlapping days from 2007-09);
+  - historical VaR95, the negative 5th percentile of daily simple returns;
+  - CVaR95, the negative mean of returns at or below it;
+  - maximum drawdown.
+- **Empirical P(ruin) per stock** is the share of its start dates on which it hit the barrier. Only stocks with at least 12 start dates for that horizon are used.
+- **Agreement** with P(ruin) is measured by Spearman's ρ for each barrier × horizon. Disagreements are counted as stocks in the top 20% by P(ruin) that a measure places in its bottom 40%.
+- **Caveat:** maximum drawdown and P(ruin) are mechanically related, since both are path-minimum statistics. Their high correlation is expected; it is the agreement of the other measures that is informative.
+
+### 4.3 Diagnostics
+- **Variance ratio:** VR(q) = Var(q-day log return) / (q · Var(daily)), with overlapping q-day sums, for each stock and for an equal-weight daily-rebalanced market portfolio. VR = 1 under i.i.d. daily returns.
+  - Caveat: non-synchronous trading of less liquid stocks inflates the portfolio VR (Lo & MacKinlay 1990). The effect on drawdowns is nonetheless real for the investor.
+- **Average pairwise correlation** of daily returns, by calendar month: the mean of the off-diagonal elements, for stocks with at least 15 observations in the month.

@@ -81,3 +81,26 @@ def test_garch_fit_recovers_persistence():
     r = garch.sampler(prm, burn_in=500)(rng, 8000, 1)[:, 0]
     p = garch.fit(r)
     assert 0.94 < p["persistence"] < 0.995
+
+
+def test_merton_threshold_isolates_rare_jumps():
+    rng = np.random.default_rng(5)
+    p_true = {"m": 0.0005, "s": 0.012, "lam": 0.01, "mu_J": -0.10, "s_J": 0.03}
+    r = merton.sampler(p_true)(rng, 30000, 1)[:, 0]
+    p = merton.fit_threshold(r, 3.0)
+    assert 0.008 < p["lam"] < 0.02            # rare (a few normal 3-sd days also qualify)
+    assert p["mu_J"] < -0.05
+    assert p["s"] == pytest.approx(0.012, rel=0.1)
+
+
+def test_block_bootstrap_preserves_persistence():
+    from ruin.models import bootstrap
+    rng = np.random.default_rng(9)
+    # AR(1)-like persistent returns: block bootstrap should keep positive autocorrelation
+    e = rng.normal(0, 0.01, 20000); r = np.zeros_like(e)
+    for t in range(1, len(e)):
+        r[t] = 0.3 * r[t - 1] + e[t]
+    sim = bootstrap.sampler(r, 63)(rng, 5000, 4)
+    ac = np.mean([np.corrcoef(sim[:-1, j], sim[1:, j])[0, 1] for j in range(4)])
+    assert ac > 0.2
+    assert abs(sim.mean() - r.mean()) < 5e-4

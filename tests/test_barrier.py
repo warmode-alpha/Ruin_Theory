@@ -105,3 +105,27 @@ def test_newey_west_iid_close_to_naive_and_larger_when_autocorrelated():
     for t in range(1, 4000):
         ar[t] = 0.9 * ar[t - 1] + rng.normal()
     assert newey_west_se(ar, 50) > 2 * newey_west_se(ar, 0)
+
+
+# ---- Phase 5 helpers ---------------------------------------------------------
+def test_variance_ratio_iid_near_one_and_trending_above():
+    from ruin.compare import variance_ratio
+    rng = np.random.default_rng(11)
+    iid = pd.Series(rng.normal(0, 0.01, 20000))
+    assert abs(variance_ratio(iid, 21) - 1) < 0.1
+    e = rng.normal(0, 0.01, 20000); ar = np.zeros_like(e)
+    for t in range(1, len(e)):
+        ar[t] = 0.3 * ar[t - 1] + e[t]
+    assert variance_ratio(pd.Series(ar), 21) > 1.5
+
+
+def test_ratio_table_ci_and_zero_empirical():
+    from ruin.compare import ratio_table
+    emp = pd.DataFrame({"barrier_loss": [0.5, 0.9], "T": [1, 1], "n": [1, 1],
+                        "p_ruin": [0.10, 0.0], "se_hac": [0.02, 0.0]})
+    mod = pd.DataFrame({"model": ["gbm_mc"] * 2, "barrier_loss": [0.5, 0.9], "T": [1, 1], "n": [1, 1],
+                        "p_model": [0.05, 0.001], "se_mc": [0.001, 0.0001], "se_between": [np.nan] * 2})
+    r = ratio_table(emp, mod).set_index("barrier_loss")
+    assert r.loc[0.5, "ratio"] == pytest.approx(0.5)
+    assert r.loc[0.5, "ratio_lo"] < 0.5 < r.loc[0.5, "ratio_hi"]
+    assert np.isnan(r.loc[0.9, "ratio"]) and r.loc[0.9, "diff_pp"] == pytest.approx(0.1)

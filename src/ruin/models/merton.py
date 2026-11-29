@@ -62,3 +62,27 @@ def sampler(params: dict):
         jumps = n * mJ + np.sqrt(n) * sJ * rng.standard_normal((n_steps, n_paths))
         return m + s * rng.standard_normal((n_steps, n_paths)) + jumps
     return draw
+
+
+def fit_threshold(r: np.ndarray, k: float = 3.0) -> dict:
+    """'Rare-crash' Merton calibrated by thresholding instead of maximum likelihood.
+
+    Days with |r - median| > k * robust SD (1.4826 x MAD) are labelled jumps:
+      lam  = share of jump days,  (mu_J, s_J) = mean/SD of jump-day returns minus m,
+      (m, s) = mean/SD of the remaining days.
+    The robust SD is not inflated by the jumps themselves, so this isolates rare,
+    large moves, the crash events that MLE on daily data tends to absorb into a
+    frequent small-jump component (see fit()).
+    """
+    r = np.asarray(r, float)
+    med = np.median(r)
+    rsd = 1.4826 * np.median(np.abs(r - med))
+    jump = np.abs(r - med) > k * rsd
+    m, s = r[~jump].mean(), r[~jump].std(ddof=1)
+    lam = jump.mean()
+    j = r[jump] - m
+    mJ = float(j.mean()) if jump.sum() else 0.0
+    sJ = float(j.std(ddof=1)) if jump.sum() > 1 else 0.0
+    jump_var = lam * (sJ**2 + mJ**2)
+    return {"m": float(m), "s": float(s), "lam": float(lam), "mu_J": mJ, "s_J": sJ,
+            "jump_var_share": float(jump_var / (s**2 + jump_var)), "n_jumps": int(jump.sum())}
