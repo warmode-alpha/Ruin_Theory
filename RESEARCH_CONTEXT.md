@@ -1,5 +1,7 @@
 # Research context and handoff
 
+Author: Arihant Bengani, Masters Union.
+
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
 ## Goal and audience
@@ -123,7 +125,6 @@ These numbers are what the paper reports.
 - Other markets with survivorship-free data.
 
 **Paper tasks**
-- Author name and affiliation are placeholders.
 - Target journals from the review: Financial Analysts Journal or Pacific-Basin Finance Journal. Given the risk-modeller framing, Journal of Risk or Journal of Risk Model Validation also fit.
 
 ## Working preferences
