@@ -1,17 +1,16 @@
 Group,Item,Value
-Universe,Current Nifty 500 constituents,501
-Universe,Included after static rules,436
-Universe,Excluded: < 3 years observed,64
-Universe,Excluded: no vendor data,1
-Sample,Period,2005-08-01 to 2026-11-27
-Sample,Trading days,"5,260"
-Sample,Monthly start dates,256
-Sample,Eligible stock-months,"72,335"
-Corrections,Stale-price rows set missing,"7,097"
-Corrections,One-day spikes removed,5
-Corrections,Gap-jump truncations (stocks),4
-Corrections,Corporate actions corrected,39
-Corrections,Large moves verified genuine,5
-Survivorship,NSE compulsory delistings 2005--20,123
-Survivorship,NSE liquidations 2005--20,99
-Survivorship,of which with any vendor data,0
+Universe,NSE companies with prices (Prowess),"3,843"
+Universe,Included after static rules,"3,447"
+Universe,Excluded: < 0.5 years observed,396
+Universe,Ever liquidity-eligible,"2,291"
+Sample,Period,2005-08-01 to 2026-09-30
+Sample,Trading days,"5,248"
+Sample,Monthly start dates,254
+Sample,Eligible stock-months,"181,285"
+Corrections,One-day spikes removed,589
+Corrections,Unadjusted corporate actions (ex-day return 0),91
+Corrections,Vendor return replaced by close ratio,643
+Exits,Stocks that stop trading in sample,660
+Exits,of which ever eligible,341
+Exits,Merger / voluntary delisting (delta = 0),261
+Exits,Compulsory / liquidation / other (delta = -30%),399

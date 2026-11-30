@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Data, cleaning and survivorship summary.}
+\label{tab:data}
+\begin{tabular}{llr}
+\toprule
+Group & Item & Value \\
+\midrule
+Universe & Current Nifty 500 constituents & 501 \\
+ & Included after static rules & 436 \\
+ & Excluded: $<$ 3 years observed & 64 \\
+ & Excluded: no vendor data & 1 \\
+\addlinespace
+Sample & Period & 2005-08-01 to 2026-11-27 \\
+ & Trading days & 5,260 \\
+ & Monthly start dates & 256 \\
+ & Eligible stock-months & 72,335 \\
+\addlinespace
+Corrections & Stale-price rows set missing & 7,097 \\
+ & One-day spikes removed & 5 \\
+ & Gap-jump truncations (stocks) & 4 \\
+ & Corporate actions corrected & 39 \\
+ & Large moves verified genuine & 5 \\
+\addlinespace
+Survivorship & NSE compulsory delistings 2005--20 & 123 \\
+ & NSE liquidations 2005--20 & 99 \\
+ & of which with any vendor data & 0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Prices: Yahoo Finance (adjusted close). Stale prices: $\ge 5$ consecutive zero-volume days with an unchanged price. Delistings from NSE \texttt{delisted.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -62,6 +62,7 @@ class CleaningCfg:
     spike_threshold: float
     review_move_threshold: float
     calendar_min_coverage: float
+    gap_jump_truncate: bool = True   # False for Prowess (see clean.py step 2d)
 
 
 @dataclass(frozen=True)
@@ -72,6 +73,7 @@ class EligibilityCfg:
     min_median_traded_value_inr: float
     traded_value_base_year: int
     cpi_source: str
+    no_row_means_no_trade: bool = False  # Prowess stores no row on no-trade days
 
 
 @dataclass(frozen=True)
@@ -93,6 +95,8 @@ class DataCfg:
     long_gap_policy: str
     cleaning: CleaningCfg
     eligibility: EligibilityCfg
+    prowess: dict | None = None      # Prowess file locations and exchange choice
+    delisting: dict | None = None    # delisting-return assumptions (survivorship-free data)
 
 
 @dataclass(frozen=True)
@@ -139,7 +143,7 @@ def _typed(cls, values: dict):
     (PyYAML reads e.g. ``1.0e7`` as a string, so we never trust YAML typing.)
     """
     casts = {"int": int, "float": float, "str": str, "bool": bool}
-    return cls(**{f.name: casts[f.type](values[f.name]) for f in fields(cls)})
+    return cls(**{f.name: casts[f.type](values[f.name]) for f in fields(cls) if f.name in values})
 
 
 def load_config(path: str | Path | None = None) -> Config:

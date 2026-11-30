@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Dependence diagnostics and fitted model parameters.}
+\label{tab:diag}
+\begin{tabular}{llr}
+\toprule
+Group & Statistic & Value \\
+\midrule
+Variance ratio & VR(1y), equal-weight market & 2.23 \\
+ & VR(1y), median stock & 1.11 \\
+\addlinespace
+Correlation & Avg pairwise, all months & 0.21 \\
+ & Avg pairwise, 2008-01 to 2009-03 & 0.30 \\
+ & Avg pairwise, 2020-02 to 2020-04 & 0.34 \\
+\addlinespace
+GBM & Annual volatility (median) & 0.40 \\
+ & MC vs closed form: SD of z & 0.99 \\
+\addlinespace
+Student-t & Degrees of freedom (median) & 3.34 \\
+\addlinespace
+GARCH & Persistence alpha+beta (median) & 0.942 \\
+\addlinespace
+Merton (MLE) & Jumps per year (median) & 103 \\
+ & Jump share of variance (median) & 0.65 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item VR(q) = Var(q-day log return)/(q Var(daily)); 1 under i.i.d. returns. z = (MC $-$ closed form)/MC SE over 4,150 stock-barrier-horizon cells.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

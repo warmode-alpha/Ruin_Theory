@@ -1,12 +1,12 @@
 Group,Statistic,Value
-Variance ratio,"VR(1y), equal-weight market",2.23
+Variance ratio,"VR(1y), equal-weight market",3.01
 Variance ratio,"VR(1y), median stock",1.11
-Correlation,"Avg pairwise, all months",0.21
-Correlation,"Avg pairwise, 2008-01 to 2009-03",0.30
-Correlation,"Avg pairwise, 2020-02 to 2020-04",0.34
-GBM,Annual volatility (median),0.40
-GBM,MC vs closed form: SD of z,0.99
-Student-t,Degrees of freedom (median),3.34
-GARCH,Persistence alpha+beta (median),0.942
-Merton (MLE),Jumps per year (median),103
-Merton (MLE),Jump share of variance (median),0.65
+Correlation,"Avg pairwise, all months",0.17
+Correlation,"Avg pairwise, 2008-01 to 2009-03",0.27
+Correlation,"Avg pairwise, 2020-02 to 2020-04",0.22
+GBM,Annual volatility (median),0.49
+GBM,MC vs closed form: SD of z,1.00
+Student-t,Degrees of freedom (median),3.33
+GARCH,Persistence alpha+beta (median),0.908
+Merton (MLE),Jumps per year (median),92
+Merton (MLE),Jump share of variance (median),0.64

@@ -18,7 +18,10 @@ Pipeline (in this order)
       (> max_ffill_days) exceeds review_move_threshold, history before the gap is
       dropped. The pre-gap level is typically a frozen, mis-scaled vendor price and
       the true move across the outage cannot be verified. Moves listed as
-      keep_genuine in the manual table are exempt.
+      keep_genuine in the manual table are exempt. Switched off for Prowess
+      (``cleaning.gap_jump_truncate: false``): Prowess stores no rows on no-trade
+      days, so there are no frozen pre-gap prices, and a large move after a
+      suspension is usually a genuine collapse that must stay in the sample.
 3. Trading calendar: a date is an NSE trading day if at least
    ``calendar_min_coverage`` of stocks alive on that date have a price.
 4. Re-index each stock to the calendar between its first and last live price.
@@ -151,7 +154,8 @@ def to_calendar(d: pd.DataFrame, calendar: pd.DatetimeIndex, cfg: Config):
     c = cfg.data.cleaning
     d = d.set_index("date")
     win = calendar[(calendar >= d.index.min()) & (calendar <= d.index.max())]
-    s = d.reindex(win)[["close", "adj_close", "volume"]]
+    keep = [c for c in ["close", "adj_close", "volume", "traded_value"] if c in d.columns]
+    s = d.reindex(win)[keep]
     s.index.name = "date"
     miss = s["adj_close"].isna().values
     s["ffilled"] = False
@@ -215,7 +219,8 @@ def clean(raw: pd.DataFrame, failed: list[str], universe: pd.DataFrame, cfg: Con
             continue
         s, lg, big = to_calendar(fixed[tkr], calendar, cfg)
         exempt = {d for (t, d) in genuine if t == tkr}
-        cut = gap_jump_truncate(s, lg, c.review_move_threshold, exempt)
+        cut = (gap_jump_truncate(s, lg, c.review_move_threshold, exempt)
+               if c.gap_jump_truncate else None)
         if cut is not None:
             dropped = fixed[tkr][fixed[tkr]["date"] < cut]
             fixes.append(pd.DataFrame({"date": dropped["date"], "rule": "gap_jump_truncate",
@@ -251,8 +256,9 @@ def clean(raw: pd.DataFrame, failed: list[str], universe: pd.DataFrame, cfg: Con
     fixes_df = (pd.concat(fixes, ignore_index=True) if fixes
                 else pd.DataFrame(columns=["date", "rule", "ticker"]))
     report = pd.DataFrame(rows).merge(universe[["ticker", "name", "industry"]], on="ticker", how="left")
-    prices = pd.concat(kept, ignore_index=True)[
-        ["date", "ticker", "close", "adj_close", "volume", "ffilled", "vol_status"]]
+    cols = ["date", "ticker", "close", "adj_close", "volume", "ffilled", "vol_status"]
+    prices = pd.concat(kept, ignore_index=True)
+    prices = prices[cols + [c for c in ["traded_value"] if c in prices.columns]]
     wide = prices.pivot(index="date", columns="ticker", values="adj_close").reindex(calendar)
     return CleanResult(
         prices=prices, adj_close_wide=wide, calendar=calendar, stock_report=report,

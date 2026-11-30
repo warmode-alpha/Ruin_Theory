@@ -11,7 +11,11 @@ For each s and horizon T (H = 252·T trading days):
   * size n > 1: ``n_draws`` random portfolios of n distinct stocks from E(s, T),
     equal-weighted at s, buy-and-hold: W_t = (1/n) Σ_i R_{i,t};
   * ruin_b = 1{ min_{1<=t<=H} W_t <= b } on observed days (barrier.py).
-A portfolio's wealth on day t counts as observed only if all n members have a price.
+Within a path, a member in a long trading gap is valued at its last observed price
+(mark to last trade). Exited stocks (delisted, suspended, merged) are held as cash at
+last price x (1 + delta) after their last trade (data/processed/adj_close_wide.parquet
+is built that way by data.prowess_source.extend_exited), so they meet the full-horizon
+rule instead of dropping out.
 
 Estimators
 ----------
@@ -70,6 +74,13 @@ def _draw_weights(rng: np.random.Generator, n_pop: int, n: int, draws: int) -> n
     return w
 
 
+def _ffill_rows(a: np.ndarray) -> np.ndarray:
+    """Forward-fill NaN along axis 0 (time)."""
+    idx = np.where(np.isfinite(a), np.arange(a.shape[0])[:, None], 0)
+    np.maximum.accumulate(idx, axis=0, out=idx)
+    return np.take_along_axis(a, idx, axis=0)
+
+
 def portfolio_wealth(R: np.ndarray, weights: np.ndarray) -> np.ndarray:
     """Buy-and-hold wealth for many portfolios at once.
 
@@ -112,6 +123,11 @@ def run(cfg: Config, prices: pd.DataFrame, elig: pd.DataFrame, sizes=None, n_dra
         Hmax = H[max(feas)]
         js = np.array([col[t] for t in members if t in col])
         R_all = P[i0: i0 + Hmax + 1, js] / P[i0, js]
+        # mark to last trade: inside a long gap (suspension) a member is valued at its
+        # last observed price, so one suspended member no longer blanks the whole
+        # portfolio's wealth path. For a single stock this leaves the running minimum
+        # and the terminal value unchanged.
+        R_all = _ffill_rows(R_all)
 
         for T in feas:
             ok = last_obs[js] >= i0 + H[T]                       # full-horizon rule

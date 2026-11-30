@@ -60,7 +60,9 @@ def main(cfg: Config) -> dict:
 
     # ---- 2. risk measures and rankings -----------------------------------------
     R = log_returns(cfg)
-    prices = pd.read_parquet(proc / "adj_close_wide.parquet")
+    # risk measures use observed market prices only (no post-exit delisting extension)
+    obs_path = proc / "adj_close_wide_observed.parquet"
+    prices = pd.read_parquet(obs_path if obs_path.exists() else proc / "adj_close_wide.parquet")
     b = pd.read_parquet(proc / "benchmark_clean.parquet")
     br = np.log(b["adj_close"].where(~b["ffilled"])).diff()
     meas = risk_measures(R, prices, br, cfg.ruin.trading_days_per_year)

@@ -1,66 +1,397 @@
 ticker,first_date,last_date,n_days_window,n_observed,observed_years,n_ffilled,n_long_gaps,days_in_long_gaps,n_stale,n_spikes,n_gap_jump_truncated,n_vol_missing,n_no_trade,n_review_moves,status,name,industry
-ACMESOLAR,2024-11-13,2026-11-27,504.0,504.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,ACME Solar Holdings Ltd.,Power
-AADHARHFC,2024-05-15,2026-11-27,629.0,629.0,2.496031746031746,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Aadhar Housing Finance Ltd.,Financial Services
-CPPLUS,2025-08-05,2026-11-27,324.0,324.0,1.2857142857142858,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Aditya Infotech Ltd.,Capital Goods
-AEGISVOPAK,2025-06-02,2026-11-27,370.0,370.0,1.4682539682539681,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Aegis Vopak Terminals Ltd.,Oil Gas & Consumable Fuels
-AFCONS,2024-11-04,2026-11-27,511.0,511.0,2.0277777777777777,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Afcons Infrastructure Ltd.,Construction
-ABDL,2024-07-02,2026-11-27,597.0,597.0,2.369047619047619,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Allied Blenders and Distillers Ltd.,Fast Moving Consumer Goods
-ANTHEM,2025-07-21,2026-11-27,335.0,335.0,1.3293650793650793,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Anthem Biosciences Ltd.,Healthcare
-ATHERENERG,2025-05-06,2026-11-27,389.0,389.0,1.5436507936507937,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Ather Energy Ltd.,Automobile and Auto Components
-AIIL,2024-04-23,2026-11-27,644.0,644.0,2.5555555555555554,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Authum Investment & Infrastructure Ltd.,Financial Services
-AZAD,2023-12-28,2026-11-27,720.0,720.0,2.857142857142857,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,excluded:min_history,Azad Engineering Ltd.,Capital Goods
-BAGMANE,,,,,,,,,,,,,,,excluded:no_data,Bagmane Prime Office REIT,Realty
-BAJAJHFL,2024-09-16,2026-11-27,545.0,545.0,2.1626984126984126,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Bajaj Housing Finance Ltd.,Financial Services
-BELRISE,2025-05-28,2026-11-27,373.0,373.0,1.4801587301587302,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Belrise Industries Ltd.,Automobile and Auto Components
-BHARATCOAL,2026-01-19,2026-11-27,211.0,211.0,0.8373015873015873,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Bharat Coking Coal Ltd.,Oil Gas & Consumable Fuels
-BHARTIHEXA,2024-04-12,2026-11-27,650.0,650.0,2.5793650793650795,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Bharti Hexacom Ltd.,Telecommunication
-GROWW,2025-11-12,2026-11-27,258.0,258.0,1.0238095238095237,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Billionbrains Garage Ventures Ltd.,Financial Services
-FIRSTCRY,2024-08-13,2026-11-27,568.0,568.0,2.253968253968254,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Brainbees Solutions Ltd.,Consumer Services
-CANHLIFE,2025-10-17,2026-11-27,274.0,274.0,1.0873015873015872,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Canara HSBC Life Insurance Company Ltd.,Financial Services
-CMPDI,2026-03-30,2026-11-27,164.0,164.0,0.6507936507936508,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Central Mine Planning & Design Institute Ltd.,Services
-CLEANMAX,2026-03-02,2026-11-27,182.0,182.0,0.7222222222222222,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Clean Max Enviro Energy Solutions Ltd.,Power
-DOMS,2023-12-20,2026-11-27,725.0,725.0,2.876984126984127,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,excluded:min_history,DOMS Industries Ltd.,Fast Moving Consumer Goods
-EMCURE,2024-07-10,2026-11-27,591.0,590.0,2.3412698412698414,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Emcure Pharmaceuticals Ltd.,Healthcare
-EMMVEE,2025-11-18,2026-11-27,254.0,254.0,1.007936507936508,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Emmvee Photovoltaic Power Ltd.,Capital Goods
-FRACTAL,2026-02-16,2026-11-27,192.0,192.0,0.7619047619047619,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Fractal Analytics Ltd.,Information Technology
-HDBFS,2025-07-02,2026-11-27,348.0,348.0,1.380952380952381,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,HDB Financial Services Ltd.,Financial Services
-HEGRAPHITE,2026-11-27,2026-11-27,1.0,1.0,0.003968253968253968,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,HEG Ltd.,Capital Goods
-HEXT,2025-02-19,2026-11-27,436.0,435.0,1.7261904761904763,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Hexaware Technologies Ltd.,Information Technology
-HONASA,2023-11-07,2026-11-27,754.0,753.0,2.988095238095238,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Honasa Consumer Ltd.,Fast Moving Consumer Goods
-HYUNDAI,2024-10-22,2026-11-27,520.0,520.0,2.0634920634920637,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Hyundai Motor India Ltd.,Automobile and Auto Components
-ICICIAMC,2025-12-19,2026-11-27,231.0,231.0,0.9166666666666666,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,ICICI Prudential Asset Management Company Ltd.,Financial Services
-INOXINDIA,2023-12-21,2026-11-27,724.0,723.0,2.869047619047619,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,INOX India Ltd.,Capital Goods
-ITCHOTELS,2025-01-29,2026-11-27,452.0,451.0,1.7896825396825398,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,ITC Hotels Ltd.,Consumer Services
-IREDA,2023-11-29,2026-11-27,740.0,740.0,2.9365079365079363,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,excluded:min_history,Indian Renewable Energy Development Agency Ltd.,Financial Services
-IGIL,2024-12-30,2026-11-27,474.0,473.0,1.876984126984127,1.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,International Gemological Institute Ltd.,Services
-IKS,2024-12-19,2026-11-27,480.0,479.0,1.9007936507936507,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Inventurus Knowledge Solutions Ltd.,Information Technology
-JSWCEMENT,2025-08-14,2026-11-27,317.0,317.0,1.257936507936508,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,JSW Cement Ltd.,Construction Materials
-JAINREC,2025-10-06,2026-11-27,283.0,283.0,1.123015873015873,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Jain Resource Recycling Ltd.,Metals & Mining
-JYOTICNC,2024-01-16,2026-11-27,707.0,707.0,2.8055555555555554,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Jyoti CNC Automation Ltd.,Capital Goods
-LGEINDIA,2025-10-14,2026-11-27,277.0,277.0,1.0992063492063493,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,LG Electronics India Ltd.,Consumer Durables
-LENSKART,2025-11-10,2026-11-27,260.0,260.0,1.0317460317460319,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Lenskart Solutions Ltd.,Consumer Services
-MEESHO,2025-12-10,2026-11-27,238.0,238.0,0.9444444444444444,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Meesho Ltd.,Consumer Services
-NTPCGREEN,2024-11-27,2026-11-27,496.0,496.0,1.9682539682539681,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,NTPC Green Energy Ltd.,Power
-OLAELEC,2024-08-09,2026-11-27,570.0,570.0,2.261904761904762,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Ola Electric Mobility Ltd.,Automobile and Auto Components
-ONESOURCE,2025-01-24,2026-11-27,455.0,455.0,1.8055555555555556,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Onesource Specialty Pharma Ltd.,Healthcare
-PWL,2025-11-18,2026-11-27,254.0,254.0,1.007936507936508,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Physicswallah Ltd.,Consumer Services
-PINELABS,2025-11-14,2026-11-27,256.0,256.0,1.0158730158730158,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Pine Labs Ltd.,Financial Services
-PIRAMALFIN,2025-11-07,2026-11-27,261.0,261.0,1.0357142857142858,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Piramal Finance Ltd.,Financial Services
-PREMIERENE,2024-09-03,2026-11-27,554.0,554.0,2.1984126984126986,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Premier Energies Ltd.,Capital Goods
-RUBICON,2025-10-16,2026-11-27,275.0,274.0,1.0873015873015872,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Rubicon Research Ltd.,Healthcare
-SAGILITY,2024-11-12,2026-11-27,505.0,505.0,2.003968253968254,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Sagility Ltd.,Information Technology
-SAILIFE,2024-12-18,2026-11-27,481.0,481.0,1.9087301587301588,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Sai Life Sciences Ltd.,Healthcare
-ENRIN,2025-06-19,2026-11-27,357.0,357.0,1.4166666666666667,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Siemens Energy India Ltd.,Capital Goods
-SWIGGY,2024-11-13,2026-11-27,504.0,504.0,2.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Swiggy Ltd.,Consumer Services
-TBOTEK,2024-05-15,2026-11-27,629.0,629.0,2.496031746031746,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,TBO Tek Ltd.,Consumer Services
-TATACAP,2025-10-13,2026-11-27,278.0,278.0,1.1031746031746033,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Tata Capital Ltd.,Financial Services
-TMCV,2025-11-12,2026-11-27,258.0,258.0,1.0238095238095237,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Tata Motors Ltd.,Capital Goods
-TATATECH,2023-11-30,2026-11-27,739.0,739.0,2.9325396825396823,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.0,0.0,excluded:min_history,Tata Technologies Ltd.,Information Technology
-TENNIND,2025-11-19,2026-11-27,253.0,253.0,1.003968253968254,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Tenneco Clean Air India Ltd.,Automobile and Auto Components
-URBANCO,2025-09-17,2026-11-27,295.0,295.0,1.1706349206349207,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,excluded:min_history,Urban Company Ltd.,Consumer Services
-VAML,2026-06-15,2026-11-27,114.0,114.0,0.4523809523809524,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Vedanta Aluminium Metal Ltd.,Metals & Mining
-VISL,2026-06-15,2026-11-27,114.0,114.0,0.4523809523809524,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Vedanta Iron and Steel Ltd.,Metals & Mining
-VOGL,2026-06-15,2026-11-27,114.0,114.0,0.4523809523809524,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Vedanta Oil and Gas Ltd.,Oil Gas & Consumable Fuels
-VEDPOWER,2026-06-15,2026-11-27,114.0,114.0,0.4523809523809524,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,excluded:min_history,Vedanta Power Ltd.,Power
-VMM,2024-12-18,2026-11-27,481.0,481.0,1.9087301587301588,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Vishal Mega Mart Ltd.,Consumer Services
-WAAREEENER,2024-10-28,2026-11-27,516.0,516.0,2.0476190476190474,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0,0.0,excluded:min_history,Waaree Energies Ltd.,Capital Goods
+ABMKNO,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,A B M KNOWLEDGEWARE LTD.,Computer software
+INDOMIM,2026-07-30,2026-09-30,44,44,0.1746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,INDO-MIM LTD.,Castings & forgings
+AKCAPIT,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,A K CAPITAL SERVICES LTD.,Diversified financial services
+SUNRAKSHAK,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SUNRAKSHAKK INDUSTRIES INDIA LTD.,Cloth
+ADDIND,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,ADDI INDUSTRIES LTD.,Other fund based financial services
+BLUECLOUDS,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,BLUE CLOUD SOFTECH SOLUTIONS LTD.,Computer software
+ADROITIND,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,ADROIT INDUSTRIES (INDIA) LTD.,Other automobile ancillaries
+ALFREDHE,2026-08-17,2026-09-29,31,29,0.11507936507936507,2,0,0,0,0,0,0,0,0,excluded:min_history,ALFRED HERBERT (INDIA) LTD.,Other fund based financial services
+ALUFLUOR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ALUFLUORIDE LTD.,Inorganic chemicals
+AMAL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AMAL LTD.,Inorganic chemicals
+AMBALALSA,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,AMBALAL SARABHAI ENTERPRISES LTD.,Diversified non-financial services
+ANSALBU,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,ANSAL BUILDWELL LTD.,Housing construction
+ARDEE,2026-08-12,2026-09-30,35,35,0.1388888888888889,0,0,0,0,0,0,0,0,0,excluded:min_history,ARDEE INDUSTRIES LTD.,Diversified metal & metal products
+BNAGROCHEM,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,BN AGROCHEM LTD.,Wholesale trading
+ARYAMAN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ARYAMAN FINANCIAL SERVICES LTD.,Other fee based financial services
+ASHIKAG,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ASHIKA GLOBAL SECURITIES LTD.,Other fund based financial services
+ASHUTOSH,2026-09-07,2026-09-30,17,17,0.06746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,ASHUTOSH FIBRE LTD.,Cotton & blended yarn
+BLACKROSE,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BLACK ROSE INDS. LTD.,Wholesale trading
+ASTAR,2026-04-20,2026-09-30,114,101,0.4007936507936508,13,0,0,0,0,0,0,0,0,excluded:min_history,ASIAN STAR CO. LTD.,Gems & jewellery
+ASIANTNE,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ASIAN TEA & EXPORTS LTD.,Wholesale trading
+HINDALUMI,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,HIND ALUMINIUM INDS. LTD.,Other fund based financial services
+RRIL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,R R I L LTD.,Other fund based financial services
+ATCOM,2005-08-01,2005-10-07,48,48,0.19047619047619047,0,0,0,0,0,0,0,0,0,excluded:min_history,ATCOM TECHNOLOGIES LTD.,Business services & consultancy
+AUSTENG,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AUSTIN ENGINEERING CO. LTD.,General purpose machinery
+ACGL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AUTOMOBILE CORPN. OF GOA LTD.,Other automobile ancillaries
+AVAILFC,2026-04-20,2026-06-03,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,AVAILABLE FINANCE LTD.,Other fund based financial services
+SARTHAKIND,2011-12-19,2012-09-05,183,63,0.25,22,4,98,0,0,0,0,0,0,excluded:min_history,SARTHAK INDUSTRIES LTD.,Wholesale trading
+AXTEL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AXTEL INDUSTRIES LTD.,Industrial machinery
+BNALTD,2026-04-20,2026-09-29,113,94,0.373015873015873,19,0,0,0,0,0,0,0,0,excluded:min_history,B & A LTD.,Tea
+BI,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BILCARE LTD.,Diversified non-financial services
+BPLSANUTIL,2005-08-01,2005-10-07,48,43,0.17063492063492064,5,0,0,0,0,0,0,0,0,excluded:min_history,B S APPLIANCES LTD.,Other domestic appliances
+BPLREFRIG,2005-08-01,2005-10-07,48,48,0.19047619047619047,0,0,0,0,0,0,0,0,0,excluded:min_history,B S REFRIGERATORS LTD.,"Plastic furniture, floorings & miscellaneous items"
+BPLSANTECH,2005-08-02,2005-09-29,41,41,0.1626984126984127,0,0,0,0,0,0,0,0,0,excluded:min_history,B S T LTD.,Consumer electronics
+BAJAJST,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BAJAJ STEEL INDS. LTD.,Industrial machinery
+BANKPUNJAB,2005-08-01,2005-10-05,46,46,0.18253968253968253,0,0,0,0,0,0,0,0,0,excluded:min_history,BANK OF PUNJAB LTD. [MERGED],Banking services
+POEL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,P O C L ENTERPRISES LTD.,Diversified manufacturing
+BEEKAY,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BEEKAY STEEL INDS. LTD.,Steel
+BLEL,2026-08-19,2026-09-30,30,30,0.11904761904761904,0,0,0,0,0,0,0,0,0,excluded:min_history,BEHARI LAL ENGINEERING LTD.,Diversified metal & metal products
+BENARAS,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,BENARES HOTELS LTD.,Hotels & restaurants
+BENGALASM,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BENGAL & ASSAM CO. LTD.,Other fund based financial services
+SRIKPRIND,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,SRI K P R INDUSTRIES LTD.,Renewable electricity
+BPLPHARMA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,BHARAT PARENTERALS LTD.,Drugs & pharmaceuticals
+BIRLAPREC,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BIRLA PRECISION TECHNOLOGIES LTD.,Machine tools
+BRAHMINFRA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,BRAHMAPUTRA INFRASTRUCTURE LTD.,Industrial construction
+ONIXSOLAR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ONIX SOLAR ENERGY LTD.,Wholesale trading
+FEDDERSHOL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,FEDDERS HOLDING LTD.,Other fund based financial services
+BRIGHTBR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,BRIGHT BROTHERS LTD.,"Plastic furniture, floorings & miscellaneous items"
+CGVAK,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,C G-V A K SOFTWARE & EXPORTS LTD.,Computer software
+CPL,2026-07-23,2026-09-30,49,49,0.19444444444444445,0,0,0,0,0,0,0,0,0,excluded:min_history,CAPTAIN POLYPLAST LTD.,"Plastic tubes, pipes, fittings & sheets"
+TOYAMSL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,TOYAM SPORTS LTD.,Other fund based financial services
+SEIL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SHANTI EDUCATIONAL INITIATIVES LTD.,Wholesale trading
+CLAYCRAFT,2026-06-24,2026-09-30,69,69,0.27380952380952384,0,0,0,0,0,0,0,0,0,excluded:min_history,CLAY CRAFT INDIA LTD.,Ceramic products
+COMFINTE,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,COMFORT INTECH LTD.,Wholesale trading
+COMPEAU,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,COMPETENT AUTOMOBILES CO. LTD.,Wholesale trading
+COREPARENT,2005-08-01,2005-12-14,93,93,0.36904761904761907,0,0,0,0,0,0,0,0,0,excluded:min_history,YOGI HEALTHCARE LTD.,Drugs & pharmaceuticals
+CRAVATEX,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,CRAVATEX LTD.,Diversified non-financial services
+CRSL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,CRESSANDA RAILWAY SOLUTIONS LTD.,Wholesale trading
+SQRDSFWARE,2005-08-01,2005-10-07,48,48,0.19047619047619047,0,0,0,0,0,0,0,0,0,excluded:min_history,D S Q SOFTWARE LTD.,Computer software
+DAICHI,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,DAI-ICHI KARKARIA LTD.,Other chemical products
+VELJAN,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,VELJAN DENISON LTD.,Other automobile ancillaries
+DHABRIYA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,DHABRIYA POLYWOOD LTD.,"Plastic furniture, floorings & miscellaneous items"
+KANCOTEA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,KANCO TEA & INDS. LTD.,Tea
+GRANDOAK,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,GRAND OAK CANYONS DISTILLERY LTD.,Other fund based financial services
+DHOOTTRANS,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,DHOOT TRANSMISSION LTD.,Other automobile ancillaries
+DISAQ,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,DISA INDIA LTD.,Industrial machinery
+DRAGARWQ,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,DR. AGARWAL'S EYE HOSPITAL LTD.,Health services
+FERMENTA,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,FERMENTA BIOTECH LTD.,Drugs & pharmaceuticals
+ELCIDIN,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ELCID INVESTMENTS LTD.,Other fund based financial services
+SHRIKRISH,2026-04-20,2026-09-30,114,109,0.43253968253968256,5,0,0,0,0,0,0,0,0,excluded:min_history,SHRI KRISHNA DEVCON LTD.,Other construction & allied activities
+ELPROINTL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ELPRO INTERNATIONAL LTD.,Diversified
+EMPIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,EMPIRE INDUSTRIES LTD.,Diversified non-financial services
+COCKERILL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,JOHN COCKERILL INDIA LTD.,Industrial machinery
+FREDUN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,FREDUN PHARMACEUTICALS LTD.,Drugs & pharmaceuticals
+FRONTSP,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,FRONTIER SPRINGS LTD.,Other transport equipment & ancillaries
+GRAVISSHO,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,GRAVISS HOSPITALITY LTD.,Hotels & restaurants
+QUINT,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,QUINT DIGITAL LTD.,Other fund based financial services
+METROGLOBL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,METROGLOBAL LTD.,Wholesale trading
+CFEL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,CONFIDENCE FUTURISTIC ENERGETECH LTD.,Wholesale trading
+GUJSTATFIN,2015-12-08,2015-12-08,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,GUJARAT STATE FINANCIAL CORPN.,Other asset financing services
+HBESD,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,H B ESTATE DEVELOPERS LTD.,Hotels & restaurants
+HBPOR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,H B PORTFOLIO LTD.,Wholesale trading
+HALDYNGL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,HALDYN GLASS LTD.,Glass & glassware
+EMPOWER,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,EMPOWER INDIA LTD.,Wholesale trading
+HRYNSHP,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,HARIYANA SHIP BREAKERS LTD.,Other fund based financial services
+HARYANSHET,2005-08-01,2005-10-07,48,48,0.19047619047619047,0,0,0,0,0,0,0,0,0,excluded:min_history,HARYANA SHEET GLASS LTD.,Glass & glassware
+HAWKINCOOK,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,HAWKINS COOKERS LTD.,Other domestic appliances
+HEROMOTORS,2026-09-23,2026-09-30,6,6,0.023809523809523808,0,0,0,0,0,0,0,0,0,excluded:min_history,HERO MOTORS LTD.,Other automobile ancillaries
+HEXAGON,2026-06-12,2026-09-30,77,77,0.3055555555555556,0,0,0,0,0,0,0,0,0,excluded:min_history,HEXAGON NUTRITION LTD.,Processed foods
+UDAYJEW,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,UDAY JEWELLERY INDS. LTD.,Wholesale trading
+HINDADH,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,HINDUSTAN ADHESIVES LTD.,Plastic packaging goods
+HTEL,2026-09-01,2026-09-30,21,21,0.08333333333333333,0,0,0,0,0,0,0,0,0,excluded:min_history,HY-TECH ENGINEERS LTD.,Other automobile ancillaries
+ISTLTD,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,I S T LTD.,Diversified
+ITL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,I T L INDUSTRIES LTD.,Machine tools
+AZADIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AZAD INDIA MOBILITY LTD.,Other fund based financial services
+IWP,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,INDIAN WOOD PRODUCTS CO. LTD.,Dyes & pigments
+INDOKEM,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,INDOKEM LTD.,Dyes & pigments
+INDPRUD,2026-04-20,2026-09-30,114,109,0.43253968253968256,5,0,0,0,0,0,0,0,0,excluded:min_history,INDUSTRIAL & PRUDENTIAL INVST. CO. LTD.,Other fund based financial services
+INVPRECQ,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,INVESTMENT & PRECISION CASTINGS LTD.,Castings & forgings
+JSIPL,2026-09-23,2026-09-30,6,6,0.023809523809523808,0,0,0,0,0,0,0,0,0,excluded:min_history,JINDAL SUPREME (INDIA) LTD.,Steel pipes & tubes
+JENBURPH,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,JENBURKT PHARMACEUTICALS LTD.,Drugs & pharmaceuticals
+VASUPRADA,2026-08-17,2026-09-28,30,21,0.08333333333333333,9,0,0,0,0,0,0,0,0,excluded:min_history,SHRI VASUPRADA PLANTATIONS LTD.,Tea
+JYOTIRES,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,JYOTI RESINS & ADHESIVES LTD.,Other chemical products
+KJMCFIN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,K J M C FINANCIAL SERVICES LTD.,Other fund based financial services
+KALYANI,2022-03-02,2026-08-28,1115,5,0.01984126984126984,0,2,1110,0,0,0,0,0,0,excluded:min_history,KALYANI COMMERCIALS LTD.,Wholesale trading
+PRISMX,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PRISMX GLOBAL VENTURES LTD.,Wholesale trading
+KAMANWALA,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,KAMANWALA HOUSING CONSTRUCTION LTD.,Other fund based financial services
+KANCHI,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,KANCHI KARPOORAM LTD.,Organic chemicals
+KANOHAR,2026-09-16,2026-09-30,11,11,0.04365079365079365,0,0,0,0,0,0,0,0,0,excluded:min_history,KANOHAR ELECTRICALS LTD.,"Generators, transformers & switchgears"
+KARAMTARA,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,KARAMTARA ENGINEERING LTD.,Other ferrous metal products
+ELITECON,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ELITECON INTERNATIONAL LTD.,Tobacco products
+NITTAGELA,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,NITTA GELATIN INDIA LTD.,Other chemical products
+KLBRENG-B,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,KILBURN ENGINEERING LTD.,Industrial construction
+3BBLACKBIO,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,3B BLACKBIO DX LTD.,Pesticides
+KIRANVYPAR,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,KIRAN VYAPAR LTD.,Other fund based financial services
+KOTIC,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,KOTHARI INDUSTRIAL CORPN. LTD.,Wholesale trading
+PARNAXLAB,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PARNAX LAB LTD.,Drugs & pharmaceuticals
+KUSUMGAR,2026-07-15,2026-09-30,55,55,0.21825396825396826,0,0,0,0,0,0,0,0,0,excluded:min_history,KUSUMGAR LTD.,Man-made filaments & fibres
+GYFTR,2026-07-10,2026-09-30,58,58,0.23015873015873015,0,0,0,0,0,0,0,0,0,excluded:min_history,GYFTR LTD.,Other fund based financial services
+LKPSEC,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,L K P SECURITIES LTD.,Securities broking
+ACSTECH,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,A C S TECHNOLOGIES LTD.,Computer software
+LADDERUP,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,LADDERUP FINANCE LTD.,Other fund based financial services
+LAHOTIOV,2026-04-20,2026-09-30,114,112,0.4444444444444444,2,0,0,0,0,0,0,0,0,excluded:min_history,LAHOTI OVERSEAS LTD.,Wholesale trading
+LALITHAA,2026-08-24,2026-09-30,27,27,0.10714285714285714,0,0,0,0,0,0,0,0,0,excluded:min_history,LALITHAA JEWELLERY MART LTD.,Gems & jewellery
+LEENEE,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,LEE & NEE SOFTWARES (EXPORTS) LTD.,Computer software
+GNRL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,GUJARAT NATURAL RESOURCES LTD.,Other fund based financial services
+LOTUSCHO,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,LOTUS CHOCOLATE CO. LTD.,Cocoa products & confectionery
+MERCANTILE,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,MERCANTILE VENTURES LTD.,Business services & consultancy
+MKEXIM,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,M K EXIM (INDIA) LTD.,Wholesale trading
+MCCHRLS-B,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,MAC CHARLES (INDIA) LTD.,Other fund based financial services
+MADHURKNIT,2026-09-01,2026-09-30,21,18,0.07142857142857142,3,0,0,0,0,0,0,0,0,excluded:min_history,MADHUR KNIT CRAFTS LTD.,Other textiles
+MAFATIND,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,MAFATLAL INDUSTRIES LTD.,Wholesale trading
+MAJESAUT,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,MAJESTIC AUTO LTD.,Diversified
+MAKERSL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MAKERS LABORATORIES LTD.,Drugs & pharmaceuticals
+MANIKA,2026-09-21,2026-09-30,8,8,0.031746031746031744,0,0,0,0,0,0,0,0,0,excluded:min_history,MANIKA PLASTECH LTD.,"Plastic furniture, floorings & miscellaneous items"
+WARDINMOBI,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,WARDWIZARD INNOVATIONS & MOBILITY LTD.,Two & three wheelers
+ABANSENT,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ABANS ENTERPRISES LTD.,Wholesale trading
+MEDICAPQ,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MEDICAPS LTD.,Other construction & allied activities
+MENNPIS,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,MENON PISTONS LTD.,Other automobile ancillaries
+MERCURYEV,2026-06-02,2026-09-30,85,85,0.3373015873015873,0,0,0,0,0,0,0,0,0,excluded:min_history,MERCURY EV-TECH LTD.,Passenger vehicles
+MLKFOOD,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MILKFOOD LTD.,Dairy products
+MINALIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MINAL INDUSTRIES LTD.,Gems & jewellery
+SCANSTL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SCAN STEELS LTD.,Steel
+MUKESHB,2026-08-17,2026-09-30,32,26,0.10317460317460317,6,0,0,0,0,0,0,0,0,excluded:min_history,MUKESH BABU FINANCIAL SERVICES LTD.,Other fund based financial services
+MADHAVIPL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,MADHAV INFRA PROJECTS LTD.,Infrastructural construction
+MYSORPETRO,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,MYSORE PETRO CHEMICALS LTD.,Wholesale trading
+NIMBSPROJ,2026-04-06,2026-09-30,123,123,0.4880952380952381,0,0,0,0,0,0,0,0,0,excluded:min_history,NIMBUS PROJECTS LTD.,Other fund based financial services
+DHATRE,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,DHATRE UDYOG LTD.,Steel
+NATIONSTD,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,NATIONAL STANDARD (INDIA) LTD.,Diversified
+NEAGI,2026-04-22,2026-09-29,111,82,0.3253968253968254,29,0,0,0,0,0,0,0,0,excluded:min_history,NEELAMALAI AGRO INDS. LTD.,Tea
+SWISSMLTRY,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SWISS MILITARY CONSUMER GOODS LTD.,Wholesale trading
+NICCOPAR,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,NICCO PARKS & RESORTS LTD.,Other recreational & allied services
+NILE,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,NILE LTD.,Other non-ferrous metals & metal products
+NIRLON,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,NIRLON LTD.,Business services & consultancy
+ODYCORP,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ODYSSEY CORPORATION LTD.,Other fund based financial services
+OPTIMYSTIX,2026-08-14,2026-09-30,33,33,0.13095238095238096,0,0,0,0,0,0,0,0,0,excluded:min_history,OPTIMYSTIX ENTERTAINMENT INDIA LTD.,Production & distribution of films
+ORIRAIL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ORIENTAL RAIL INFRASTRUCTURE LTD.,Other transport equipment & ancillaries
+ONEGLOBAL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ONE GLOBAL SERVICE PROVIDER LTD.,Wholesale trading
+PBMPOLY,2026-08-17,2026-09-30,32,24,0.09523809523809523,8,0,0,0,0,0,0,0,0,excluded:min_history,P B M POLYTEX LTD.,Cotton & blended yarn
+PACIFICI,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PACIFIC INDUSTRIES LTD.,Minerals
+PANCHMAHQ,2026-08-17,2026-09-30,32,24,0.09523809523809523,8,0,0,0,0,0,0,0,0,excluded:min_history,PANCHMAHAL STEEL LTD.,Steel
+YOGI,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,YOGI LTD.,Wholesale trading
+HAZOOR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,HAZOOR MULTI PROJECTS LTD.,Other construction & allied activities
+PML,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,PAUL MERCHANTS LTD.,Other financial services
+PERMAGN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PERMANENT MAGNETS LTD.,Miscellaneous manufactured articles
+PHOENXINTL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PHOENIX INTERNATIONAL LTD.,Business services & consultancy
+PIONRINV,2026-04-20,2026-09-30,114,112,0.4444444444444444,2,0,0,0,0,0,0,0,0,excluded:min_history,PIONEER INVESTCORP LTD.,Other fund based financial services
+POLYSPIN,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,POLYSPIN EXPORTS LTD.,Plastic packaging goods
+VOITHPAPR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VOITH PAPER FABRICS INDIA LTD.,Other textiles
+POWERICA,2026-04-02,2026-09-30,124,124,0.49206349206349204,0,0,0,0,0,0,0,0,0,excluded:min_history,POWERICA LTD.,"Generators, transformers & switchgears"
+PRASOLCHEM,2026-09-16,2026-09-30,11,11,0.04365079365079365,0,0,0,0,0,0,0,0,0,excluded:min_history,PRASOL CHEMICALS LTD.,Other chemical products
+PRADPME,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,PRADEEP METALS LTD.,Castings & forgings
+PREMCO,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,PREMCO GLOBAL LTD.,Other textiles
+ADVIKCA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ADVIK CAPITAL LTD.,Other fund based financial services
+NTCIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,N T C INDUSTRIES LTD.,Tobacco products
+RMC,2026-04-01,2026-09-30,125,125,0.49603174603174605,0,0,0,0,0,0,0,0,0,excluded:min_history,R M C SWITCHGEARS LTD.,"Generators, transformers & switchgears"
+MOHITE,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MOHITE INDUSTRIES LTD.,Cotton & blended yarn
+RSDFIN,2026-04-20,2026-09-29,113,106,0.42063492063492064,7,0,0,0,0,0,0,0,0,excluded:min_history,R S D FINANCE LTD.,Other fund based financial services
+RTSPOWR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,R T S POWER CORPN. LTD.,"Generators, transformers & switchgears"
+SHUKRAPHAR,2026-08-14,2026-09-30,33,33,0.13095238095238096,0,0,0,0,0,0,0,0,0,excluded:min_history,SHUKRA PHARMACEUTICALS LTD.,Diversified non-financial services
+WELSPLSOL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,WELSPUN SPECIALTY SOLUTIONS LTD.,Steel
+HAMPTON,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,HAMPTON SKY REALTY LTD.,Other construction & allied activities
+RIR,2026-07-16,2026-09-30,54,54,0.21428571428571427,0,0,0,0,0,0,0,0,0,excluded:min_history,R I R POWER ELECTRONICS LTD.,Other electronics
+SAB,2026-08-17,2026-09-25,29,23,0.09126984126984126,6,0,0,0,0,0,0,0,0,excluded:min_history,S A B INDUSTRIES LTD.,Other construction & allied activities
+SBIFUNDS,2026-07-21,2026-09-30,51,51,0.20238095238095238,0,0,0,0,0,0,0,0,0,excluded:min_history,S B I FUNDS MGMT. LTD.,Asset management services (mutual funds)
+SBIHOMEFIN,2005-08-01,2005-10-04,45,45,0.17857142857142858,0,0,0,0,0,0,0,0,0,excluded:min_history,S B I HOME FINANCE LTD.,Housing finance services
+SPELS,2026-08-17,2026-09-28,30,21,0.08333333333333333,9,0,0,0,0,0,0,0,0,excluded:min_history,S P E L SEMICONDUCTOR LTD.,Other electronics
+KAMAHOLD,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,KAMA HOLDINGS LTD.,Other fund based financial services
+NIVINFRA,2013-06-20,2014-01-06,136,35,0.1388888888888889,17,6,84,0,0,0,0,0,0,excluded:min_history,WE INTERNET LTD.,Telecommunication services
+SAICAPI,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,SAI CAPITAL LTD.,Other fund based financial services
+SEKURITIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SAINT-GOBAIN SEKURIT INDIA LTD.,Glass & glassware
+SAMINDUS,2012-08-28,2014-12-09,564,65,0.25793650793650796,23,11,476,0,0,0,0,0,0,excluded:min_history,SAM INDUSTRIES LTD.,Diversified
+ZSARACOM,2026-04-20,2026-09-30,114,113,0.44841269841269843,1,0,0,0,0,0,0,0,0,excluded:min_history,SARASWATI COMMERCIAL (INDIA) LTD.,Other fund based financial services
+VEDAVAAG,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VEDAVAAG SYSTEMS LTD.,Computer software
+SAYAJIIND,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SAYAJI INDUSTRIES LTD.,Starches
+SGLRES,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,S G L RESOURCES LTD.,Diversified non-financial services
+ELANTAS,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ELANTAS BECK INDIA LTD.,Paints & varnishes
+KMCSHIL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,K M C SPECIALITY HOSPITALS (INDIA) LTD.,Health services
+SHAIVAL,2015-10-01,2026-09-17,2715,67,0.26587301587301587,40,34,2608,0,0,0,0,0,0,excluded:min_history,SHAIVAL REALITY LTD.,Diversified
+SAHLIBHFI,2026-04-10,2026-09-30,119,119,0.4722222222222222,0,0,0,0,0,0,0,0,0,excluded:min_history,SHALIBHADRA FINANCE LTD.,Other asset financing services
+SHINDL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SHARAT INDUSTRIES LTD.,Marine foods
+SHERVANI,2026-08-17,2026-09-30,32,30,0.11904761904761904,2,0,0,0,0,0,0,0,0,excluded:min_history,SHERVANI INDUSTRIAL SYNDICATE LTD.,Housing construction
+SHILGRAVQ,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHILP GRAVURES LTD.,Industrial machinery
+SHIVACEM,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHIVA CEMENT LTD.,Cement
+SHIVAAGRO,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHIVA GLOBAL AGRO INDS. LTD.,Fertilisers
+SAPPL,2026-04-21,2026-09-30,113,113,0.44841269841269843,0,0,0,0,0,0,0,0,0,excluded:min_history,SHREE AJIT PULP & PAPER LTD.,Paper & newsprint
+SGRL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHREE GANESH REMEDIES LTD.,Drugs & pharmaceuticals
+SHRVINDPPR,2005-08-01,2005-12-05,86,85,0.3373015873015873,1,0,0,0,0,0,0,0,0,excluded:min_history,SHREE VINDHYA PAPER MILLS LTD.,Paper & newsprint
+SHBAJRG,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SHRI BAJRANG ALLIANCE LTD.,Steel
+SHRJAGP,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHRI JAGDAMBA POLYMERS LTD.,Other textiles
+SHRIRAMINV,2005-08-01,2005-12-13,92,92,0.36507936507936506,0,0,0,0,0,0,0,0,0,excluded:min_history,SHRIRAM INVESTMENTS LTD. [MERGED],Other asset financing services
+SHARDUL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SHARDUL SECURITIES LTD.,Other fund based financial services
+SWARNSAR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SWARNSARITA JEWELS INDIA LTD.,Gems & jewellery
+SIKA,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SIKA INTERPLANT SYSTEMS LTD.,Mining & construction equipment
+SIMPLXREA,2026-08-17,2026-09-30,32,29,0.11507936507936507,3,0,0,0,0,0,0,0,0,excluded:min_history,SIMPLEX REALTY LTD.,Other fund based financial services
+SKYWAYS,2026-09-01,2026-09-30,21,21,0.08333333333333333,0,0,0,0,0,0,0,0,0,excluded:min_history,SKYWAYS AIR SERVICES LTD.,Air transport services
+TECHNVISN,2026-04-21,2026-09-30,113,113,0.44841269841269843,0,0,0,0,0,0,0,0,0,excluded:min_history,TECHNVISION VENTURES LTD.,Computer software
+SONAL,2026-04-21,2026-09-30,113,82,0.3253968253968254,31,0,0,0,0,0,0,0,0,excluded:min_history,SONAL MERCANTILE LTD.,Other fund based financial services
+ECORECO,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ECO RECYCLING LTD.,Wholesale trading
+TGVSL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,T G V SRAAC LTD.,Caustic soda
+STLSTRINF,2026-08-18,2026-09-30,31,30,0.11904761904761904,1,0,0,0,0,0,0,0,0,excluded:min_history,STEEL STRIPS INFRASTRUCTURES LTD.,Diversified non-financial services
+SUMAX,2026-09-02,2026-09-30,20,20,0.07936507936507936,0,0,0,0,0,0,0,0,0,excluded:min_history,SUMAX ENGINEERING LTD.,Other automobile ancillaries
+SUMEDHA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SUMEDHA FISCAL SERVICES LTD.,Other fee based financial services
+SUNLOC,2026-08-17,2026-09-30,32,29,0.11507936507936507,3,0,0,0,0,0,0,0,0,excluded:min_history,SUNIL HEALTHCARE LTD.,Drugs & pharmaceuticals
+SUNSHIEL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SUNSHIELD CHEMICALS LTD.,Other chemical products
+SUPTANERY,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SUPER TANNERY LTD.,Footwear
+SIEL,2026-08-18,2026-09-30,31,29,0.11507936507936507,2,0,0,0,0,0,0,0,0,excluded:min_history,SUPERIOR INDUSTRIAL ENTERPRISES LTD.,Paper products
+SURYALA,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,SURYALATA SPINNING MILLS LTD.,Cotton & blended yarn
+PRAVEG,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,PRAVEG LTD.,Business services & consultancy
+TCPLTD,2010-03-02,2015-01-22,1221,116,0.4603174603174603,47,23,1058,0,0,0,0,0,0,excluded:min_history,T C P LTD.,Inorganic chemicals
+TANAA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,TANEJA AEROSPACE & AVIATION LTD.,Business services & consultancy
+TATAFIN,2005-08-01,2005-08-04,4,4,0.015873015873015872,0,0,0,0,0,0,0,0,0,excluded:min_history,TATA FINANCE LTD. [MERGED],Diversified financial services
+VIRTUALG,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VIRTUAL GLOBAL EDUCATION LTD.,Other fund based financial services
+TEMPSENS,2026-08-28,2026-09-30,23,23,0.09126984126984126,0,0,0,0,0,0,0,0,0,excluded:min_history,TEMPSENS INSTRUMENTS (INDIA) LTD.,Miscellaneous manufactured articles
+TERAI,2026-08-17,2026-09-30,32,27,0.10714285714285714,5,0,0,0,0,0,0,0,0,excluded:min_history,TERAI TEA CO. LTD.,Wholesale trading
+THACKER,2026-04-20,2026-09-30,114,103,0.4087301587301587,11,0,0,0,0,0,0,0,0,excluded:min_history,THACKER & CO. LTD.,Diversified financial services
+THAKDEV,2026-04-21,2026-09-30,113,96,0.38095238095238093,17,0,0,0,0,0,0,0,0,excluded:min_history,THAKKERS DEVELOPERS LTD.,Housing construction
+TIMEX,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,TIMEX GROUP INDIA LTD.,Other consumer goods
+EBIX,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,EBIX LTD.,Online marketplaces
+SHRADDHA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,SHRADDHA PRIME PROJECTS LTD.,Other construction & allied activities
+OPTIFIN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,OPTIMUS FINANCE LTD.,Other fund based financial services
+TRANSPEK,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,TRANSPEK INDUSTRY LTD.,Inorganic chemicals
+TRITONV,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,TRITON VALVES LTD.,Other automobile ancillaries
+TUTIALKA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,TUTICORIN ALKALI CHEMICALS & FERTILIZERS LTD.,Soda ash
+UPHOT,2026-08-18,2026-09-29,30,24,0.09523809523809523,6,0,0,0,0,0,0,0,0,excluded:min_history,U P HOTELS LTD.,Hotels & restaurants
+ULTRAMAR,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,ULTRAMARINE & PIGMENTS LTD.,Inorganic chemicals
+KDGREEN,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,KD GREEN INDUSTRIES LTD.,Wholesale trading
+AVANCE,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AVANCE TECHNOLOGIES LTD.,Wholesale trading
+GRADIENTE,2026-05-08,2026-09-30,101,101,0.4007936507936508,0,0,0,0,0,0,0,0,0,excluded:min_history,GRADIENTE INFOTAINMENT LTD.,Miscellaneous manufactured articles
+VADILENT,2026-08-17,2026-09-30,32,30,0.11904761904761904,2,0,0,0,0,0,0,0,0,excluded:min_history,VADILAL ENTERPRISES LTD.,Wholesale trading
+VATSMUSC,2005-08-08,2007-05-28,448,21,0.08333333333333333,6,6,421,0,0,0,0,0,0,excluded:min_history,LILA WORLD WIDE LTD.,Other fund based financial services
+VGCL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VIBRANT GLOBAL CAPITAL LTD.,Other fund based financial services
+VDOCONINTL,2005-08-01,2006-01-05,109,109,0.43253968253968256,0,0,0,0,0,0,0,0,0,excluded:min_history,VIDEOCON INDUSTRIES LTD. [MERGED],Diversified non-financial services
+GAJA,2026-08-26,2026-09-30,25,25,0.0992063492063492,0,0,0,0,0,0,0,0,0,excluded:min_history,GAJA ALTERNATIVE ASSET MGMT. LTD.,Other fee based financial services
+VIJSOLX,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,VIJAY SOLVEX LTD.,Vegetable oils & products
+VIRAT,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VIRAT INDUSTRIES LTD.,Readymade garments
+WHBRADY,2026-08-18,2026-09-30,31,28,0.1111111111111111,3,0,0,0,0,0,0,0,0,excluded:min_history,W H BRADY & CO. LTD.,Diversified non-financial services
+WPIL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,W P I L LTD.,Industrial construction
+WIMPLAST,2026-04-20,2026-06-08,34,34,0.1349206349206349,0,0,0,0,0,0,0,0,0,excluded:min_history,WIM PLAST LTD. [MERGED],"Plastic furniture, floorings & miscellaneous items"
+WIMCOLTD,2005-08-01,2005-12-06,87,87,0.34523809523809523,0,0,0,0,0,0,0,0,0,excluded:min_history,WIMCO LTD. [MERGED],Diversified non-financial services
+DECNGOLD,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,DECCAN GOLD MINES LTD.,Other fund based financial services
+ZFSTEERING,2026-04-21,2026-09-30,113,113,0.44841269841269843,0,0,0,0,0,0,0,0,0,excluded:min_history,Z F STEERING GEAR (INDIA) LTD.,Other automobile ancillaries
+CHEMCRUX,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,CHEMCRUX ENTERPRISES LTD.,Organic chemicals
+PRAMODINI,2026-08-19,2026-09-30,30,30,0.11904761904761904,0,0,0,0,0,0,0,0,0,excluded:min_history,PRAMODINI MEDICARE LTD.,Health services
+LASERPOWER,2026-07-16,2026-09-30,54,54,0.21428571428571427,0,0,0,0,0,0,0,0,0,excluded:min_history,LASER POWER & INFRA LTD.,Wires & cables
+TRANSCOR,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,TRANSCORP INTERNATIONAL LTD.,Other financial services
+HAPPY,2026-07-16,2026-09-30,54,54,0.21428571428571427,0,0,0,0,0,0,0,0,0,excluded:min_history,HAPPY STEELS LTD.,Castings & forgings
+ARCL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,A R C L ORGANICS LTD.,Organic chemicals
+BLIL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BALMER LAWRIE INVSTS. LTD.,Other fund based financial services
+VIVIDEL,2026-04-07,2026-09-30,122,122,0.48412698412698413,0,0,0,0,0,0,0,0,0,excluded:min_history,VIVID ELECTROMECH LTD.,Wholesale trading
+ARCIL,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,ASSET RECONSTRUCTION CO. (INDIA) LTD.,Diversified
+MPDL,2026-08-18,2026-09-30,31,30,0.11904761904761904,1,0,0,0,0,0,0,0,0,excluded:min_history,M P D L LTD.,Other construction & allied activities
+SAIPARENT,2026-04-02,2026-09-30,124,124,0.49206349206349204,0,0,0,0,0,0,0,0,0,excluded:min_history,SAI PARENTERAL'S LTD.,Drugs & pharmaceuticals
+ASSAMENT,2026-08-17,2026-09-30,32,19,0.07539682539682539,13,0,0,0,0,0,0,0,0,excluded:min_history,ASSAM ENTRADE LTD.,Other fund based financial services
+VIVOBIOT,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,VIVO BIO TECH LTD.,Drugs & pharmaceuticals
+VOGL,2026-06-15,2026-09-30,76,76,0.30158730158730157,0,0,0,0,0,0,0,0,0,excluded:min_history,VEDANTA OIL & GAS LTD.,Other construction & allied activities
+TECHNOCRAF,2026-08-14,2026-09-30,33,33,0.13095238095238096,0,0,0,0,0,0,0,0,0,excluded:min_history,TECHNOCRAFT VENTURES LTD.,Infrastructural construction
+KPL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,KWALITY PHARMACEUTICALS LTD.,Drugs & pharmaceuticals
+RENVL,2006-02-24,2006-07-24,104,104,0.4126984126984127,0,0,0,0,0,0,0,0,0,excluded:min_history,RELIANCE ENERGY VENTURES LTD. [MERGED],Diversified financial services
+RCAPVL,2006-02-21,2006-07-24,107,107,0.4246031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,RELIANCE CAPITAL VENTURES LTD. [MERGED],Other fund based financial services
+QVC,2018-04-06,2018-09-05,106,8,0.031746031746031744,8,3,90,0,0,0,0,0,0,excluded:min_history,QVC REALTY CO. LTD. [MERGED],Other construction & allied activities
+VEDPOWER,2026-06-15,2026-09-30,76,76,0.30158730158730157,0,0,0,0,0,0,0,0,0,excluded:min_history,VEDANTA POWER LTD.,Conventional electricity
+BTTL,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,BHILWARA TECHNICAL TEXTILES LTD.,Other textiles
+TELEMARINE,2011-07-01,2011-12-23,118,118,0.46825396825396826,0,0,0,0,0,0,0,0,0,excluded:min_history,TELEDATA MARINE SOLUTIONS LTD.,Computer software
+TAMBOLIIN,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,TAMBOLI INDUSTRIES LTD.,Other fund based financial services
+AEROPLANE,2026-04-02,2026-09-30,124,124,0.49206349206349204,0,0,0,0,0,0,0,0,0,excluded:min_history,AMIR CHAND JAGDISH KUMAR (EXPORTS) LTD.,Other agricultural products
+SYMBIOTEC,2026-09-01,2026-09-30,21,21,0.08333333333333333,0,0,0,0,0,0,0,0,0,excluded:min_history,SYMBIOTEC PHARMALAB LTD.,Drugs & pharmaceuticals
+ENKEIWHEL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,ENKEI WHEELS (INDIA) LTD.,Other automobile ancillaries
+SAMRUDDHI,2010-06-29,2010-08-23,40,40,0.15873015873015872,0,0,0,0,0,0,0,0,0,excluded:min_history,SAMRUDDHI CEMENT LTD. [MERGED],Cement
+SVGLOBAL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,S V GLOBAL MILL LTD.,Other fund based financial services
+MPIMANIPAL,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,MANIPAL PAYMENT & IDENTITY SOLUTIONS LTD.,Miscellaneous manufactured articles
+VARMORA,2026-09-29,2026-09-30,2,2,0.007936507936507936,0,0,0,0,0,0,0,0,0,excluded:min_history,VARMORA GRANITO LTD.,Ceramic products
+SHANKESH,2026-08-25,2026-09-30,26,26,0.10317460317460317,0,0,0,0,0,0,0,0,0,excluded:min_history,SHANKESH JEWELLERS LTD.,Gems & jewellery
+LUMINO,2026-09-03,2026-09-30,19,19,0.07539682539682539,0,0,0,0,0,0,0,0,0,excluded:min_history,LUMINO INDUSTRIES LTD.,Industrial construction
+APOORVA,2026-08-20,2026-09-30,29,21,0.08333333333333333,8,0,0,0,0,0,0,0,0,excluded:min_history,APOORVA LEASING FINANCE & INVST. CO. LTD.,Other fund based financial services
+PRIORITY,2026-09-04,2026-09-30,18,18,0.07142857142857142,0,0,0,0,0,0,0,0,0,excluded:min_history,PRIORITY JEWELS LTD.,Gems & jewellery
+EASTWEST,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,EAST WEST FREIGHT CARRIERS LTD.,Air transport services
+ELEVATE,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,ELEVATE CAMPUSES LTD.,Education
+MANIPALHOS,2026-08-05,2026-09-30,40,40,0.15873015873015872,0,0,0,0,0,0,0,0,0,excluded:min_history,MANIPAL HEALTH ENTERPRISES LTD.,Health services
+HORIZONIND,2026-08-24,2026-09-30,27,27,0.10714285714285714,0,0,0,0,0,0,0,0,0,excluded:min_history,HORIZON INDUSTRIAL PARKS LTD.,Other construction & allied activities
+GLASSWALL,2026-09-16,2026-09-30,11,11,0.04365079365079365,0,0,0,0,0,0,0,0,0,excluded:min_history,GLASS WALL SYSTEMS (INDIA) LTD.,Infrastructural construction
+ARTEDZ,2019-03-29,2020-02-20,222,90,0.35714285714285715,45,5,87,0,0,0,0,0,0,excluded:min_history,ARTEDZ FABS LTD.,Cloth
+KHERIAAUTO,2026-09-24,2026-09-30,5,5,0.01984126984126984,0,0,0,0,0,0,0,0,0,excluded:min_history,KHERIA AUTOCOMP LTD.,Other automobile ancillaries
+LCCPROJECT,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,L C C PROJECTS LTD.,Infrastructural construction
+ICELCO,2026-07-10,2026-09-30,58,58,0.23015873015873015,0,0,0,0,0,0,0,0,0,excluded:min_history,I C ELECTRICALS CO. LTD.,Other electronics
+PANORAMA,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,PANORAMA STUDIOS INTL. LTD.,Business services & consultancy
+SHANTIINOR,2026-09-07,2026-09-30,17,17,0.06746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,SHANTI INORGANICS LTD.,Inorganic chemicals
+CMRGREEN,2026-06-10,2026-09-30,79,79,0.3134920634920635,0,0,0,0,0,0,0,0,0,excluded:min_history,C M R GREEN TECHNOLOGIES LTD.,Aluminium & aluminium products
+QUALIANCE,2026-09-11,2026-09-30,13,13,0.051587301587301584,0,0,0,0,0,0,0,0,0,excluded:min_history,QUALIANCE INTERNATIONAL LTD.,Readymade garments
+VEEGALAND,2026-09-18,2026-09-30,9,9,0.03571428571428571,0,0,0,0,0,0,0,0,0,excluded:min_history,VEEGALAND DEVELOPERS LTD.,Other construction & allied activities
+AUGMONT,2026-08-31,2026-09-30,22,22,0.0873015873015873,0,0,0,0,0,0,0,0,0,excluded:min_history,AUGMONT ENTERPRISES LTD.,Wholesale trading
+ANNU,2026-09-02,2026-09-30,20,20,0.07936507936507936,0,0,0,0,0,0,0,0,0,excluded:min_history,ANNU PROJECTS LTD.,Infrastructural construction
+KNACK,2026-07-08,2026-09-30,60,60,0.23809523809523808,0,0,0,0,0,0,0,0,0,excluded:min_history,KNACK PACKAGING LTD.,Plastic packaging goods
+BDR,2014-08-13,2017-03-10,634,56,0.2222222222222222,19,9,559,0,0,0,0,0,0,excluded:min_history,B D R BUILDCON LTD.,Other fund based financial services
+EKI,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,E K I ENERGY SERVICES LTD.,Business services & consultancy
+MMNL,2015-10-26,2019-12-24,1028,7,0.027777777777777776,0,6,1021,0,0,0,0,0,1,excluded:min_history,MIG MEDIA NEURONS LTD.,Business services & consultancy
+MIIL,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MEGHNA INFRACON INFRASTRUCTURE LTD.,Other fund based financial services
+MRO,2014-10-09,2019-11-28,1267,7,0.027777777777777776,0,3,1260,0,0,0,0,0,1,excluded:min_history,M R ORGANISATION LTD.,General purpose machinery
+MSL,2026-08-17,2026-09-30,32,30,0.11904761904761904,2,0,0,0,0,0,0,0,0,excluded:min_history,MANGALAM SEEDS LTD.,Other agricultural products
+VINOD,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,VINOD TEXWORLD LTD.,Cloth
+TAALTECH,2026-04-20,2026-09-30,114,114,0.4523809523809524,0,0,0,0,0,0,0,0,0,excluded:min_history,TAAL TECH LTD.,Other fund based financial services
+ESDS,2026-09-04,2026-09-30,18,18,0.07142857142857142,0,0,0,0,0,0,0,0,0,excluded:min_history,E S D S SOFTWARE SOLUTION LTD.,Computer software
+MILKYMIST,2026-08-18,2026-09-30,31,31,0.12301587301587301,0,0,0,0,0,0,0,0,0,excluded:min_history,MILKY MIST DAIRY FOOD LTD.,Dairy products
+AASTHA,2026-07-06,2026-09-30,62,62,0.24603174603174602,0,0,0,0,0,0,0,0,0,excluded:min_history,AASTHA SPINTEX LTD.,Cotton & blended yarn
+ELITE,2015-09-07,2015-09-07,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,ELITE CONDUCTORS LTD.,Copper & copper products
+KAWIRES,2017-03-27,2018-11-27,414,2,0.007936507936507936,0,1,412,0,0,0,0,0,0,excluded:min_history,K A WIRES LTD.,Other non-ferrous metals & metal products
+CMLL,2026-07-24,2026-09-30,48,48,0.19047619047619047,0,0,0,0,0,0,0,0,0,excluded:min_history,CALIBER MINING & LOGISTICS LTD.,Diversified non-financial services
+OMPOWER,2026-04-17,2026-09-30,115,115,0.45634920634920634,0,0,0,0,0,0,0,0,0,excluded:min_history,OM POWER TRANSMISSION LTD.,Electricity distribution
+SHIPROCKET,2026-08-19,2026-09-30,30,30,0.11904761904761904,0,0,0,0,0,0,0,0,0,excluded:min_history,SHIPROCKET LTD.,Transport logistics services
+CSM,2026-07-02,2026-09-30,64,64,0.25396825396825395,0,0,0,0,0,0,0,0,0,excluded:min_history,C S M TECHNOLOGIES LTD.,Computer software
+COREIN,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,COREINTEGRA CONSULTING SERVICES LTD.,Business services & consultancy
+LEAPIND,2026-08-14,2026-09-30,33,33,0.13095238095238096,0,0,0,0,0,0,0,0,0,excluded:min_history,LEAP INDIA LTD.,Business services & consultancy
+QLINE,2026-05-29,2026-09-30,87,87,0.34523809523809523,0,0,0,0,0,0,0,0,0,excluded:min_history,Q-LINE BIOTECH LTD.,Wholesale trading
+XTRANET,2026-07-30,2026-09-30,44,44,0.1746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,XTRANET TECHNOLOGIES LTD.,Computer software
+PRANAV,2026-09-15,2026-09-30,12,12,0.047619047619047616,0,0,0,0,0,0,0,0,0,excluded:min_history,PRANAV CONSTRUCTIONS LTD.,Housing construction
+PERNIASPOP,2026-09-07,2026-09-30,17,17,0.06746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,PURPLE STYLE LABS LTD.,Business services & consultancy
+VOEPL,2026-07-01,2026-09-30,65,65,0.25793650793650796,0,0,0,0,0,0,0,0,0,excluded:min_history,VIRTUOSO OPTOELECTRONICS LTD.,Other domestic appliances
+INTERISE,2018-05-14,2025-09-16,1822,8,0.031746031746031744,0,6,1814,0,0,0,0,0,0,excluded:min_history,INDINFRAVIT TRUST,Infrastructure investment trusts
+ARMEE,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,ARMEE INFOTECH LTD.,Computer software
+DEEP,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,DEEP POLYMERS LTD.,"Plastic furniture, floorings & miscellaneous items"
+UTKAL,2026-06-17,2026-09-30,74,72,0.2857142857142857,2,0,0,0,0,0,0,0,0,excluded:min_history,UTKAL SPECIALITY INDS. INDIA LTD.,Paper products
+JNPR,2026-08-06,2026-09-30,39,39,0.15476190476190477,0,0,0,0,0,0,0,0,0,excluded:min_history,JUNIPER GREEN ENERGY LTD.,Diversified
+MOLBIO,2026-08-17,2026-09-30,32,32,0.12698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,MOLBIO DIAGNOSTICS LTD.,Other electronics
+RRECL,2026-08-17,2026-09-30,32,31,0.12301587301587301,1,0,0,0,0,0,0,0,0,excluded:min_history,R D B REAL ESTATE CONSTRUCTIONS LTD.,Other construction & allied activities
+AMBAAUTO,2026-05-05,2026-09-30,104,103,0.4087301587301587,1,0,0,0,0,0,0,0,0,excluded:min_history,AMBA AUTO SALES & SERVICES LTD.,Wholesale trading
+SSRETAIL,2026-09-23,2026-09-30,6,6,0.023809523809523808,0,0,0,0,0,0,0,0,0,excluded:min_history,S S RETAIL LTD.,Retail trading
+MVELECTRO,2026-08-06,2026-09-30,39,39,0.15476190476190477,0,0,0,0,0,0,0,0,0,excluded:min_history,M V ELECTROSYSTEMS LTD.,Miscellaneous electrical machinery
+DEEPA,2026-09-08,2026-09-30,16,16,0.06349206349206349,0,0,0,0,0,0,0,0,0,excluded:min_history,DEEPA JEWELLERS LTD.,Gems & jewellery
+ALPINETEX,2026-07-21,2026-09-30,51,51,0.20238095238095238,0,0,0,0,0,0,0,0,0,excluded:min_history,ALPINE TEXWORLD LTD.,Other textiles
+SWASTIKAIN,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,SWASTIKA INFRA LTD.,Infrastructural construction
+KISSHT,2026-05-08,2026-09-30,101,101,0.4007936507936508,0,0,0,0,0,0,0,0,0,excluded:min_history,ONEMI TECHNOLOGY SOLUTIONS LTD.,Other fee based financial services
+TURTLEMINT,2026-06-29,2026-09-30,67,67,0.26587301587301587,0,0,0,0,0,0,0,0,0,excluded:min_history,TURTLEMINT FINTECH SOLUTIONS LTD.,Diversified non-financial services
+SUNSHINE,2026-08-25,2026-09-30,26,26,0.10317460317460317,0,0,0,0,0,0,0,0,0,excluded:min_history,SUNSHINE PICTURES LTD.,Production & distribution of films
+IRBIT,2024-06-13,2024-06-13,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,I R B INFRASTRUCTURE TRUST,Infrastructure investment trusts
+VIRESCENT,2021-10-28,2023-08-25,454,6,0.023809523809523808,4,3,444,0,0,0,0,0,0,excluded:min_history,VIRESCENT RENEWABLE ENERGY TRUST,Infrastructure investment trusts
+MANILAM,2026-02-27,2026-09-30,145,104,0.4126984126984127,27,2,14,0,0,0,0,0,0,excluded:min_history,MANILAM INDUSTRIES INDIA LTD.,Wood & wood products
+POOJALOGIS,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,POOJA LOGISTICS LTD.,Transport logistics services
+STEAMHOUSE,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,STEAMHOUSE INDIA LTD.,Inorganic chemicals
+DRSCARGO,2025-07-10,2026-04-15,188,31,0.12301587301587301,20,7,137,0,0,0,0,0,0,excluded:min_history,D R S CARGO MOVERS LTD.,Business services & consultancy
+SHREEDHAR,2026-07-01,2026-09-30,65,62,0.24603174603174602,3,0,0,0,0,0,0,0,0,excluded:min_history,SHREEDHAR SPINNERS LTD.,Cotton & blended yarn
+RFBL,2026-05-19,2026-09-25,91,77,0.3055555555555556,14,0,0,0,0,0,0,0,0,excluded:min_history,RFBL FLEXI PACK LTD.,Plastic films & flexible packaging
+ANAWIL,2026-08-10,2026-09-30,37,37,0.14682539682539683,0,0,0,0,0,0,0,0,0,excluded:min_history,ANAWIL WIRE & ENGG. LTD.,Other ferrous metal products
+CORDELIA,2026-07-01,2026-09-30,65,65,0.25793650793650796,0,0,0,0,0,0,0,0,0,excluded:min_history,WATERWAYS LEISURE TOURISM LTD.,Tourism
+VALUE360,2026-05-11,2026-09-30,100,95,0.376984126984127,5,0,0,0,0,0,0,0,0,excluded:min_history,VALUE 360 COMMUNICATIONS LTD.,Business services & consultancy
+VAML,2026-06-15,2026-09-30,76,76,0.30158730158730157,0,0,0,0,0,0,0,0,0,excluded:min_history,VEDANTA ALUMINIUM METAL LTD.,Aluminium & aluminium products
+VISL,2026-06-15,2026-09-30,76,76,0.30158730158730157,0,0,0,0,0,0,0,0,0,excluded:min_history,VEDANTA IRON & STEEL LTD.,Other ferrous metal products
+SONA,2026-09-24,2026-09-30,5,5,0.01984126984126984,0,0,0,0,0,0,0,0,0,excluded:min_history,SONASELECTION INDIA LTD.,Other textiles
+METALIC,2026-07-28,2026-09-30,46,46,0.18253968253968253,0,0,0,0,0,0,0,0,0,excluded:min_history,METALIC TECHNOFORGE LTD.,Castings & forgings
+SPECTRAA,2026-09-24,2026-09-30,5,5,0.01984126984126984,0,0,0,0,0,0,0,0,0,excluded:min_history,SPECTRAA TECHNOLOGY SOLUTIONS LTD.,Other miscellaneous services
+CREDENT,2026-08-20,2026-09-30,29,29,0.11507936507936507,0,0,0,0,0,0,0,0,0,excluded:min_history,CREDENT CONNECT N CARE LTD.,Health services
+RAMBHAJO,2026-07-01,2026-09-30,65,65,0.25793650793650796,0,0,0,0,0,0,0,0,0,excluded:min_history,ADVIT JEWELS LTD.,Gems & jewellery
+ADISOFT,2026-04-30,2026-09-30,106,106,0.42063492063492064,0,0,0,0,0,0,0,0,0,excluded:min_history,ADISOFT TECHNOLOGIES LTD.,Wholesale trading
+AGL,2026-07-03,2026-09-30,63,63,0.25,0,0,0,0,0,0,0,0,0,excluded:min_history,ALLCARGO GLOBAL LTD.,Storage & distribution
+BAGMANE,2026-05-14,2026-09-30,97,97,0.38492063492063494,0,0,0,0,0,0,0,0,0,excluded:min_history,BAGMANE PRIME OFFICE REIT,
+STRIDERS,2026-03-06,2026-09-30,141,120,0.47619047619047616,21,0,0,0,0,0,0,0,0,excluded:min_history,STRIDERS IMPEX LTD.,Wholesale trading
+LCL,2026-07-30,2026-09-30,44,44,0.1746031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,LOHIA CORP LTD.,Industrial machinery
+NFPSAMPOOR,2026-05-25,2026-09-30,90,87,0.34523809523809523,3,0,0,0,0,0,0,0,0,excluded:min_history,N F P SAMPOORNA FOODS LTD.,Other agricultural products
+FASCINATE,2026-08-24,2026-09-30,27,27,0.10714285714285714,0,0,0,0,0,0,0,0,0,excluded:min_history,FASCINATE TEXTILES LTD.,Readymade garments
+GENXAI,2026-06-12,2026-09-30,77,77,0.3055555555555556,0,0,0,0,0,0,0,0,0,excluded:min_history,GENXAI ANALYTICS LTD.,Computer software
+TEAMTECH,2026-05-26,2026-09-30,89,88,0.3492063492063492,1,0,0,0,0,0,0,0,0,excluded:min_history,TEAMTECH FORMWORK SOLUTIONS LTD.,Mining & construction equipment
+CITIUSINVT,2026-04-29,2026-09-30,107,107,0.4246031746031746,0,0,0,0,0,0,0,0,0,excluded:min_history,CITIUS TRANSNET INVST. TRUST,
+MARUSHIKA,2026-02-19,2026-09-30,151,114,0.4523809523809524,37,0,0,0,0,0,0,0,0,excluded:min_history,MARUSHIKA TECHNOLOGY LTD.,Wholesale trading
+MOBILISE,2026-03-02,2026-09-29,143,119,0.4722222222222222,24,0,0,0,0,0,0,0,0,excluded:min_history,MOBILISE APP LAB LTD.,Computer software
+GSPLTRANS,2026-09-30,2026-09-30,1,1,0.003968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,GSPL TRANSMISSION LTD.,Natural gas trading & distribution
+RENTOMOJO,2026-09-17,2026-09-30,10,10,0.03968253968253968,0,0,0,0,0,0,0,0,0,excluded:min_history,RENTOMOJO LTD.,Business services & consultancy
+ACETEC,2026-03-09,2026-09-29,139,96,0.38095238095238093,37,1,6,0,0,0,0,0,0,excluded:min_history,ACETECH E-COMMERCE LTD.,Online marketplaces
+SPCON,2026-03-13,2026-09-30,136,99,0.39285714285714285,31,1,6,0,0,0,0,0,0,excluded:min_history,SRINIBAS PRADHAN CONSTRUCTIONS LTD.,Other construction & allied activities
+SIMCA,2026-05-15,2026-09-30,96,96,0.38095238095238093,0,0,0,0,0,0,0,0,0,excluded:min_history,SIMCA ADVERTISING LTD.,Business services & consultancy
+BMLL,2026-05-29,2026-09-30,87,85,0.3373015873015873,2,0,0,0,0,0,0,0,0,excluded:min_history,BIO MEDICA LABORATORIES LTD.,Drugs & pharmaceuticals
+AVIENCE,2026-06-25,2026-09-30,68,68,0.2698412698412698,0,0,0,0,0,0,0,0,0,excluded:min_history,AVIENCE BIOMEDICALS LTD.,Wholesale trading
+TEJA,2026-07-07,2026-09-30,61,61,0.24206349206349206,0,0,0,0,0,0,0,0,0,excluded:min_history,TEJA ENGINEERING INDS. LTD.,Business services & consultancy
+VMOBILE,2026-07-07,2026-09-30,61,61,0.24206349206349206,0,0,0,0,0,0,0,0,0,excluded:min_history,VINIT MOBILE LTD.,Wholesale trading
+MOMSBELIEF,2026-09-08,2026-09-30,16,16,0.06349206349206349,0,0,0,0,0,0,0,0,0,excluded:min_history,RAYS OF BELIEF LTD.,Health services
+PROPSHOP,2026-08-03,2026-09-30,42,42,0.16666666666666666,0,0,0,0,0,0,0,0,0,excluded:min_history,PROPSHOP EVENTS & EXHIBITIONS LTD.,Business services & consultancy
+AXIOMGAS,2026-09-25,2026-09-30,4,4,0.015873015873015872,0,0,0,0,0,0,0,0,0,excluded:min_history,AXIOM GAS ENGINEERING LTD.,Wholesale trading
+SKYTECH,2026-08-21,2026-09-30,28,28,0.1111111111111111,0,0,0,0,0,0,0,0,0,excluded:min_history,SKYTECH INFINITE PLATFORM LTD.,Wholesale trading
+ABH,2026-09-01,2026-09-30,21,21,0.08333333333333333,0,0,0,0,0,0,0,0,0,excluded:min_history,ABH HEALTHCARE LTD.,Health services

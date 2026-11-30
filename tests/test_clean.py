@@ -89,7 +89,8 @@ def test_calendar_drops_sparse_vendor_dates():
 def test_static_exclusions(cfg):
     cal = pd.bdate_range("2010-01-01", periods=252 * 4)
     raw = pd.concat([_frame("GOOD", cal, np.linspace(100, 200, len(cal))),
-                     _frame("SHORT", cal[:252 * 2], np.linspace(100, 200, 504))], ignore_index=True)
+                     # shorter than min_history_years x 252 observed days (0.5y = 126 in v3)
+                     _frame("SHORT", cal[:100], np.linspace(100, 200, 100))], ignore_index=True)
     uni = pd.DataFrame({"ticker": ["GOOD", "SHORT", "NONE"], "name": "", "industry": ""})
     import dataclasses
     c2 = dataclasses.replace(cfg, data=dataclasses.replace(

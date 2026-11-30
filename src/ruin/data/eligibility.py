@@ -9,6 +9,11 @@ trailing ``lookback_days`` trading days before s:
          threshold_s = base threshold x CPI(year of s) / CPI(base year)
      i.e. Rs 1 crore in base-year rupees, deflated to the rupees of year s.
 
+Prowess (``no_row_means_no_trade``): the vendor stores no row on a day without
+trades, so every calendar day between a stock's first and last trade counts as a
+day with KNOWN volume, and days without a trade (short gaps, suspensions) count as
+no-trade days. Traded value is the vendor's turnover, not close x volume.
+
 Only information available on s is used, so there is no look-ahead. The full-
 history median used earlier penalised long-lived stocks: nominal traded values
 in 2005 were far lower than today.
@@ -66,12 +71,18 @@ def eligibility(prices: pd.DataFrame, calendar: pd.DatetimeIndex, cfg: Config):
     base = cpi.loc[e.traded_value_base_year]
     thr_by_year = {y: e.min_median_traded_value_inr * cpi.loc[y] / base for y in sorted(set(starts.year))}
 
+    has_tv = "traded_value" in prices.columns
     wide = {k: prices.pivot(index="date", columns="ticker", values=k).reindex(calendar)
-            for k in ["close", "volume", "vol_status", "ffilled"]}
+            for k in ["close", "volume", "vol_status", "ffilled"] + (["traded_value"] if has_tv else [])}
     observed = wide["vol_status"].isin(["traded", "no_trade", "missing"])
-    known = wide["vol_status"].isin(["traded", "no_trade"])
-    notrade = wide["vol_status"] == "no_trade"
-    tv = (wide["close"] * wide["volume"]).where(wide["vol_status"] == "traded")
+    if e.no_row_means_no_trade:
+        known = wide["vol_status"].notna()                 # every in-life calendar day
+        notrade = known & (wide["vol_status"] != "traded")
+    else:
+        known = wide["vol_status"].isin(["traded", "no_trade"])
+        notrade = wide["vol_status"] == "no_trade"
+    tv = (wide["traded_value"] if has_tv else wide["close"] * wide["volume"]).where(
+        wide["vol_status"] == "traded")
 
     L = e.lookback_days
     n_known = known.rolling(L, min_periods=1).sum().shift(1)

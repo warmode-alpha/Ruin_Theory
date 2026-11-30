@@ -1,13 +1,15 @@
 """Exit-rule study with proceeds reinvested in an index (Phase 7 extension).
 
 Variants (single stocks, same paths as Test 2):
-  cash_nifty_window  exit to cash at 0%, restricted to start dates where the Nifty 50 exists
-                     over the whole window (from 2007-09) - the like-for-like baseline
-  nifty50            exit proceeds reinvested in the Nifty 50 price index (excludes dividends:
-                     conservative for exiting) on the same start dates
-  ew_sample          exit proceeds reinvested in an equal-weight, daily-rebalanced index of the
-                     sample stocks (all start dates). Survivor-only, so it flatters exiting:
-                     an upper bound on the benefit of reinvestment.
+  cash_nifty_window  exit to cash at 0%, restricted to start dates where the benchmark exists
+                     over the whole window - the like-for-like baseline. With the v3 Nifty 50
+                     TRI (from 2005-08) this is every start date; v2 (Yahoo ^NSEI) began 2007-09.
+  nifty50            exit proceeds reinvested in the benchmark: v3 Nifty 50 Total Returns Index
+                     (dividends included); v2 Nifty 50 price index.
+  ew_sample          exit proceeds reinvested in an equal-weight, daily-rebalanced index of all
+                     sample stocks. v2: survivors only (upper bound). v3: every Prowess stock incl.
+                     later-delisted ones (held at their delisting value), but also illiquid stocks
+                     that no investor could rebalance daily, so still not investable.
 """
 from __future__ import annotations
 
@@ -42,6 +44,6 @@ if __name__ == "__main__":
     with pd.option_context("display.width", 250, "display.max_columns", 30):
         print(allv[cols].round(4).to_string(index=False))
     ExperimentLog(cfg).section(
-        "Phase 7 Test 2b: exit rules with proceeds reinvested (Nifty 50 price index; equal-weight sample "
-        "index as survivor-biased upper bound; cash baseline on the Nifty window)",
+        "Phase 7 Test 2b: exit rules with proceeds reinvested (benchmark index; equal-weight sample "
+        "index, not investable; cash baseline on the benchmark window)",
         table=allv[cols].set_index(["variant", "T", "strategy"]), floatfmt=".4f")

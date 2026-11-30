@@ -57,3 +57,51 @@ def main(cfg: Config) -> pd.DataFrame:
                  table=wide)
     elog.section("Sensitivity: empirical P(ruin) excluding 2007-2008 start dates", table=wide_ex)
     return summ
+
+
+def delisting_sensitivity(cfg: Config) -> pd.DataFrame:
+    """Re-run the empirical estimator under alternative delisting assumptions.
+
+    variants
+      base              delta_other = config value (-30%), delta_merger = 0
+      delta_other=x     for each x in delisting.sensitivity_delta_other
+      survivors_only    exited stocks removed from every population (the v2 Yahoo design,
+                        reproduced on Prowess data: measures survivorship bias directly)
+    Same seeds as the base run, so differences come from the delisting assumption only.
+    """
+    from .data.prowess_source import extend_exited
+    proc, ref = cfg.data.processed_dir, cfg.data.reference_dir
+    obs = pd.read_parquet(proc / "adj_close_wide_observed.parquet")
+    elig = pd.read_parquet(proc / "eligibility.parquet")
+    exits = pd.read_csv(ref / "prowess_exits.csv")
+    exited = set(exits.loc[exits["exited"], "ticker"])
+    dl = cfg.data.delisting
+    variants = [("base", dl["delta_other"], obs, elig)]
+    variants += [(f"delta_other={x:g}", x, obs, elig) for x in dl["sensitivity_delta_other"]]
+    variants += [("survivors_only", None, obs, elig[~elig["ticker"].isin(exited)])]
+    out = []
+    for name, d, w, e in variants:
+        wide = extend_exited(w, exits, delta_other=d)[0] if d is not None else w
+        stock, port = run(cfg, wide, e)
+        s = summarise(per_start_shares(stock, port, cfg.ruin.barrier_losses), wide.index)
+        out.append(s.assign(variant=name))
+    res = pd.concat(out, ignore_index=True)
+    tdir = PROJECT_ROOT / cfg.outputs["tables_dir"]
+    res.to_csv(tdir / "empirical_pruin_delisting_sensitivity.csv", index=False)
+    grid = res.pivot_table(index=["barrier_loss", "T", "n"], columns="variant", values="p_ruin")
+    ExperimentLog(cfg).section(
+        "Sensitivity: empirical P(ruin) under delisting assumptions",
+        text=("base: delisted/suspended/other exits held at last price x (1 - 30%), mergers and "
+              "voluntary delisting offers at last price. delta_other=x: non-merger exits at "
+              "last price x (1 + x). survivors_only: every stock that later exits removed "
+              "(survivor sample, as in v2)."),
+        table=grid)
+    return grid
+
+
+if __name__ == "__main__":
+    import sys
+    from .config import load_config
+    if sys.argv[1:] == ["delisting"]:
+        with pd.option_context("display.width", 200, "display.max_rows", 200):
+            print((delisting_sensitivity(load_config()) * 100).round(2).to_string())
