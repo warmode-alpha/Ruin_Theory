@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Exit rules when proceeds are reinvested in an index.}
+\label{tab:reinvest}
+\begin{tabular}{llrrrrrr}
+\toprule
+Horizon & Strategy & Med. cash & Med. Nifty & Med. EW & End$<$0.5 cash (\%) & End$<$0.5 Nifty (\%) & Hold better (\%) \\
+\midrule
+5y & Hold & 2.10 & 2.10 & 2.06 & 6.5 & 6.5 & -- \\
+ & Stop $-$30\% & 1.28 & 1.62 & 2.30 & 0.0 & 0.0 & 59 \\
+ & Stop $-$50\% & 1.77 & 1.83 & 2.03 & 28.7 & 0.8 & 59 \\
+ & Trail $-$30\% & 1.07 & 1.68 & 2.76 & 0.0 & 0.0 & 56 \\
+ & Trail $-$50\% & 1.37 & 1.71 & 2.26 & 6.1 & 0.2 & 59 \\
+\addlinespace
+10y & Hold & 3.99 & 3.99 & 3.97 & 7.0 & 7.0 & -- \\
+ & Stop $-$30\% & 1.75 & 2.59 & 5.77 & 0.0 & 0.0 & 62 \\
+ & Stop $-$50\% & 3.10 & 3.26 & 4.48 & 34.0 & 0.2 & 61 \\
+ & Trail $-$30\% & 1.07 & 2.86 & 7.96 & 0.0 & 0.0 & 59 \\
+ & Trail $-$50\% & 1.28 & 2.66 & 5.95 & 5.7 & 0.0 & 62 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Med.: median terminal wealth (initial = 1). End<0.5: share of paths ending below half the initial value. Same paths and rules as Table~\ref{tab:exit}, restricted to start dates for which the Nifty~50 is available over the whole window (from September 2007). Cash: proceeds earn 0\%. Nifty: proceeds reinvested in the Nifty~50 price index until the horizon end (dividends excluded, which slightly understates reinvestment). EW sample: proceeds reinvested in an equal-weight index of the sample stocks over all start dates; because the sample contains only survivors, this variant embeds look-ahead and overstates the benefit of exiting. Hold better: share of triggered paths on which holding the stock ends above exiting into the Nifty. Losses after reinvestment are counted; under every rule the probability of a 90\% loss is at most 0.01\% (gaps through the stop).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

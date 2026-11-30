@@ -156,7 +156,12 @@ def main(cfg: Config) -> pd.DataFrame:
     elig = pd.read_parquet(cfg.data.processed_dir / "eligibility.parquet")
     cfg_path = str(cfg.source_path)
 
-    jobs = [(R[t].to_numpy(), cfg_path, t, m["n_sims_stock"], {"n": 1}) for t in R.columns]
+    # Size-1 fits are needed only for stocks that enter an empirical population (the
+    # aggregation weights each fit by the start dates on which the stock is a path).
+    # Stocks never eligible carry zero weight; skipping them changes no result.
+    used = set(pd.read_parquet(cfg.data.processed_dir / "empirical_stock_paths.parquet",
+                               columns=["ticker"])["ticker"])
+    jobs = [(R[t].to_numpy(), cfg_path, t, m["n_sims_stock"], {"n": 1}) for t in R.columns if t in used]
     for n in [s for s in cfg.portfolios.sizes if s > 1]:
         for key, members, s, rp in sample_portfolios(cfg, R, elig, n, m["portfolio_fits_per_size"]):
             jobs.append((rp, cfg_path, key, m["n_sims_portfolio"],

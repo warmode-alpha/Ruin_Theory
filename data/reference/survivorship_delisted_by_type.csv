@@ -1,4 +1,8 @@
-delisting_type,n_delisted,n_vendor_has_data
-Compulsory Delisting,123,0
-Delisting - Liquidation,99,0
-Voluntary Delisting,78,1
+delisting_type,n_exited,n_in_clean_sample,delta
+compulsory_delisting,34,34,-0.3
+delisted_other,210,192,-0.3
+liquidation,37,37,-0.3
+merger,201,191,0.0
+stopped_trading,49,43,-0.3
+suspended,69,66,-0.3
+voluntary_delisting,60,59,0.0

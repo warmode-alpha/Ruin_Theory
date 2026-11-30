@@ -70,10 +70,43 @@ def make_all(cfg: Config) -> list[str]:
     logs = sorted((PROJECT_ROOT / cfg.outputs["logs_dir"]).glob("*_data/data_summary.json"))
     ds = json.loads(logs[-1].read_text())
     rep = pd.read_csv(ref / "stock_report.csv")
-    ca = pd.read_csv(ref / "corporate_actions_applied.csv")["action"].value_counts()
+    cap = ref / "corporate_actions_applied.csv"
+    ca = (pd.read_csv(cap)["action"].value_counts() if cap.exists() and cap.stat().st_size > 1
+          else pd.Series(dtype=int))
     vf = pd.read_csv(ref / "vendor_fixes.csv").groupby("rule")["ticker"].agg(["size", "nunique"])
     surv = pd.read_csv(ref / "survivorship_delisted_by_type.csv").set_index("delisting_type")
-    rows = [
+    if cfg.data.source == "prowess":
+        ex = pd.read_csv(ref / "prowess_exits.csv")
+        fx = pd.read_csv(ref / "prowess_return_fixes.csv")["rule"].value_counts()
+        el = pd.read_parquet(cfg.data.processed_dir / "eligibility.parquet")
+        elt = set(el.loc[el["eligible"], "ticker"])
+        exd = ex[ex["exited"]]
+        cls = exd["exit_class"].value_counts()
+        rows = [
+            ("Universe", "NSE companies with prices (Prowess)", f"{ds['universe_size']:,}"),
+            ("Universe", "Included after static rules", f"{ds['included_static']:,}"),
+            ("Universe", "Excluded: < 0.5 years observed", f"{(rep['status'] == 'excluded:min_history').sum()}"),
+            ("Universe", "Ever liquidity-eligible", f"{len(elt):,}"),
+            ("Sample", "Period", f"{ds['sample_start']} to {ds['sample_end']}"),
+            ("Sample", "Trading days", f"{ds['n_trading_days']:,}"),
+            ("Sample", "Monthly start dates", f"{ds['rolling_start_dates']}"),
+            ("Sample", "Eligible stock-months", f"{ds['eligible_stock_months']:,}"),
+            ("Corrections", "One-day spikes removed", f"{vf.loc['spike', 'size'] if 'spike' in vf.index else 0}"),
+            ("Corrections", "Unadjusted corporate actions (ex-day return 0)",
+             f"{fx.get('flagged_unadjusted_set_ex_day_return_0', 0)}"),
+            ("Corrections", "Vendor return replaced by close ratio",
+             f"{fx.get('returns_placeholder_1_used_close_ratio', 0) + fx.get('returns_disagree_unflagged_used_close_ratio', 0)}"),
+            ("Exits", "Stocks that stop trading in sample", f"{len(exd)}"),
+            ("Exits", "of which ever eligible", f"{exd['ticker'].isin(elt).sum()}"),
+            ("Exits", "Merger / voluntary delisting (delta = 0)",
+             f"{cls.get('merger', 0) + cls.get('voluntary_delisting', 0)}"),
+            ("Exits", "Compulsory / liquidation / other (delta = -30%)",
+             f"{len(exd) - cls.get('merger', 0) - cls.get('voluntary_delisting', 0)}"),
+        ]
+        note = ("Prices: CMIE Prowess dx, NSE, total-return index from vendor returns (dividends, splits, "
+                "bonuses, rights). Exited stocks are held at last price $\\times(1+\\delta)$ after their last trade.")
+    else:
+        rows = [
         ("Universe", "Current Nifty 500 constituents", f"{ds['universe_size']}"),
         ("Universe", "Included after static rules", f"{ds['included_static']}"),
         ("Universe", "Excluded: < 3 years observed", f"{(rep['status'] == 'excluded:min_history').sum()}"),
@@ -91,11 +124,11 @@ def make_all(cfg: Config) -> list[str]:
         ("Survivorship", "NSE liquidations 2005--20", f"{surv.loc['Delisting - Liquidation', 'n_delisted']}"),
         ("Survivorship", "of which with any vendor data",
          f"{surv.loc[['Compulsory Delisting', 'Delisting - Liquidation'], 'n_vendor_has_data'].sum()}"),
-    ]
+        ]
+        note = ("Prices: Yahoo Finance (adjusted close). Stale prices: $\\ge 5$ consecutive zero-volume days "
+                "with an unchanged price. Delistings from NSE \\texttt{delisted.csv}.")
     df = pd.DataFrame(rows, columns=["Group", "Item", "Value"]).set_index(["Group", "Item"])
-    made.append(write(df, cfg, "tab1_data_summary", "Data, cleaning and survivorship summary.", "tab:data",
-                      "Prices: Yahoo Finance (adjusted close). Stale prices: $\\ge 5$ consecutive zero-volume days "
-                      "with an unchanged price. Delistings from NSE \\texttt{delisted.csv}."))
+    made.append(write(df, cfg, "tab1_data_summary", "Data, cleaning and survivorship summary.", "tab:data", note))
 
     # ---- T2 empirical P(ruin) -------------------------------------------------
     e = pd.read_csv(t / "empirical_pruin.csv")
@@ -110,7 +143,8 @@ def make_all(cfg: Config) -> list[str]:
                       "Mean over monthly start dates of the share of paths touching the barrier within the "
                       "horizon; Newey--West standard errors (lag $12T$ months) in parentheses. $n$ = stocks per "
                       "equal-weight buy-and-hold portfolio (2,000 random draws per start date for $n>1$). "
-                      "Terminal = share below the barrier at the horizon end. Survivors only: lower bounds."))
+                      "Terminal = share below the barrier at the horizon end. Survivorship-free (CMIE Prowess): "
+                      "exited stocks held at last price $\\times(1+\\delta)$."))
 
     # ---- T3 model / empirical ratios -------------------------------------------
     r = pd.read_csv(t / "compare_model_vs_empirical.csv")
@@ -138,7 +172,7 @@ def make_all(cfg: Config) -> list[str]:
     sp.index = pd.MultiIndex.from_tuples([(BL[b], f"{T}y") for b, T in sp.index], names=["Loss", "Horizon"])
     made.append(write(sp, cfg, "tab4_spearman", "Spearman rank correlation of risk measures with empirical "
                       "P(ruin) across stocks.", "tab:spearman",
-                      "Stocks with $\\ge 12$ start dates (283--436 stocks depending on horizon). Max drawdown and "
+                      "Stocks with $\\ge 12$ start dates. Max drawdown and "
                       "P(ruin) are both path-minimum statistics; their association is partly mechanical."))
 
     # ---- T5 P(ruin) vs size ---------------------------------------------------------

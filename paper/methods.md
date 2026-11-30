@@ -3,104 +3,99 @@
 Written to be adapted into the paper's methodology section. Numbers marked † are produced by code and recorded in `experimental_log.md`. Never edit them by hand; rerun the pipeline instead.
 
 ## 0. Reproducibility
-- **Code:** Python 3.13 package `ruin` (`src/ruin/`). Exact versions are pinned in `requirements.txt`: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, arch 9.0.0, matplotlib 3.11.2, yfinance 1.8.0.
+- **Code:** Python 3.13 package `ruin` (`src/ruin/`). Exact versions are pinned in `requirements.txt`: numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, arch 9.0.0, matplotlib 3.11.2, pyarrow 26.0.1 (yfinance 1.8.0 only for the archived v2 data).
 - **Parameters:** every parameter is in `config/config.yaml`. Each run copies the config, git commit and package versions to `outputs/logs/<timestamp>_<stage>/`.
 - **Randomness:** one master seed (20261129). Every random task (portfolio draws, each model × unit simulation) uses its own stream derived from (seed, task name, unit), so results do not depend on run order or the number of parallel workers.
-- **Raw data:** the raw vendor download is committed at `data/snapshots/20261129/`.
+- **Raw data:** v3 uses the licensed CMIE Prowess export, kept in `data/raw/prowess/` (git-ignored, not redistributed; §1.2). The v2 Yahoo download remains committed at `data/snapshots/20261129/`.
 - **Full pipeline:**
-  - `python -m ruin download` (or restore the snapshot);
+  - `python -m ruin download` (Prowess: ingests the zip parts in `data/raw/prowess/zips/`);
   - `clean`, `empirical` and `models`;
+  - `python -m ruin.empirical_pipeline delisting` (delisting sensitivity);
   - `python -m ruin.robustness merton_thr_mc`, `python -m ruin.robustness bootstrap_mc` and `python -m ruin.extended_sizes`;
+  - `python -m ruin.mitigation_pipeline` and `python -m ruin.exit_reinvest` (Phase 7);
   - `compare` and `paper`.
   The run takes about 1 hour on 4 cores.
 - **Tests:** `pytest` runs 51 tests covering first-passage logic, the GBM closed form (reflection principle, limits, daily-step Monte Carlo agreement), cleaning rules, corporate-action corrections, estimators and the comparison statistics.
 
-## 1. Data
+## 1. Data (v3: CMIE Prowess, survivorship-free)
+
+The v2 data (Yahoo Finance, current Nifty 500 survivors) and its methods text are archived at `outputs/archive_yfinance_v2/` (`methods_v2.md`, `tables/`, `experimental_log.md`). v2 results are used only to measure how much survivorship and universe choice change the answer.
 
 ### 1.1 Universe
-- Current constituents of the Nifty 500, NSE file `ind_nifty500list.csv`, downloaded 2026-11-29: 501 securities†, including one REIT.
-- Free sources provide no membership history. The universe is therefore today's snapshot (see 1.7).
+- **Source:** CMIE Prowess dx, vintage 2026-09-30. Company master (batch 132885) of all 10,049 companies in the "listed on BSE & NSE superset", including delisted, suspended, merged and liquidated firms. Daily prices (batch 132886) for the same company set.
+- **Universe:** every company with at least one NSE price row in the window: **3,843 companies**†. This is the spec's option A (all NSE-listed equities). Eligibility at each start date is then decided by the point-in-time liquidity rules (§1.6), not by today's index membership.
+- **One exchange per company (NSE).** BSE prices are not spliced in where NSE is missing, because switching exchange mid-series mixes two price records. BSE-only companies (mostly tiny, illiquid firms that the liquidity rule would exclude anyway) are outside the universe.
+- **Tickers:** the NSE symbol, or `SYMBOL_cocode` when a symbol was reused by two companies.
 
-### 1.2 Prices and snapshot
-- Source: Yahoo Finance via `yfinance` 1.8.0, symbols `<NSE symbol>.NS`, downloaded 2026-11-29. The vendor returned no data for 1 security (BAGMANE, a 2025 REIT listing)†.
-- Wealth uses the **adjusted close** (split- and dividend-adjusted), so price relatives approximate total returns with dividends reinvested.
-- Benchmark for beta: Nifty 50 (`^NSEI`). Yahoo history starts **2007-09-17**†, so beta uses 2007-09 onward.
-- Yahoo revises history over time. The exact raw download is committed in compressed form at `data/snapshots/20261129/` so every result can be reproduced.
+### 1.2 Prices: total-return index
+- **Window delivered:** 2005-08-01 to **2026-09-30**† (the latest Prowess vintage; the requested end 2026-11-27 is not yet released). 8,459,145 NSE company-day rows†.
+- **Gross daily return** g_t used to build the index A_t = Π g_u:
+  - on days **without** an ex-date flag, g_t = close_t / close_{t−1} (raw closing prices);
+  - on **flagged** ex-dates (XD dividend, XB bonus, SS split, XR rights, XA arrangement, CS consolidation …), g_t = Prowess `returns`, which is adjusted for the corporate action.
+- **Dividends are included.** On 13,476 NSE ex-dividend rows with a matching dividend record, Prowess `returns` equals (close_t + DPS)/close_{t−1} in 99.8% of cases. A_t is therefore split-, bonus-, rights- and dividend-adjusted, the same definition as Yahoo's Adj Close in v2.
+- **Why not Prowess `returns` on every day:** on unflagged days it equals the raw close ratio except in 643 rows (471 firms). 597 of these are a placeholder 1.0000 on the first day after a trading gap although the price moved; 46 disagree for no recorded reason. The raw close ratio is exact on those days (logged in `prowess_return_fixes.csv`).
+- **Volume and traded value:** traded quantity, and Prowess turnover (₹ million × 10⁶). Prowess stores **no row on a day without trades** (§1.6).
+- **Benchmark:** Nifty 50 **Total Returns Index** (NSE), 2005-08-01 onwards. v2 used the Nifty 50 price index from Yahoo, available only from 2007-09.
+- **Validation against v2:** 494 of the 500 v2 stocks match by NSE symbol. The median correlation of daily log returns between the Prowess index and the raw Yahoo series is 0.997 (interquartile range 0.994–0.998)†.
+- **Licensing:** raw Prowess files are licensed and are not committed. They stay in `data/raw/prowess/` (git-ignored); `python -m ruin download` rebuilds every derived file from the 29 zip parts.
 
 ### 1.3 Sample period and calendar
-- **Analysis sample: 2005-08-01 to 2026-11-27**†. Before August 2005 the vendor series has widespread scaling errors: on 2005-07-28, 48 stocks show prices 2–109× normal, and several have mis-scaled multi-month windows. Starting the sample after this removes the problem at a cost of 7 months.
-- Trading calendar: a date counts as an NSE trading day if at least 20% of stocks alive on that date (between their first and last price) have a price. This removes stray vendor dates and keeps genuine sessions. Result: 5,260 trading days†, or 246.7 per calendar year†. Horizons use the configured 252 days per year, so "T years" spans about 1.02·T calendar years.
+- **Analysis sample: 2005-08-01 to 2026-09-30**†. Trading calendar rule unchanged (a date is an NSE trading day if ≥ 20% of stocks alive that day have a price): **5,248 trading days**†, 248.0 per calendar year†.
 
-### 1.4 Vendor-error corrections (automatic, logged in `vendor_fixes.csv`)
-Applied in this order, per stock:
-
-| Rule | Definition | Treatment | Rationale |
+### 1.4 Vendor-error and corporate-action corrections (automatic, logged)
+| Rule | Definition | Treatment | Count |
 |---|---|---|---|
-| Invalid price | price ≤ 0 | set missing | not a valid quote |
-| Stale block | ≥ 5 consecutive days with zero volume **and** an unchanged price | set missing; a block at the start of a stock's history moves its start date | The vendor stopped updating. Blocks lasting 1–3 years were found (e.g. NESTLEIND flat for 813 days). A real price cannot stay identical with no trades for weeks. |
-| One-day spike | abs(daily return) > 35% and the next price returns to within [0.8, 1.25]× the previous price | set missing | A single bad print that fully reverses. A genuine 35% one-day move almost never fully reverses the next day. |
-| Gap-jump truncation | the first observed move after a gap of more than 5 days exceeds 35% | drop the history before the gap | The pre-gap level is a frozen, often mis-scaled vendor price, and the true move across the outage cannot be verified. Applied to 4 stocks† (NESTLEIND, ABBOTINDIA, GVT&D, J&KBANK). Verified genuine events are exempt. |
+| Unadjusted corporate action | flagged ex-date where the Prowess return still implies a move above 35% | ex-day return set to 0 (wealth unchanged that day) | 91 ex-dates† (60 XA demergers, 16 XE/XECS capital reductions, others) |
+| Placeholder / disagreeing return | unflagged day, Prowess return ≠ close ratio | close ratio used | 643 rows† |
+| One-day spike | abs(daily return) > 35% that reverses to within [0.8, 1.25]× the previous price next day | set missing | 589 rows†, mostly penny stocks alternating by one tick (e.g. ₹0.10 ↔ ₹0.05) |
+| Invalid price, stale block | as v2 | as v2 | 0 (Prowess has no zero-volume rows) |
+| Gap-jump truncation | v2 rule | **switched off** | — |
 
-Totals: 7,097 stale rows (32 stocks), 5 spikes (4 stocks), 2,214 rows removed by gap-jump truncation†.
+- **Demergers.** Prowess adjusts some demergers (Adani Enterprises 2015, Vedanta 2026) but not others (Jindal Stainless 2015, IDFC 2015, Future Enterprises 2016, Tata Motors 2025, HEG 2026). The unadjusted ones are caught by the first rule. As in v2, the holder's wealth is assumed unchanged on the ex-date, because the spun-off shares' value is not observed that day.
+- **Why gap-jump truncation is off.** In v2 the pre-gap price was a frozen, often mis-scaled Yahoo price, so history before a long gap was dropped. Prowess has no frozen prices (no row on no-trade days). A large move after a trading suspension is usually a genuine collapse, and truncating it would delete exactly the ruin events this study measures.
+- **No manual corrections.** The 39 v2 manual corrections fixed Yahoo errors and do not apply. `corporate_actions_manual_prowess.csv` is empty.
+- **Residual large moves:** 683 moves above 35% remain in included stocks (158 down)†, listed in `large_moves.csv`. Spot checks of the largest drops are genuine events (Satyam 2009, 63 Moons/NSEL 2013, GTL 2011, Yes Bank 2020).
 
-### 1.5 Corporate-action corrections (manual, `corporate_actions_manual.csv`)
-Every remaining daily move above 35% was checked individually, and a second pass checked all 66 idiosyncratic drops of 20–35% (stock down 20–35% while the cross-sectional median moved less than −3%), using web sources (URLs stored per row) or the vendor's own split records. Corrections act on the adjusted close only. `close × volume`, the traded value, is left unchanged because vendor split errors scale price and volume in opposite directions.
+### 1.5 Exits (delisting, suspension, merger)
+- **Exited:** last NSE trade more than 31 calendar days before the data end, or an NSE delisting date. **660 companies**† exit in the window; **341** of them were liquidity-eligible at some start date†.
+- **Classification**, in priority order: "[MERGED]" name tag → NSE's official delisting type (NSE `delisted.csv`, about 330 firms) → Prowess M&A events within [−730, +365] days of the last trade (target of a Merger deal; target of a "Delisting" offer) → Prowess delisting date → suspension date → none.
 
-| Action | Count | Treatment | Examples |
+| Exit class | Firms | Ever eligible | Delisting return δ |
 |---|---|---|---|
-| Unadjusted split or bonus | 8 | prices before the event × 1/k | RADICO, ELECON (1:5 splits); ZYDUSLIFE (1:1 bonus); CGCL, GPIL, MOTILALOFS, CONCOR, TRENT (factors 4, 5, 4, 1.25, 1.5; the vendor placed the break on 1 January of the year rather than on the true ex-date) |
-| Split adjusted twice | 6 | prices before the event × k | ABB, CGPOWER, GLENMARK, SUPREMEIND, THERMAX, VOLTAS: the vendor recorded split k and the price jumps up about k× on that day |
-| Mis-scaled window | 3 | window × k | ARE&M, GMDCLTD (between a vendor glitch date and the recorded split); ZENSARTECH (3 days at half level) |
-| Unreliable early history | 13 | history starts at the event | listing-date errors (KEC, TITAGARH, CDSL); parent-company history attached to a demerged firm (BAJAJFINSV, BAJAJ-AUTO, ZFCVINDIA); unverifiable early segments (ANANTRAJ, KPIL, PIDILITIND, JBMA, KIRLOSENG, CASTROLIND, FEDERALBNK) |
-| Demerger | 9 | prices before the ex-date scaled so the ex-date return is 0 | BAJAJHLDNG 2008, GRASIM 2010, ADANIENT 2015, CGPOWER 2016, JSL 2015, ABREL 2019, TMPV 2025, VEDL 2026, HEGAM 2026 |
-| Genuine, kept | 5 | none | PATANJALI (Ruchi Soya insolvency, 2020), YESBANK (2020), SUZLON (2008), IDEA (2020), POLICYBZR (2026) |
+| Merger | 201 | 118 | 0 |
+| Voluntary delisting offer | 60 | 27 | 0 |
+| Delisted, reason not recorded | 210 | 96 | −30% |
+| Suspended | 69 | 37 | −30% |
+| Liquidation | 37 | 27 | −30% |
+| Compulsory delisting | 34 | 21 | −30% |
+| Stopped trading, no record | 49 | 15 | −30% |
 
-**Demerger assumption.** The value of the spun-off shares on the ex-date is not observed: the new shares list weeks later and are absent from the dataset. We assume the holder's total wealth is unchanged on the ex-date. This removes a spurious 40–65% "loss" and costs one day's true return. The alternative, apportioning by the company's cost-of-acquisition ratio, uses book values and implied a −33% ex-day return for VEDL, so we rejected it.
-
-**Residual.** Nineteen moves above 35% remain†. All 5 downward moves are the verified genuine events above. The 14 upward moves are known rallies (2017 PSU bank recapitalisation, the 2020 Yes Bank rescue and Covid rebound, Zee–Sony 2021, Vodafone Idea) or high-volume moves we could not verify (CHAMBLFERT 2007, STLTECH 2008, CGPOWER 2006, HAVELLS 2009, VTL 2005). Upward errors cannot create false ruin events, but they slightly inflate volatility estimates.
+- **Delisting return.** After its last trade, an exited stock is held as cash at P_last × (1 + δ) to the end of every horizon. This is Shumway's (1997) correction: dropping delisted stocks, or assuming their last price is realised, biases returns upward. δ = 0 for mergers and voluntary delisting offers, where holders are paid roughly the market price. δ = −30% for every other exit, Shumway's estimate for performance-related delistings. Prowess has no field for the delisting reason, so compulsory, voluntary and liquidation exits are separated only where NSE's list or the M&A file says so.
+- **Sensitivity:** δ_other ∈ {0, −30%, −100%}, and a survivors-only sample that drops every stock that later exits (§2.4).
 
 ### 1.6 Missing data, volume, and eligibility
-- **Gaps:** gaps of 5 days or fewer are forward-filled (zero return, flagged). Longer gaps stay missing: 23 included stocks have at least one†. Ruin is checked only on observed days; wealth after a gap uses the next observed price (Phase 3).
-- **Volume semantics:**
-  - zero volume with an unchanged price is a genuine no-trade day;
-  - zero volume with a changed price means the vendor has the price but not the volume, so volume is treated as missing.
-  Without this distinction, years of missing vendor volume would have excluded liquid blue chips such as Nestlé and Hindustan Zinc.
-- **Static exclusion:** fewer than 3 years (756 days) of observed prices (64 stocks†); no vendor data (1 stock). **436 stocks remain†.**
-- **Point-in-time eligibility.** Evaluated at each of 256 monthly start dates (the first trading day of each month)†, using only the trailing 252 trading days:
-  1. a price exists on the start date;
-  2. at least 126 days with known volume;
-  3. no-trade days ≤ 5% of days with known volume;
-  4. median traded value ≥ ₹1 crore in 2026 rupees, deflated by India's CPI (World Bank FP.CPI.TOTL, annual, 2010 = 100). The 2026 CPI is extrapolated at the 2025 inflation rate. The threshold rises from ₹27.7 lakh in 2005 to ₹1 crore in 2026†.
+- **No row = no trade.** Every calendar day between a stock's first and last NSE trade counts as a day with known volume; days without a row count as no-trade days.
+- **Gaps:** gaps of 5 days or fewer are forward-filled (zero return, flagged). Longer gaps stay missing: 982 included stocks have at least one†.
+- **Static exclusion:** fewer than **0.5 years** (126 days) of observed prices, 396 stocks†. v2 required 3 years. With delisted firms in the sample, a 3-year full-sample rule is look-ahead: it removes firms because they died young. 126 days equals the eligibility rule's minimum, so the static rule no longer removes anyone who could be eligible. **3,447 stocks remain†.**
+- **Point-in-time eligibility** (unchanged rules, 254 monthly start dates†): price on the start date; ≥ 126 days with known volume in the trailing 252; no-trade days ≤ 5%; median traded value ≥ ₹1 crore in 2026 rupees, CPI-deflated (₹27.7 lakh in 2005).
+- **Consequence:** 2,291 stocks are eligible at some start date†. The average number eligible per start date is 714 (interquartile range 478–884)†, against at most 436 in v2. Totals: 181,285 eligible stock-months; 176,088 fail on traded value, 38,309 on no-trade days and 21,441 on insufficient history†.
 
-  Rationale: the full-history nominal median used earlier penalised long-lived stocks (Solar Industries and Schaeffler were excluded) and used future information.
-- **Consequence:** the liquidity test needs 126 days of history, so the first eligible start date is about February 2006. The average number of eligible stocks per start date grows from about 143 (2006) to 436 (2026)†. Totals: 72,335 eligible stock-months; 9,483 stock-months fail on traded value, 2,860 on insufficient volume data and 196 on zero volume†.
-
-### 1.7 Survivorship bias
-The dataset contains only firms that survived and that rank among India's 500 largest in 2026. This is selection on the outcome we study.
-
-| NSE delisting type, 2005–2020 (from NSE `delisted.csv`; the file is not updated after 2020-11) | Firms | With any Yahoo data |
-|---|---|---|
-| Compulsory delisting | 123 | 0 |
-| Liquidation | 99 | 0 |
-| Voluntary delisting | 78 | 1 |
-
-All 222 compulsory delistings and liquidations are absent†. These are the firms most likely to have hit a ruin barrier. In addition, 314 of today's constituents† listed after January 2005 and are included only because they later succeeded. Truncating unreliable early histories (1.4–1.5) removes some pre-event paths but adds no survivors.
-
-**Direction of bias.** Every mechanism removes paths that end in large losses, so empirical P(ruin) is a **lower bound**. If a model's P(ruin) is below this lower bound, the true underestimation is at least as large as measured. The loader interface (`ruin.data.base.PriceSource`) accepts a dataset that includes delisted stocks, so the analysis can be re-run unchanged on a survivorship-free database such as CMIE Prowess.
-
-The 20–35% second pass verified as genuine: MPHASIS 2011 (results), Ruchi Soya and Capri Global (the December 2010 market-manipulation crash), POLYCAB 2024 (tax raid), the Adani group 2023 (Hindenburg report), GODFRYPHLP 2026 (cigarette excise hike) and others. Unverified drops in this range were kept unaltered. Undetected corporate actions smaller than 20% would slightly overstate ruin; we judge this a second-order effect relative to the survivorship bias, which works in the opposite direction.
+### 1.7 Survivorship
+- The Prowess sample keeps firms that later fail: 10.5% of eligible stock-months belong to stocks that later exit†.
+- Of the 300 NSE delistings in the window that Yahoo lacked in v2, Prowess has prices for 204 (68 of 123 compulsory delistings, 73 of 99 liquidations, 63 of 78 voluntary); the rest delisted before the sample start or traded only on BSE†.
+- **Remaining biases:** discrete monitoring of daily closes; the delisting-return assumption (bounded by the δ sensitivity); and firms that never listed on NSE.
 
 ## 2. Empirical probability of ruin (Phase 3)
 
 ### 2.1 Definitions
 - **Wealth:** for a portfolio of n stocks bought in equal amounts at start date s and never rebalanced, W_t = (1/n) Σ_i P_{i,s+t} / P_{i,s}, with W_0 = 1, using adjusted closes.
-- **Ruin** at barrier b (b = 0.50, 0.30, 0.10 of starting wealth, i.e. losses of 50/70/90%) within horizon T (H = 252·T trading days) is the first-passage event min_{1≤t≤H} W_t ≤ b. This is evaluated on daily closes. Days on which any member lacks a price are skipped (§1.6).
+- **Ruin** at barrier b (b = 0.50, 0.30, 0.10 of starting wealth, i.e. losses of 50/70/90%) within horizon T (H = 252·T trading days) is the first-passage event min_{1≤t≤H} W_t ≤ b. This is evaluated on daily closes. Inside a long trading gap a member is valued at its last observed price (mark to last trade), so one suspended member does not blank the portfolio's path. For a single stock this changes nothing, because the running minimum is unchanged. After an exit the member is held at P_last × (1 + δ) (§1.5).
 - **Terminal criterion**, for contrast: W_H ≤ b. Because {W_H ≤ b} ⊆ {min_t W_t ≤ b}, the terminal probability is never larger than the first-passage probability.
 - **Discrete monitoring:** checking daily closes misses intraday breaches, so the estimates are slightly conservative.
 
 ### 2.2 Sampling design
-- **Start dates:** the first trading day of each month. A start date is used for horizon T only if s + H falls within the sample. This gives 237, 213, 188 and 127 start dates for T = 1, 3, 5 and 10†. The first usable start date is 2006-03-01† because of the liquidity look-back.
-- **Population** at s: stocks eligible at s under the point-in-time rules (§1.6) that have a price on or after s + H. In this survivors-only dataset every stock has prices to the sample end, so the second condition only binds near the end of the sample.
+- **Start dates:** the first trading day of each month. A start date is used for horizon T only if s + H falls within the sample. This gives 235, 211, 187 and 125 start dates for T = 1, 3, 5 and 10†. The first usable start date is 2006-03-01† because of the liquidity look-back.
+- **Population** at s: stocks eligible at s under the point-in-time rules (§1.6) whose path covers s + H. An exited stock covers every horizon through its delisting value (§1.5), so firms that fail inside the horizon stay in the population. In v2 the same rule silently removed them.
 - **Size 1:** every stock in the population is a path, so no sampling is needed.
 - **Sizes 3, 5, 10:** 2,000 random portfolios per start date and horizon, drawn without replacement within a portfolio. Each draw uses its own random stream derived from the master seed (§0), so results are exactly reproducible.
 
@@ -111,7 +106,7 @@ The 20–35% second pass verified as genuine: MPHASIS 2011 (results), Ruchi Soya
 
 ### 2.4 Robustness
 - **Global financial crisis:** a sensitivity table excludes start dates in 2007–2008. Diversified-portfolio ruin is concentrated in GFC start dates. Single-stock ruin is spread across all start years.
-- **Interpretation:** all estimates are lower bounds because of survivorship (§1.7).
+- **Delisting returns:** δ_other ∈ {0, −30%, −100%}, and a survivors-only sample on the same Prowess data (every stock that later exits removed), which measures survivorship bias directly (`empirical_pruin_delisting_sensitivity.csv`).
 
 ## 3. Model-based probability of ruin (Phase 4)
 
@@ -140,13 +135,13 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
 - **Size 1:** for each start date s, average the model P(ruin) of the stocks in the empirical population E(s, T), then average over start dates. The weights are identical to the empirical estimator, so any difference comes from the model, not from the mix of stocks.
 - **Sizes 3, 5, 10:** the mean over the 100 fitted portfolios.
 
-### 3.7 Implementation check and fitted parameters (results)
-- **GBM simulation vs corrected closed form**, over 4,150 stock × barrier × horizon cells: z-scores have mean −0.04 and SD 0.99. 4.2% exceed 1.96 and 0.55% exceed 3, which is what pure Monte Carlo noise would produce†. The mean absolute difference is 0.19 pp with the daily-monitoring correction and 0.31 pp for the continuous formula†. The correction therefore matters, and the simulation engine is validated.
-- **Parameters (medians across stocks)†:**
-  - annualised volatility 40%; annualised mean log return 16% (survivors);
-  - Student-t degrees of freedom 3.3 (118 stocks below 3, and 2 at or below 2, i.e. infinite variance; kept as estimated);
-  - GARCH persistence α+β = 0.94 (4 stocks at or above 1, i.e. non-stationary; simulated as fitted from the sample variance with burn-in);
-  - Merton: λ = 103 jumps per year, μ_J = +0.4%, jumps account for 65% of variance.
+### 3.7 Implementation check and fitted parameters (results, v3)
+- **GBM simulation vs corrected closed form**, over 22,495 stock × barrier × horizon cells: z-scores have mean 0.01 and SD 1.00; 4.9% exceed 1.96 and 0.52% exceed 3, as pure Monte Carlo noise would produce†. Mean absolute difference 0.28 pp with the daily-monitoring correction, 0.48 pp for the continuous formula†.
+- **Parameters (medians across 2,134 stocks)†:**
+  - annualised volatility 49%; annualised mean log return 8.4% (v2 survivors: 40% and 16%);
+  - Student-t degrees of freedom 3.3 (676 stocks below 3, 35 at or below 2; kept as estimated);
+  - GARCH persistence α+β = 0.91 (26 stocks at or above 1);
+  - Merton: λ = 92 jumps per year, μ_J = +0.8%, jumps account for 64% of variance.
 - **Merton identification caveat:** the maximum-likelihood fit treats "jumps" as frequent, small, symmetric shocks, which effectively makes it a second fat-tailed distribution, rather than rare crashes. This is a known identification problem for Merton fitted to daily data. A robustness variant with rare crash jumps (λ capped, or calibrated by threshold) is planned for Phase 5.
 
 ## 4. Comparison (Phase 5)
@@ -177,18 +172,12 @@ For each size n ∈ {3, 5, 10}, 100 portfolios are drawn. Each draw picks a rand
   - Caveat: non-synchronous trading of less liquid stocks inflates the portfolio VR (Lo & MacKinlay 1990). The effect on drawdowns is nonetheless real for the investor.
 - **Average pairwise correlation** of daily returns, by calendar month: the mean of the off-diagonal elements, for stocks with at least 15 observations in the month.
 
-### 4.4 Results summary (numbers in `experimental_log.md`)
-- **Single stocks:** all parametric models underestimate empirical P(ruin) by 25–30% at the 50% barrier over 10 years. The GBM ratio is 0.70 (95% CI 0.55–0.90) and Student-t 0.76 (0.59–0.98)†. Deep losses over short horizons are underestimated most: at the 70% barrier within 1 year, GBM is 0.16 (0.06–0.45)†.
-- **Portfolios:** the parametric models capture 1–30% of empirical ruin. For 10 stocks, 50% barrier, 10 years, GBM is 0.09 (0.03–0.30)†. Fat tails, GARCH and both Merton variants change this by only about 0.01–0.03†.
-- **Block bootstrap**, which keeps multi-day dependence, raises the portfolio ratios to 0.26–0.79 at the 50% barrier†. Serial dependence, together with crisis co-movement, is therefore the main missing ingredient.
-  - Variance ratios: 2.2 for the equal-weight market at 1 year versus 1.1 for the median stock†.
-  - Average pairwise correlation: 0.30 during the GFC and 0.34 during Covid, against 0.21 overall†.
-- **Excluding 2007–08 start dates:** single-stock ratios rise to 0.76–0.87, and 10-year portfolio ratios approach or exceed 1. Short-horizon portfolio underestimation remains at 0.17–0.40†. Cells where empirical P is below 0.5% are uninformative because of tiny denominators.
-- **Rankings:**
-  - VaR95, CVaR95 and SD are almost the same ranking (ρ ≈ 0.97 with each other).
-  - All three correlate with 50% ruin at ρ ≈ 0.65–0.73; beta does so at only 0.45–0.56.
-  - At the 90% barrier every measure is weak (ρ = 0.12–0.58).
-  - Beta places 13 of the 75 highest-ruin stocks (5-year, 50%) in its lowest 40%†.
+### 4.4 Results summary (v3; numbers in `experimental_log.md`, v2 in brackets)
+- **Empirical P(ruin) is much higher without survivorship.** Single stock, 50% loss within 10 years: 57.0% (36.8%); 90% loss within 10 years: 21.0% (3.4%); 10-stock portfolio, 50% within 10 years: 22.5% (7.8%)†. On the same Prowess data, dropping stocks that later exit lowers 90%/10y single-stock ruin from 21.0% to 12.6%; the rest of the gap to v2 is the wider universe (2,291 liquid NSE stocks against 436 large survivors)†. δ between 0 and −100% moves no cell by more than 1 pp†.
+- **Single stocks:** models still underestimate, but less than in v2. 50%/10y: GBM 0.82 (95% CI 0.70–0.97), Student-t 0.86 (0.73–1.01)†. Deep losses over short horizons remain the worst: 70%/1y GBM 0.33 (0.17–0.66)†.
+- **Portfolios:** short horizons are badly underestimated: 10 stocks, 50%/1y, GBM 0.18 (0.04–0.74)†. At 10 years the gap narrows and is imprecise: GBM 0.75 (0.32–1.74)†, against 0.09 in v2. Fat tails and both Merton variants change ratios little (mostly by less than 0.05); GARCH helps most at short-horizon 70% portfolio cells but still captures at most a fifth of ruin there†.
+- **Block bootstrap** (keeps multi-day dependence) raises 50%-barrier portfolio ratios to 0.64–1.12†, so serial dependence and crisis co-movement remain the main missing ingredient. Variance ratio at 1 year: 3.0 for the equal-weight market against 1.1 for the median stock†. Average pairwise correlation 0.27 in the GFC and 0.22 in Covid, against 0.17 overall†.
+- **Rankings:** SD, VaR95, CVaR95 correlate with 50% ruin at ρ ≈ 0.68–0.76; GBM P(ruin) 0.74–0.80; beta only 0.12–0.16, much weaker than in v2 (0.45–0.56)†. Max drawdown is highest (0.74–0.89 at 50% and 70%) but partly mechanical.
 
 ## 5. Outputs for the paper (Phase 6)
 Regenerate with `python -m ruin paper`.
@@ -219,12 +208,12 @@ Regenerate with `python -m ruin paper`.
 - No figure has two y-axes.
 
 ## 6. Assumptions and limitations (consolidated)
-1. **Survivorship.** The universe is today's Nifty 500. All 222 compulsory delistings and liquidations (2005–2020) are missing, so empirical P(ruin) is a lower bound, and model underestimation is measured conservatively. Upside statistics are strongly inflated and should only be compared across portfolio sizes.
-2. **Vendor data.** Yahoo prices needed extensive correction (§1.4–1.5): 39 manual corrections (plus 5 large moves verified genuine), 7,097 stale rows and 4 gap-jump truncations. Corporate actions smaller than 20% were not systematically reviewed.
+1. **Survivorship and delisting.** v3 keeps 660 firms that stop trading; after the last trade they are held at last price × (1 + δ), δ = 0 for mergers and voluntary offers, −30% otherwise. Results move by under 1 pp between δ = 0 and −100%. Exit reasons are partly inferred (§1.5). Firms never listed on NSE are outside the universe.
+2. **Vendor data.** Prowess returns are used on flagged ex-dates and raw close ratios elsewhere; 91 unadjusted corporate actions set to a zero ex-day return, 643 vendor returns replaced, 589 one-day reversing spikes removed (§1.4). Data end 2026-09-30.
 3. **Total-return proxy.** Adjusted closes reinvest dividends. Taxes, transaction costs and dividend-timing details are ignored.
 4. **Investor.** Lump sum, equal weights at the start, buy-and-hold, no withdrawals, no leverage. The withdrawal and leverage options exist in the config but are disabled.
 5. **Monitoring.** Ruin is checked on daily closes and only on observed days (gaps longer than 5 days are skipped). Intraday breaches are missed, so the estimates are slightly conservative.
-6. **Calendar.** Horizons use 252 days per year against about 247 actual trading days per year, so "T years" spans about 1.02·T calendar years.
+6. **Calendar.** Horizons use 252 days per year against about 248 actual trading days per year, so "T years" spans about 1.02·T calendar years.
 7. **Demergers.** The ex-date return is set to zero, because the spun-off value is unobserved on that day.
 8. **Liquidity.** Eligibility is point-in-time, with a CPI-deflated ₹1 crore threshold. The 2026 CPI is extrapolated, and the first eligible start date is February 2006.
 9. **Overlap and sample size.** The sample contains about 21/T non-overlapping windows (about 2 for T = 10). Standard errors are HAC, and long-horizon estimates are imprecise. Diversified ruin is dominated by 2007–08 start dates, so a sensitivity analysis excluding them is reported.
@@ -256,34 +245,27 @@ These are working pointers only. Under the research-paper-orchestra workflow eac
 - **Scores:**
   - within-date AUC averaged over start dates, with a Newey–West SE (lag 12T);
   - P(ruin) by within-date quintile, with the Q5−Q1 difference.
-- **Results:**
-  - SD, VaR95 and CVaR95 discriminate best for 50% and 70% losses (AUC ≈ 0.70–0.81).
-  - Beta is weak at short horizons (AUC 0.62–0.64 at 1 year) but competitive at 10 years (0.72–0.75).
-  - Momentum is near uninformative (AUC 0.47–0.70).
-  - For a 50% loss within 10 years, stocks in the riskiest VaR quintile were ruined 58.2% of the time against 14.7% in the safest quintile (difference 43.4 pp, SE 1.3)†.
-  - 90% barrier, 1–3-year cells rest on only 29–80 start dates.
+- **Results (v3):**
+  - SD, VaR95, CVaR95 and window max drawdown discriminate best (AUC ≈ 0.70–0.73 for 50% and 70% losses)†.
+  - Beta is weak (AUC 0.33–0.65), below 0.5 at 70%/1y and 90%/1–3y†.
+  - For a 50% loss within 10 years, stocks in the riskiest VaR quintile were ruined 80.1% of the time against 32.8% in the safest (difference 47.3 pp, SE 2.8)†.
 
 ### 8.2 Test 2: exit rules
 - **Rules:** fixed stop-losses at −30% and −50% from the purchase price, and trailing stops at −30% and −50% from the running peak. The exit happens at the actual close on the trigger day (gaps through the stop are realised) into cash earning 0%.
-- **Results:**
-  - Every rule essentially eliminates ruin at −90%: over 10 years it falls from 3.43% to 0.00%†.
-  - Rules trigger often: 37% of 10-year paths for the −50% fixed stop, 98% for the −30% trailing stop.
-  - Most exited stocks later recover: 82–86% end above the exit price†.
-  - Median 10-year terminal wealth falls from 3.97× (hold) to 1.07–2.79×†.
-  - After a −50% fixed trigger, 10.1% of stocks go on to lose 90% within the 10-year window, against 3.4% unconditionally.
-- **Caveats:**
-  - Survivorship strongly favours holding, because failed firms, which would hit the stop and keep falling, are missing.
-  - 0% cash ignores interest and any reinvestment, which would favour exiting.
-
-  The median-wealth cost is therefore an upper bound.
+- **Results (v3):**
+  - Every rule eliminates ruin at −90%: over 10 years it falls from 21.0% to 0.00%†.
+  - Median 10-year terminal wealth falls from 2.11× (hold) to 0.84–1.05× when exits go to 0% cash†.
+  - After a −50% fixed trigger, 37.9% of stocks go on to lose 90% within the 10-year window†.
+- **Caveat:** 0% cash ignores interest and reinvestment, so the cost of exiting is overstated (see §8.3).
 
 ### 8.3 Test 2b: exit rules with reinvestment
 - **Design:** the same paths and rules as §8.2, but exit proceeds are reinvested until the horizon end in:
   - **(a) the Nifty 50 price index.** Only start dates with the index available over the whole window are used (from September 2007; 169 five-year and 108 ten-year start dates). Dividends are excluded, which slightly understates reinvestment. Buy-and-hold and cash are re-measured on the same dates.
   - **(b) an equal-weight, daily-rebalanced index of the sample stocks.** This is survivor-only and therefore embeds look-ahead; it is an upper bound only.
 - **Losses after reinvestment** are counted (unit test included).
-- **Results (Nifty 50):**
-  - Median 10-year wealth is 2.59–3.26× under the four rules against 3.99× for holding, i.e. 18–35% lower (SEs 0.06–0.21); 13–23% lower at 5 years†.
-  - The share of outcomes below half the initial value falls from 7.0% to at most 0.2%, and P(90% loss) is at most 0.01%†.
-  - Holding still ends higher on 59–62% of triggered 10-year paths†.
-- **Equal-weight sample index:** exits beat holding (median up to 7.96×), but this reflects look-ahead in a survivor index and is not used for conclusions.
+- **v3 benchmark:** the Nifty 50 Total Returns Index from 2005-08, so every start date is used and dividends are included (v2: price index from 2007-09).
+- **Results (Nifty 50 TRI, v3):**
+  - Median 10-year wealth: trailing stops 2.89× (−30%) and 2.36× (−50%), against 2.11× for holding; fixed stops 2.23× and 1.83×†. With failed firms in the sample, **trailing stops with index reinvestment beat buy-and-hold**, reversing v2.
+  - At 5 years: trailing −30% 1.63× vs hold 1.48×; the other rules are below holding†.
+  - P(90% loss) is 0.00% (to four decimals) under every rule†.
+- **Equal-weight sample index:** in v3 it includes failed firms but also illiquid stocks that cannot be rebalanced daily, so it is not investable and is not used for conclusions.

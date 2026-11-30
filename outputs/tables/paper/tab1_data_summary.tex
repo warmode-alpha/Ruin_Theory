@@ -9,29 +9,28 @@
 \toprule
 Group & Item & Value \\
 \midrule
-Universe & Current Nifty 500 constituents & 501 \\
- & Included after static rules & 436 \\
- & Excluded: $<$ 3 years observed & 64 \\
- & Excluded: no vendor data & 1 \\
+Universe & NSE companies with prices (Prowess) & 3,843 \\
+ & Included after static rules & 3,447 \\
+ & Excluded: $<$ 0.5 years observed & 396 \\
+ & Ever liquidity-eligible & 2,291 \\
 \addlinespace
-Sample & Period & 2005-08-01 to 2026-11-27 \\
- & Trading days & 5,260 \\
- & Monthly start dates & 256 \\
- & Eligible stock-months & 72,335 \\
+Sample & Period & 2005-08-01 to 2026-09-30 \\
+ & Trading days & 5,248 \\
+ & Monthly start dates & 254 \\
+ & Eligible stock-months & 181,285 \\
 \addlinespace
-Corrections & Stale-price rows set missing & 7,097 \\
- & One-day spikes removed & 5 \\
- & Gap-jump truncations (stocks) & 4 \\
- & Corporate actions corrected & 39 \\
- & Large moves verified genuine & 5 \\
+Corrections & One-day spikes removed & 589 \\
+ & Unadjusted corporate actions (ex-day return 0) & 91 \\
+ & Vendor return replaced by close ratio & 643 \\
 \addlinespace
-Survivorship & NSE compulsory delistings 2005--20 & 123 \\
- & NSE liquidations 2005--20 & 99 \\
- & of which with any vendor data & 0 \\
+Exits & Stocks that stop trading in sample & 660 \\
+ & of which ever eligible & 341 \\
+ & Merger / voluntary delisting (delta = 0) & 261 \\
+ & Compulsory / liquidation / other (delta = -30\%) & 399 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item Prices: Yahoo Finance (adjusted close). Stale prices: $\ge 5$ consecutive zero-volume days with an unchanged price. Delistings from NSE \texttt{delisted.csv}.
+\item Prices: CMIE Prowess dx, NSE, total-return index from vendor returns (dividends, splits, bonuses, rights). Exited stocks are held at last price $\times(1+\delta)$ after their last trade.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

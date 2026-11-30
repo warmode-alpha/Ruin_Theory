@@ -32,16 +32,17 @@ portfolios:
 # --- Empirical design ------------------------------------------------------
 empirical:
   rolling_start_frequency: monthly   # first trading day of each month
-  require_full_horizon: true         # a path is used only if all T years of data exist
-                                     # (delisting handling revisited when delisted data is added)
+  require_full_horizon: true         # a path is used only if all T years of data exist.
+                                     # Exited (delisted/suspended/merged) stocks satisfy it via
+                                     # data.delisting: value frozen at last price x (1 + delta).
 
 # --- Data ------------------------------------------------------------------
 data:
-  source: yfinance               # loader key; swap for a survivorship-free dataset later
-  universe: nifty500_current     # CURRENT constituents => survivorship bias (see methods.md)
+  source: prowess                # loader key: prowess (survivorship-free, v3) | yfinance (v2)
+  universe: prowess_nse_all      # every company with NSE prices in Prowess, incl. delisted
   universe_url: https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv
   ticker_suffix: ".NS"
-  benchmark_ticker: "^NSEI"      # Nifty 50, for beta
+  benchmark_ticker: "^NSEI"      # yfinance only; Prowess run uses the Nifty 50 TRI (prowess.benchmark_file)
   start_date: "2005-01-01"       # download start
   sample_start: "2005-08-01"     # analysis start: vendor data before Aug-2005 has widespread
                                  # scaling errors (see methods.md 1.6)
@@ -51,16 +52,39 @@ data:
   processed_dir: data/processed
   reference_dir: data/reference
   snapshot_dir: data/snapshots   # dated, committed copy of each raw download
-  corporate_actions_file: data/reference/corporate_actions_manual.csv
+  corporate_actions_file: data/reference/corporate_actions_manual_prowess.csv
+                                 # v2 Yahoo fixes: corporate_actions_manual.csv (not applicable to Prowess)
+
+  # CMIE Prowess dx export (v3). Raw files are licensed: kept in data/raw (git-ignored), not committed.
+  prowess:
+    price_zip_glob: data/raw/prowess/zips/prowess_prices_20261129.part*of29.zip
+    price_parquet_dir: data/raw/prowess/prices   # NSE/BSE parquet built from the zips by `ruin download`
+    meta_zip: data/raw/prowess/prowess_export_20261129.zip
+    exchange: NSE                  # one exchange per company, no splicing (NSE universe, spec option A)
+    benchmark_file: nifty50_tri.csv  # inside meta_zip; Nifty 50 Total Returns Index (NSE)
+    exit_min_days_before_end: 31   # last trade > 31 calendar days before data end => exited
+    flagged_unadjusted_move: 0.35  # flagged ex-date with Prowess |return| > 35% => unadjusted action
+                                   # (demerger, capital reduction); ex-day return set to 0, logged
+
+  # Delisting returns for exited stocks (Shumway 1997). After its last trade a stock is held as cash at
+  # last price x (1 + delta) to the end of the horizon. Sensitivity runs: delta_other in {0, -1}.
+  delisting:
+    delta_merger: 0.0              # merged / acquired / voluntary delisting offer: paid ~ market price
+    delta_other: -0.30             # compulsory delisting, suspension, liquidation, unknown
+    sensitivity_delta_other: [0.0, -1.0]
 
   # Static rules (per stock) and vendor-error rules — every action is logged.
   cleaning:
-    min_history_years: 3.0           # exclude if < 3 years of OBSERVED prices (x 252 days)
+    min_history_years: 0.5           # exclude if < 0.5 years of OBSERVED prices (x 252 days). v2 used
+                                     # 3.0; with delisted firms a 3-year full-sample rule is look-ahead
+                                     # (drops firms that die young). 0.5y = eligibility's 126 traded days.
     max_ffill_days: 5                # forward-fill gaps of at most 5 trading days
     stale_min_days: 5                # >= 5 days zero volume + unchanged price => vendor stale, set missing
     spike_threshold: 0.35            # one-day |move| > 35% that fully reverses next day => vendor error
     review_move_threshold: 0.35      # remaining |daily move| > 35% listed for review (not altered)
     calendar_min_coverage: 0.20      # a date is an NSE trading day if >= 20% of live stocks have a price
+    gap_jump_truncate: false         # v2 (Yahoo) true. Prowess has no frozen pre-gap prices; truncating
+                                     # would delete genuine post-suspension crashes. Moves go to review.
 
   # Point-in-time eligibility, evaluated at each rolling start date (no look-ahead).
   eligibility:
@@ -70,6 +94,7 @@ data:
     min_median_traded_value_inr: 10000000   # Rs 1 crore in base-year rupees
     traded_value_base_year: 2026     # threshold expressed in this year's rupees, deflated by CPI
     cpi_source: worldbank_FP.CPI.TOTL  # India CPI (annual, 2010=100); latest missing year extrapolated
+    no_row_means_no_trade: true      # Prowess: a listed day with no row = no-trade day (known volume 0)
 
   # Long data gaps (> max_ffill_days) stay missing. Ruin is checked only on observed days;
   # wealth after a gap is computed from the next observed price (Phase 3).

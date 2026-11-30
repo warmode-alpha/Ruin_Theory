@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Exit rules versus buy-and-hold for single stocks.}
+\label{tab:exit}
+\begin{tabular}{llrrrrrr}
+\toprule
+Horizon & Strategy & Trig. (\%) & P(loss$\geq$90\%) (\%) & P(end$<$0.5) (\%) & Median end & Regret (\%) & Later $-$90\% (\%) \\
+\midrule
+5y & Hold & -- & 1.19 & 6.4 & 2.06 & -- & -- \\
+ & Stop $-$30\% & 52 & 0.01 & 0.0 & 1.22 & 79 & 2.1 \\
+ & Stop $-$50\% & 31 & 0.01 & 30.6 & 1.69 & 78 & 3.6 \\
+ & Trail $-$30\% & 92 & 0.00 & 0.0 & 1.07 & 76 & 1.3 \\
+ & Trail $-$50\% & 59 & 0.01 & 5.7 & 1.33 & 76 & 1.9 \\
+\addlinespace
+10y & Hold & -- & 3.43 & 6.4 & 3.97 & -- & -- \\
+ & Stop $-$30\% & 56 & 0.00 & 0.0 & 1.60 & 84 & 6.3 \\
+ & Stop $-$50\% & 37 & 0.00 & 36.7 & 2.79 & 82 & 10.1 \\
+ & Trail $-$30\% & 98 & 0.00 & 0.0 & 1.07 & 86 & 3.5 \\
+ & Trail $-$50\% & 79 & 0.00 & 5.2 & 1.24 & 85 & 4.4 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Hold: buy and hold. Stop: fixed stop-loss below the purchase price. Trail: trailing stop below the running peak. Trig.: share of paths on which the rule fires. P(loss$\geq$90\%): probability that wealth ever falls to 10\% of the initial value or below. P(end$<$0.5): share of paths ending below half the initial value. Median end: median terminal wealth (initial = 1). Regret: share of exited stocks whose price at the horizon exceeds the exit price. Later $-$90\%: share of triggered paths that subsequently reach the 90\% barrier. Exit at the first daily close at or below the stop (gaps realised) into cash earning 0\%. Averages over monthly start dates of the single-stock paths used in Table~\ref{tab:empirical}. Because failed firms are missing and cash earns nothing, the table overstates the cost of exiting; Table~\ref{tab:reinvest} reinvests the proceeds.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
