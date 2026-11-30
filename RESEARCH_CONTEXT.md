@@ -49,13 +49,13 @@ All runs are seeded (master seed in `config/config.yaml`, named streams in `ruin
 python -m ruin download | clean --skip-audit | empirical | models | compare | paper
 python -m ruin.robustness merton_thr_mc ; python -m ruin.robustness bootstrap_mc
 python -m ruin.mitigation_pipeline           # OOS indicators, v3 exit tables
-python -m ruin.v4.run panel ci vw variants defs exits vr beta blocklen predict sector buckets
+python -m ruin.v4.run panel ci vw variants defs exits vr beta blocklen predict sector buckets forecast
 python -m ruin.v4.tables ; python -m ruin.v4.figures
 cd paper/latex && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
 - `models` takes about 100 minutes on 4 cores. Each robustness run takes about 25 minutes.
-- The v4 `variants` step takes about 35 minutes.
+- The v4 `variants` step takes about 35 minutes. The `forecast` step takes about 12 minutes (cached in `data/processed/v4_forecast_units.parquet`).
 - Numbers are logged in `paper/experimental_log.md` (v3) and `paper/experimental_log_v4.md` (v4).
 - Methods are in `paper/methods.md`.
 
@@ -97,6 +97,12 @@ These numbers are what the paper reports.
 - At 10 years, deep-loss probabilities for diversified portfolios are overstated by the models (2.9×).
 - The cause is drift convexity: 7 of 100 portfolios with negative drift account for 57% of it.
 
+**Out-of-sample forecasts** (Section 6.4, Table `tab:forecast`, Fig. `fig_v4_forecast`; trailing 3-year data only, zero drift, starts from Aug 2008)
+- Single stocks, 70% loss within 1 year: daily-vol GBM forecasts 0.47 of the realised rate, i.i.d. bootstrap 0.45, GBM with volatility from overlapping 21-day returns 0.89, 63-day block bootstrap 0.95. For a 90% loss: 0.03 / 0.03 / 0.23 / 0.39.
+- Monthly-return volatility also ranks best (within-date AUC 0.76 halving, 0.78 for 70%, vs 0.74 daily).
+- Portfolios: no forecaster has timing (corr. over start dates −0.25 to −0.02). Realised ruin clusters in 2008 and 2017–19 starts; forecasts peak after crises. Zero-drift i.i.d. is ~calibrated on average (0.97, 10 stocks 1y) only through offsetting errors; dependence-aware forecasts overstate 1.6–4.2× at 50%.
+- Calibration guidance revised: monthly-return volatility for single names; for portfolios report an i.i.d.–dependence-aware range plus stress scenarios.
+
 **Ranking risk measures**
 - Spearman ρ with P(halve): SD and VaR 0.68–0.76, daily beta 0.12–0.16, Dimson beta 0.25–0.31, weekly beta 0.32–0.36.
 - Out-of-sample AUC for SD is about 0.72.
@@ -108,6 +114,10 @@ These numbers are what the paper reports.
 - The v3 claim that a trailing stop beats holding was dropped.
 
 ## Limitations and open items (could raise the paper further)
+
+**Data being collected by the user (browser prompts in `data_requests/`)**
+- Drop the CSVs in `data/external/` and run `python -m ruin.data.external` to validate them (`src/ruin/data/external.py`).
+- The T-bill file automatically replaces the constant pre-2011 cash proxy in the exit study. Pledging and surveillance files are added as features in `python -m ruin.v4.run predict` when present. Index changes: `index_members_at` rebuilds point-in-time Nifty 50/500 membership; it still needs wiring into `v4/variants.py` (replace the `top500` proxy) once the data arrive.
 
 **Data we could not obtain**
 - Official historical NSE index constituents. Point-in-time market-cap rank is used as a proxy.

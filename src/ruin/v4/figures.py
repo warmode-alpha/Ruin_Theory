@@ -4,6 +4,7 @@ fig_v4_size      P(ruin) by size class (point-in-time NSE market-cap rank), sing
 fig_v4_vr        variance ratios: investable large-cap indices vs broad equal-weight portfolio
 fig_v4_blocklen  bootstrap / empirical P(ruin) as the bootstrap block length grows
 fig_v4_exits     distribution of 10-year terminal wealth by exit rule vs buying the index
+fig_v4_forecast  out-of-sample forecasts: calibration in the large and timing by start date
 Each figure is skipped (with a message) when its input table is not there yet.
 """
 from __future__ import annotations
@@ -125,12 +126,55 @@ def fig_v4_exits(cfg, tdir, T=10, variant="nextopen_locks_nifty_cost"):
     return save(fig, cfg, "fig_v4_exit_rules")
 
 
+def fig_v4_forecast(cfg, tdir):
+    f = tdir / "oos_forecast_per_start.csv"
+    if not f.exists():
+        return print("skip forecast figure: no", f.name)
+    ps = pd.read_csv(f, parse_dates=["start_date"])
+    cal = pd.read_csv(tdir / "oos_forecast_calibration.csv")
+    cal = cal[cal["sample"] == "all"]
+    fig, axes = plt.subplots(1, 2, figsize=(DOUBLE, 2.7), gridspec_kw={"width_ratios": [1, 1.25]})
+    # left: calibration in the large
+    ax = axes[0]
+    cells = [(1, 1, 0.5), (1, 1, 0.7), (1, 1, 0.9), (1, 3, 0.7), (10, 1, 0.5), (10, 3, 0.5), (10, 3, 0.7)]
+    meth = [("GBM0", "GBM, daily vol.", CAT[0], "o"), ("GBM0_q21", "GBM, monthly-return vol.", CAT[1], "s"),
+            ("BOOT63", "Block bootstrap, L = 63", CAT[2], "D")]
+    for k, (m, lab, c, mk) in enumerate(meth):
+        y = []
+        for n, T, b in cells:
+            r = cal[(cal["n"] == n) & (cal["T"] == T) & (cal["barrier_loss"] == b) & (cal["method"] == m)]["ratio"]
+            y.append(r.iloc[0] if len(r) else np.nan)
+        ax.plot(np.arange(len(cells)) + (k - 1) * 0.18, y, mk, color=c, label=lab, markersize=4.5, lw=0)
+    ax.axhline(1, color=INK2, lw=0.8, ls="--")
+    ax.set_yscale("log")
+    ax.set_yticks([0.03, 0.1, 0.3, 1, 3, 10], ["0.03", "0.1", "0.3", "1", "3", "10"])
+    ax.set_xticks(range(len(cells)), [f"{'1 stock' if n == 1 else f'{n} st.'}\n{T}y, {int(b * 100)}%" for n, T, b in cells],
+                  fontsize=6)
+    ax.set_ylabel("Mean forecast / realised\n(1 = calibrated)")
+    ax.set_title("Calibration in the large", loc="left")
+    ax.legend(loc="upper left", fontsize=6)
+    ax.grid(axis="x", visible=False)
+    # right: timing, 10 stocks, 3 years, 50%
+    ax = axes[1]
+    g = ps[(ps["n"] == 10) & (ps["T"] == 3)].sort_values("start_date")
+    ax.fill_between(g["start_date"], 0, g["hit_0.50"], color=GRID, step="mid", label="Realised", lw=0)
+    ax.plot(g["start_date"], g["GBM0_0.50"], color=CAT[0], label="GBM, daily")
+    ax.plot(g["start_date"], g["GBM0_q21_0.50"], color=CAT[1], label="GBM, monthly")
+    ax.set_title("Ten stocks, 50% loss within 3 years, by start date", loc="left")
+    ax.set_ylabel("P(ruin)")
+    pct(ax, decimals=0)
+    ax.set_ylim(0, None)
+    ax.legend(loc="upper left", bbox_to_anchor=(0.17, 1.0), fontsize=6)
+    fig.tight_layout()
+    return save(fig, cfg, "fig_v4_forecast")
+
+
 def make_all():
     cfg = load_config()
     style()
     tdir = PROJECT_ROOT / cfg.outputs["tables_dir"] / "v4"
     out = []
-    for f in (fig_v4_size, fig_v4_vr, fig_v4_blocklen, fig_v4_exits):
+    for f in (fig_v4_size, fig_v4_vr, fig_v4_blocklen, fig_v4_exits, fig_v4_forecast):
         r = f(cfg, tdir)
         if r:
             out += r

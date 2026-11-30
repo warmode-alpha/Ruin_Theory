@@ -45,9 +45,15 @@ from ..empirical import newey_west_se
 FLOOR = 0.01
 
 
-def daily_cash_index(calendar: pd.DatetimeIndex, rate_csv) -> pd.Series:
-    r = pd.read_csv(rate_csv, parse_dates=["date"]).set_index("date")["rate_pct"] / 100
-    fill = float(r.loc["2011-11-01":"2026-09-01"].mean())
+def daily_cash_index(calendar: pd.DatetimeIndex, rate_csv, use_tbill: bool = True) -> pd.Series:
+    """Cash index. Before the FRED series starts (Nov 2011) the RBI 91-day T-bill monthly mean is
+    used when data/external/india_tbill_91d.csv exists (ruin.data.external); otherwise a constant
+    equal to the 2011-11..2026-09 mean."""
+    from ..data.external import load, monthly_cash_rate
+    fred = pd.read_csv(rate_csv, parse_dates=["date"]).set_index("date")["rate_pct"] / 100
+    fill = float(fred.loc["2011-11-01":"2026-09-01"].mean())
+    tb = load("tbill")[0] if use_tbill else None
+    r = monthly_cash_rate(rate_csv, tb) / 100
     m = r.reindex(pd.date_range("2005-01-01", calendar.max() + pd.offsets.MonthBegin(1), freq="MS"))
     m.loc[: r.index.min() - pd.Timedelta(days=1)] = fill
     m = m.ffill()

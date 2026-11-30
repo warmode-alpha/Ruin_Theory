@@ -248,11 +248,43 @@ def tab_sector(cfg):
     return write(df, cfg, "v4_tab_sector", "Five-year probability of ruin by industry.", "tab:sector", note)
 
 
+def tab_forecast(cfg):
+    d = pd.read_csv(_t(cfg) / "oos_forecast_calibration.csv")
+    d = d[d["sample"] == "all"]
+    ratio_cols = [("GBM0", "GBM"), ("BOOT1", "Boot L=1"), ("GBM0_q21", "GBM-m"), ("BOOT63", "Boot L=63"),
+                  ("GBM0_q21_X", "GBM-m all")]
+    rows = {}
+    for (n, T, b), g in d.groupby(["n", "T", "barrier_loss"]):
+        g = g.set_index("method")
+        if g["p_realised"].iloc[0] < 0.003:
+            continue
+        r = {"Realised (%)": P(g["p_realised"].iloc[0])}
+        for m, lab in ratio_cols:
+            r[f"{lab}"] = R(g.loc[m, "ratio"])
+        r["AUC GBM"] = R(g.loc["GBM0", "auc_within"])
+        r["AUC GBM-m"] = R(g.loc["GBM0_q21", "auc_within"])
+        r["Timing corr."] = R(g.loc["GBM0_q21", "timing_corr"])
+        rows[(LOSS[b], f"{int(T)}y", int(n))] = r
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon", "n"]
+    note = ("Out-of-sample: at each monthly start date from August 2008 every forecast uses only the unit's trailing three "
+            "years of daily returns (GBM-m all: all history up to the start date). Units: eligible stocks "
+            "with at least 504 trailing returns (n = 1) and 200 random equal-weight buy-and-hold portfolios per start "
+            "date (n = 3, 10). All forecasters have zero drift. GBM: closed form with daily volatility. GBM-m: the same "
+            "closed form with volatility measured from overlapping 21-day returns. Boot: stationary bootstrap of the "
+            "demeaned trailing returns with mean block L days, 500 paths per unit. Ratio columns: mean forecast divided by "
+            "realised probability (start dates weighted equally; 1 = calibrated in the large). AUC: discrimination between "
+            "units at the same start date, averaged over start dates. Timing corr.: correlation over start dates between "
+            "the average GBM-m forecast and the realised rate. Cells with realised probability below 0.3\\% are omitted.")
+    return write(df, cfg, "v4_tab_forecast", "Out-of-sample forecasts of ruin from trailing data: calibration, "
+                 "discrimination and timing.", "tab:forecast", note)
+
+
 def make_all():
     cfg = load_config()
     out = []
     for f in [tab_sector, tab_headline, tab_size, tab_survivor, tab_bucket_models, tab_blocklen, tab_vr, tab_rank, tab_predict,
-              tab_exits, tab_robust]:
+              tab_exits, tab_robust, tab_forecast]:
         try:
             out.append(f(cfg))
         except FileNotFoundError as e:

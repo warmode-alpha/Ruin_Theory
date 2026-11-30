@@ -13,6 +13,7 @@ paper/experimental_log_v4.md):
   blocklen   stationary-bootstrap block-length experiment (needs Phase 4 model_params)
   predict    multivariate out-of-sample classifier (needs Phase 7 indicator panel)
   sector     P(ruin) by Prowess industry
+  forecast   out-of-sample forecast test of ruin models with trailing data only
 """
 from __future__ import annotations
 
@@ -278,7 +279,24 @@ def step_predict():
     d["log_tv"] = np.log(d["median_traded_value"].clip(lower=1))
     d["penny"] = d["penny"].astype(float)
     d["sme"] = d["sme"].fillna(False).astype(float)
-    res, coefs = oos_logit(d, cfg.ruin.barrier_losses)
+    # optional point-in-time features from the browser-collected data (ruin.data.external)
+    from ..data import external as X
+    from . import predict as PR
+    starts = sorted(d["start_date"].unique())
+    pl, _ = X.load("pledge")
+    if len(pl):
+        pa = X.pledge_at(X.attach_ticker(pl), starts).rename(columns={"id": "ticker"})
+        d = d.merge(pa[["start_date", "ticker", "pledged_of_total"]], on=["start_date", "ticker"], how="left")
+        d["pledged"] = d["pledged_of_total"].fillna(0.0)
+        PR.FEATURES = PR.FEATURES + ["pledged"]
+    sv, _ = X.load("surveillance")
+    if len(sv):
+        fl = X.surveillance_at(X.surveillance_intervals(X.attach_ticker(sv)), starts).rename(columns={"id": "ticker"})
+        d = d.merge(fl, on=["start_date", "ticker"], how="left")
+        for c in ("asm", "gsm", "t2t"):
+            d[c] = d[c].fillna(False).astype(float)
+        PR.FEATURES = PR.FEATURES + ["asm", "gsm", "t2t"]
+    res, coefs = PR.oos_logit(d, cfg.ruin.barrier_losses)
     res.to_csv(tdir / "oos_logit.csv", index=False)
     coefs.to_csv(tdir / "oos_logit_coefs_last.csv")
     V4Log(cfg).section("v4 out-of-sample multivariate logit vs volatility alone (AUC)",
@@ -361,10 +379,51 @@ def step_buckets():
     print((emp * 100).round(2).to_string()); print(grid.round(3).to_string())
 
 
+def step_forecast():
+    """Out-of-sample forecast test: trailing-3-year forecasters vs realised ruin (forecast.py)."""
+    from . import forecast as F
+    cfg, proc, tdir = _ctx()
+    uf = proc / "v4_forecast_units.parquet"
+    if uf.exists():
+        u = pd.read_parquet(uf)
+    else:
+        prices = pd.read_parquet(proc / "adj_close_wide.parquet")
+        elig = pd.read_parquet(proc / "eligibility.parquet")
+        u = F.run(cfg, prices, elig, horizons=(1, 3), sizes=(1, 3, 10), n_ports=200, n_paths=500)
+        u.to_parquet(uf, index=False)
+    bls = cfg.ruin.barrier_losses
+    chars = pd.read_parquet(proc / "v4_chars.parquet")[["start_date", "ticker", "bucket"]]
+    one = u[u["n"] == 1].merge(chars.rename(columns={"ticker": "unit"}), on=["start_date", "unit"], how="left")
+    res = F.evaluate(u, bls)
+    res_ex = F.evaluate(u[u["start_date"].dt.year != 2008], bls).assign(sample="ex2008")
+    res_b = F.evaluate(one.dropna(subset=["bucket"]), bls, group_cols=("bucket", "T"))
+    res.assign(sample="all").pipe(lambda d: pd.concat([d, res_ex])).to_csv(tdir / "oos_forecast_calibration.csv", index=False)
+    res_b.to_csv(tdir / "oos_forecast_calibration_by_bucket.csv", index=False)
+    curves = []
+    for (n, T), g in u.groupby(["n", "T"]):
+        for b in bls:
+            for m in F.METHODS:
+                curves.append(F.calibration_curve(g, b, m).assign(n=n, T=T, barrier_loss=b, method=m))
+    pd.concat(curves).to_csv(tdir / "oos_forecast_curves.csv", index=False)
+    ps = u.groupby(["n", "T", "start_date"])[[c for c in u.columns if c.startswith(("hit_",) + tuple(m + "_" for m in F.METHODS))]].mean()
+    ps.reset_index().to_csv(tdir / "oos_forecast_per_start.csv", index=False)
+    grid = res.pivot_table(index=["n", "T", "barrier_loss"], columns="method", values="ratio")[F.METHODS]
+    bss = res.pivot_table(index=["n", "T", "barrier_loss"], columns="method", values="bss_vs_gbm0")[F.METHODS]
+    gb = res_b[res_b["barrier_loss"] == 0.5].pivot_table(index=["T", "bucket"], columns="method", values="ratio")[F.METHODS]
+    V4Log(cfg).section("v4 out-of-sample forecasts: mean forecast / realised P(ruin), trailing 3-year inputs only",
+                       text="Monthly starts with 3 years of history (first 2008-08). Units: eligible single stocks with "
+                            ">= 504 trailing returns; 200 random portfolios of 3 and 10 such stocks per start. "
+                            "Bootstraps demeaned (zero drift), 500 paths per unit. Brier skill vs zero-drift GBM:\n\n"
+                            + bss.to_markdown(floatfmt=".3f") + "\n\nSingle stocks by size class, 50% barrier:\n\n"
+                            + gb.to_markdown(floatfmt=".3f"),
+                       table=grid, floatfmt=".3f")
+    print(grid.round(3).to_string()); print(bss.round(3).to_string()); print(gb.round(3).to_string())
+
+
 STEPS = {"panel": step_panel, "ci": step_ci, "vw": step_vw, "variants": step_variants, "defs": step_defs,
          "exits": step_exits, "vr": step_vr, "beta": step_beta, "blocklen": step_blocklen,
          "predict": step_predict, "sector": step_sector,
-         "buckets": step_buckets}
+         "buckets": step_buckets, "forecast": step_forecast}
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
