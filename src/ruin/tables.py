@@ -28,8 +28,10 @@ def to_booktabs(df: pd.DataFrame, caption: str, label: str, notes: str = "", col
     ncol_idx = len(idx)
     col_format = col_format or ("l" * ncol_idx + "r" * df.shape[1])
     head = " & ".join([_esc(n or "") for n in idx] + [_esc(c) for c in df.columns]) + r" \\"
-    size = r"\footnotesize" if df.shape[1] + ncol_idx >= 8 else r"\small"
-    lines = [r"\begin{table}[t]", r"\centering", size, r"\setlength{\tabcolsep}{%dpt}" % (3 if df.shape[1] + ncol_idx >= 8 else 4), r"\begin{threeparttable}",
+    nc = df.shape[1] + ncol_idx
+    size = r"\scriptsize" if nc >= 11 else (r"\footnotesize" if nc >= 8 else r"\small")
+    sep = 2 if nc >= 9 else (3 if nc >= 8 else 4)
+    lines = [r"\begin{table}[!htbp]", r"\centering", size, r"\setlength{\tabcolsep}{%dpt}" % sep, r"\begin{threeparttable}",
              rf"\caption{{{caption}}}", rf"\label{{{label}}}", rf"\begin{{tabular}}{{{col_format}}}",
              r"\toprule", head, r"\midrule"]
     prev = None
@@ -162,7 +164,7 @@ def make_all(cfg: Config) -> list[str]:
                       "1 = unbiased; $<1$ = model underestimates. All models share the sample mean log return. "
                       "GBM: closed form with daily-monitoring correction. Bootstrap: stationary block bootstrap "
                       "(mean block 63 days), a diagnostic retaining serial dependence. -- : empirical $P<0.5\\%$ "
-                      "(ratio uninformative). 95\\% CIs in \\texttt{compare\\_model\\_vs\\_empirical.csv}.",
+                      "(ratio uninformative). Merton (rare): jumps are returns beyond three robust standard deviations. 95\\% intervals for GBM in the text and Fig.~\\ref{fig:ratiosize}; all intervals in the replication files.",
                       col_format="lll" + "r" * 7))
 
     # ---- T4 spearman -------------------------------------------------------------
@@ -181,15 +183,13 @@ def make_all(cfg: Config) -> list[str]:
     sz.columns = [str(int(float(c))) for c in sz.columns]
     sz.index = pd.MultiIndex.from_tuples([(BL[b], f"{T}y") for b, T in sz.index], names=["Loss", "Horizon"])
     made.append(write(sz, cfg, "tab5_pruin_vs_size", "Empirical P(ruin) (\\%) by number of stocks.",
-                      "tab:size", "Equal-weight buy-and-hold; sizes 2, 4, 7, 15, 20, 30 added for the curve."))
+                      "tab:nstocks", "Equal-weight buy-and-hold; sizes 2, 4, 7, 15, 20, 30 added for the curve."))
 
     # ---- T6 diagnostics + params ---------------------------------------------------
     vr = pd.read_csv(t / "diag_variance_ratios.csv")
     diag = pd.read_csv(t / "model_diagnostics.csv", index_col=0)["value"]
     ac = pd.read_csv(t / "diag_monthly_avg_correlation.csv", index_col=0, parse_dates=True).iloc[:, 0]
-    rows = [("Variance ratio", f"VR(1y), equal-weight market", f"{vr.loc[vr.q_days == 252, 'VR_equal_weight_market'].iloc[0]:.2f}"),
-            ("Variance ratio", "VR(1y), median stock", f"{vr.loc[vr.q_days == 252, 'VR_stock_median'].iloc[0]:.2f}"),
-            ("Correlation", "Avg pairwise, all months", f"{ac.mean():.2f}"),
+    rows = [("Correlation", "Avg pairwise, all months", f"{ac.mean():.2f}"),
             ("Correlation", "Avg pairwise, 2008-01 to 2009-03", f"{ac['2008-01':'2009-03'].mean():.2f}"),
             ("Correlation", "Avg pairwise, 2020-02 to 2020-04", f"{ac['2020-02':'2020-04'].mean():.2f}"),
             ("GBM", "Annual volatility (median)", f"{diag['gbm_sigma_annual_median']:.2f}"),
@@ -199,14 +199,15 @@ def make_all(cfg: Config) -> list[str]:
             ("Merton (MLE)", "Jumps per year (median)", f"{diag['merton_lambda_median_per_year']:.0f}"),
             ("Merton (MLE)", "Jump share of variance (median)", f"{diag['merton_jump_var_share_median']:.2f}")]
     df = pd.DataFrame(rows, columns=["Group", "Statistic", "Value"]).set_index(["Group", "Statistic"])
-    made.append(write(df, cfg, "tab6_diagnostics", "Dependence diagnostics and fitted model parameters.",
-                      "tab:diag", "VR(q) = Var(q-day log return)/(q Var(daily)); 1 under i.i.d. returns. "
-                      "z = (MC $-$ closed form)/MC SE over 4,150 stock-barrier-horizon cells."))
+    made.append(write(df, cfg, "tab6_diagnostics", "Correlation diagnostics and fitted model parameters.",
+                      "tab:diag", "Average pairwise correlation of daily returns of eligible stocks, by month. "
+                      f"z = (MC $-$ closed form)/MC SE over {int(diag.get('n_cells', 0)):,} stock-barrier-horizon cells "
+                      "(the cells with a non-zero Monte Carlo standard error). Variance ratios: Table~\\ref{tab:vr}."))
     # ---- T7 out-of-sample indicator AUC (Phase 7) ---------------------------------
     a = pd.read_csv(t / "oos_indicator_auc.csv")
-    order = ["SD", "VaR95", "CVaR95", "MaxDD", "CurDD", "Beta", "GBM_P", "NegMom"]
+    order = ["SD", "VaR95", "CVaR95", "MaxDD", "CurDD", "Beta", "BetaDimson", "GBM_P", "NegMom"]
     names = {"SD": "SD", "VaR95": "VaR95", "CVaR95": "CVaR95", "MaxDD": "Max DD", "CurDD": "Cur. DD",
-             "Beta": "Beta", "GBM_P": "GBM P", "NegMom": "$-$Mom."}
+             "Beta": "Beta", "BetaDimson": "Beta (Dim.)", "GBM_P": "GBM P", "NegMom": "$-$Mom."}
     a["cell"] = [f"{v:.2f}" for v in a["AUC"]]
     g = a.pivot_table(index=["barrier_loss", "T"], columns="indicator", values="cell", aggfunc="first")[order]
     g.columns = [names[c] for c in order]

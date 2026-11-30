@@ -198,16 +198,26 @@ def build_long(cfg: Config, raw: pd.DataFrame, tickers: pd.Series) -> tuple[pd.D
     ret = d["returns"]
     g = np.where(flagged, ret, cr)
     unadj = flagged & ((ret - 1).abs() > thr)
+    # v4: before falling back to "ex-day return = 0", try the Prowess NSE adjustment factor
+    # (adjustment_factors.csv, radj_factor multiplies pre-event prices) dated within 3 days.
+    # If close ratio / factor is a plausible one-day return (|g - 1| <= thr) it is used.
+    adj_g = _factor_adjusted(cfg, d, cr, unadj, thr)
+    fixed_by_factor = unadj & np.isfinite(adj_g)
+    g = np.where(fixed_by_factor, adj_g, g)
+    unadj = unadj & ~fixed_by_factor
     g = np.where(unadj, 1.0, g)
     g = np.where(first, 1.0, g)
     disagree = ~flagged & ~first & ((ret - cr).abs() > 1e-3)
-    fixes = d.loc[unadj | disagree, ["co_code", "company_name", "date", "ex_date_flags",
-                                     "closing_price", "returns"]].copy()
-    fixes["close_ratio"] = cr[unadj | disagree]
-    fixes["rule"] = np.where(unadj[unadj | disagree], "flagged_unadjusted_set_ex_day_return_0",
-                             np.where(ret[unadj | disagree] == 1.0, "returns_placeholder_1_used_close_ratio",
-                                      "returns_disagree_unflagged_used_close_ratio"))
-    fixes["gross_return_used"] = g[unadj | disagree]
+    sel = unadj | disagree | fixed_by_factor
+    fixes = d.loc[sel, ["co_code", "company_name", "date", "ex_date_flags",
+                        "closing_price", "returns"]].copy()
+    fixes["close_ratio"] = cr[sel]
+    fixes["rule"] = np.select(
+        [unadj[sel], fixed_by_factor[sel], (ret[sel] == 1.0)],
+        ["flagged_unadjusted_set_ex_day_return_0", "flagged_unadjusted_used_adj_factor",
+         "returns_placeholder_1_used_close_ratio"],
+        default="returns_disagree_unflagged_used_close_ratio")
+    fixes["gross_return_used"] = g[sel]
     d["g"] = g
     d["adj_close"] = d.groupby("co_code")["g"].cumprod()
     # anchor each index to the last unadjusted close (levels are scale-free; ratios matter)
@@ -223,6 +233,30 @@ def build_long(cfg: Config, raw: pd.DataFrame, tickers: pd.Series) -> tuple[pd.D
         "delisted": False, "delisting_reason": None, "co_code": d["co_code"],
     })
     return long, fixes
+
+
+def _factor_adjusted(cfg: Config, d: pd.DataFrame, cr: pd.Series, unadj: pd.Series, thr: float) -> np.ndarray:
+    """Gross return close_ratio / factor for unadjusted flagged rows with an NSE adjustment factor
+    (!= 1) dated within 3 calendar days; NaN where none exists or the result is implausible."""
+    out = np.full(len(d), np.nan)
+    zips = sorted(glob.glob(str(PROJECT_ROOT / cfg.data.prowess["price_zip_glob"])))
+    fac = None
+    for zp in zips:
+        with zipfile.ZipFile(zp) as z:
+            if "adjustment_factors.csv" in z.namelist():
+                fac = pd.read_csv(io.BytesIO(z.read("adjustment_factors.csv")))
+                break
+    if fac is None or not unadj.any():
+        return out
+    fac = fac[(fac["radj_exch"] == "NSE") & (fac["radj_factor"] != 1.0)].copy()
+    fac["radjfact_date"] = pd.to_datetime(fac["radjfact_date"])
+    rows = d.loc[unadj, ["co_code", "date"]].assign(cr=cr[unadj]).reset_index()
+    m = rows.merge(fac.rename(columns={"radjfact_cocode": "co_code"}), on="co_code")
+    m = m[(m["date"] - m["radjfact_date"]).abs().dt.days <= 3]
+    m["g"] = m["cr"] / m["radj_factor"]
+    m = m[(m["g"] - 1).abs() <= thr].sort_values(["index", "radj_factor"]).drop_duplicates("index")
+    out[m["index"].to_numpy()] = m["g"].to_numpy()
+    return out
 
 
 @register("prowess")

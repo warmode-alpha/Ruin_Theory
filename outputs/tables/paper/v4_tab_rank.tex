@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Spearman rank correlation of risk measures with empirical P(ruin) across stocks, with thin-trading-robust betas.}
+\label{tab:rank}
+\begin{tabular}{llrrrrrr}
+\toprule
+Loss & Horizon & SD & VaR95 & CVaR95 & Beta (daily) & Beta (Dimson) & Beta (weekly) \\
+\midrule
+50\% & 1y & 0.68 & 0.70 & 0.70 & 0.14 & 0.25 & 0.32 \\
+ & 3y & 0.70 & 0.72 & 0.69 & 0.12 & 0.26 & 0.32 \\
+ & 5y & 0.75 & 0.76 & 0.71 & 0.14 & 0.30 & 0.36 \\
+ & 10y & 0.73 & 0.74 & 0.69 & 0.16 & 0.31 & 0.36 \\
+\addlinespace
+70\% & 1y & 0.54 & 0.57 & 0.59 & 0.07 & 0.18 & 0.26 \\
+ & 3y & 0.70 & 0.72 & 0.70 & 0.11 & 0.26 & 0.32 \\
+ & 5y & 0.76 & 0.77 & 0.74 & 0.16 & 0.32 & 0.38 \\
+ & 10y & 0.76 & 0.77 & 0.73 & 0.17 & 0.33 & 0.37 \\
+\addlinespace
+90\% & 1y & 0.36 & 0.38 & 0.36 & -0.02 & 0.06 & 0.10 \\
+ & 3y & 0.58 & 0.60 & 0.56 & -0.01 & 0.12 & 0.17 \\
+ & 5y & 0.65 & 0.67 & 0.63 & 0.02 & 0.16 & 0.22 \\
+ & 10y & 0.72 & 0.74 & 0.69 & 0.06 & 0.21 & 0.26 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Stocks with at least 12 start dates. Measures from observed daily prices over each stock's full history. Dimson beta sums slopes on the lagged, contemporaneous and leading Nifty 50 TRI return; weekly beta uses Wednesday-to-Wednesday returns.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

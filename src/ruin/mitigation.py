@@ -47,7 +47,7 @@ from .config import Config
 from .empirical import newey_west_se
 from .models import gbm
 
-INDICATORS = ["SD", "Beta", "VaR95", "CVaR95", "MaxDD", "CurDD", "NegMom", "GBM_P"]
+INDICATORS = ["SD", "Beta", "BetaDimson", "VaR95", "CVaR95", "MaxDD", "CurDD", "NegMom", "GBM_P"]
 
 
 # ---------------------------------------------------------------------------
@@ -84,6 +84,16 @@ def trailing_indicators(P: np.ndarray, B: np.ndarray, i0: int, window: int, min_
             if m.sum() >= min_obs:
                 beta[j] = np.cov(lr[m, j], bseg[m])[0, 1] / np.var(bseg[m], ddof=1)
         out["Beta"] = beta
+        # v4: Dimson (1979) beta, slopes on market returns at lags -1, 0, +1 summed; robust to
+        # the thin trading that biases daily OLS beta toward zero for small caps
+        bd = np.full(P.shape[1], np.nan)
+        Xm = np.column_stack([np.r_[np.nan, bseg[:-1]], bseg, np.r_[bseg[1:], np.nan]])
+        for j in range(P.shape[1]):
+            m = np.isfinite(lr[:, j]) & np.isfinite(Xm).all(axis=1)
+            if m.sum() >= min_obs:
+                A = np.column_stack([np.ones(m.sum()), Xm[m]])
+                bd[j] = np.linalg.lstsq(A, lr[m, j], rcond=None)[0][1:].sum()
+        out["BetaDimson"] = bd
         out["_nu"] = np.nanmean(lr, axis=0)
         out["_sigma"] = np.nanstd(lr, axis=0, ddof=1)
     for k in list(out):

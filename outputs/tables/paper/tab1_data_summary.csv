@@ -8,7 +8,7 @@ Sample,Trading days,"5,248"
 Sample,Monthly start dates,254
 Sample,Eligible stock-months,"181,285"
 Corrections,One-day spikes removed,589
-Corrections,Unadjusted corporate actions (ex-day return 0),91
+Corrections,Unadjusted corporate actions (ex-day return 0),90
 Corrections,Vendor return replaced by close ratio,643
 Exits,Stocks that stop trading in sample,660
 Exits,of which ever eligible,341

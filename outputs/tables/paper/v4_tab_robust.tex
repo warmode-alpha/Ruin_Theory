@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Robustness of P(ruin) (\%) to data filters and to the definition of wealth.}
+\label{tab:robust}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+Loss & Horizon & n & Base & Price $\geq$ Rs 10 & Ex SME & Both & Ex unadj. actions & Real (CPI) & Relative to Nifty 50 \\
+\midrule
+50\% & 1y & 1 & 15.9 & 15.5 & 15.9 & 15.5 & 15.8 & 17.7 & 13.6 \\
+ &  & 10 & 5.2 & 5.1 & 5.2 & 5.1 & 5.0 & 6.1 & 0.4 \\
+ & 5y & 1 & 48.1 & 47.6 & 48.1 & 47.6 & 47.5 & 54.5 & 52.3 \\
+ &  & 10 & 23.2 & 22.7 & 23.2 & 22.6 & 22.3 & 34.4 & 13.2 \\
+ & 10y & 1 & 57.0 & 56.5 & 57.0 & 56.5 & 56.2 & 65.7 & 67.7 \\
+ &  & 10 & 22.7 & 22.3 & 22.7 & 22.3 & 22.0 & 38.4 & 22.3 \\
+\addlinespace
+70\% & 1y & 1 & 5.4 & 5.2 & 5.3 & 5.1 & 5.3 & 6.0 & 3.7 \\
+ &  & 10 & 0.7 & 0.7 & 0.7 & 0.7 & 0.6 & 1.1 & 0.0 \\
+ & 5y & 1 & 28.9 & 28.4 & 28.9 & 28.4 & 28.4 & 34.7 & 31.6 \\
+ &  & 10 & 2.4 & 2.3 & 2.4 & 2.3 & 2.2 & 5.2 & 0.6 \\
+ & 10y & 1 & 41.2 & 40.6 & 41.2 & 40.6 & 40.5 & 49.0 & 49.2 \\
+ &  & 10 & 2.8 & 2.7 & 2.8 & 2.7 & 2.6 & 7.5 & 3.1 \\
+\addlinespace
+90\% & 1y & 1 & 0.6 & 0.6 & 0.6 & 0.6 & 0.6 & 0.7 & 0.5 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & 5y & 1 & 9.3 & 9.1 & 9.3 & 9.1 & 9.4 & 11.7 & 11.1 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & 10y & 1 & 21.0 & 20.8 & 21.0 & 20.8 & 20.9 & 26.5 & 28.5 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Price $\geq$ Rs 10: start-date unadjusted price of at least Rs 10. Ex SME: stocks on the NSE SME platform at the start date removed (identified from fixed trading lots). Ex unadj. actions: stocks with an unadjusted demerger or capital reduction anywhere in the sample removed. Real: barrier applied to CPI-deflated wealth. Relative: barrier applied to wealth divided by the Nifty 50 TRI growth since the start, i.e.\ underperforming the index by 50/70/90\%. Portfolio (n = 10) columns use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\ref{tab:headline} (2,000 draws).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

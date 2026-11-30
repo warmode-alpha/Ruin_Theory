@@ -1,0 +1,265 @@
+"""v4 publication tables (CSV + LaTeX) from outputs/tables/v4/*.csv. Nothing typed by hand.
+
+Run: python -m ruin.v4.tables
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from ..config import PROJECT_ROOT, load_config
+from ..tables import write
+
+P = lambda x, d=1: "--" if pd.isna(x) else f"{x * 100:.{d}f}"          # noqa: E731
+R = lambda x, d=2: "--" if pd.isna(x) or not np.isfinite(x) else f"{x:.{d}f}"   # noqa: E731
+LOSS = {0.5: "50%", 0.7: "70%", 0.9: "90%"}
+
+
+def _t(cfg):
+    return PROJECT_ROOT / cfg.outputs["tables_dir"] / "v4"
+
+
+def tab_headline(cfg):
+    d = pd.read_csv(_t(cfg) / "empirical_pruin_ci.csv")
+    rows = {}
+    for _, r in d[d["n"].isin([1, 10])].iterrows():
+        rows[(LOSS[r.barrier_loss], f"{int(r['T'])}y", int(r['n']))] = {
+            "P(ruin)": P(r.p_ruin), "95% CI (block bootstrap)": f"{P(r.mbb_lo)}--{P(r.mbb_hi)}",
+            "Indep. windows": f"{r.n_eff:.1f}", "Start-year range": f"{P(r.cohort_min)}--{P(r.cohort_max)}",
+            "Ex 2007--08": P(r.ex_gfc), "Starts 2010+": P(r.post2010)}
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon", "n"]
+    return write(df, cfg, "v4_tab_headline", "Empirical first-passage probability of ruin (\\%) with uncertainty and "
+                 "sub-period sensitivity.", "tab:headline",
+                 "Mean over monthly start dates of the share of paths touching the barrier. n = stocks per equal-weight "
+                 "buy-and-hold portfolio. CI: circular moving-block bootstrap of the start-date series (block = min(12T, "
+                 "half the sample)). Indep. windows: number of non-overlapping T-year windows the start dates span. "
+                 "Start-year range: lowest and highest average over the start dates of one calendar year. Ex 2007--08: "
+                 "start dates in 2007--2008 removed. Starts 2010+: start dates from January 2010.")
+
+
+def tab_size(cfg):
+    pv = pd.read_csv(_t(cfg) / "population_variants.csv")
+    vw = pd.read_csv(_t(cfg) / "vw_single_stock.csv").assign(variant="value_weighted", n=1)
+    allv = pd.concat([pv, vw], ignore_index=True)
+    cols = [("base", "All eligible"), ("value_weighted", "Value-wtd"), ("bucket_Large", "Large"),
+            ("bucket_Mid", "Mid"), ("bucket_Small", "Small"), ("bucket_Micro", "Micro")]
+    rows = {}
+    for (b, T, n), g in allv.groupby(["barrier_loss", "T", "n"]):
+        if n not in (1, 10) or T not in (1, 3, 10):
+            continue
+        g = g.set_index("variant")["p_ruin"]
+        rows[(LOSS[b], f"{T}y", n)] = {lab: P(g.get(v)) for v, lab in cols if not (v == "value_weighted" and n != 1)}
+    df = pd.DataFrame(rows).T.fillna("")
+    df.index.names = ["Loss", "Horizon", "n"]
+    pop = pv.groupby("variant")["avg_pop"].first()
+    note = ("Point-in-time size classes by NSE market-cap rank among all NSE companies at the start date: Large 1--100, "
+            "Mid 101--250, Small 251--500, Micro 501+. Portfolios are drawn within the class. Value-wtd: one stock "
+            "drawn with probability proportional to its market cap. Average eligible stocks per start date: "
+            + ", ".join(f"{lab} {pop.get(v, np.nan):.0f}" for v, lab in cols if v in pop.index) + "."
+            + " Portfolio (n = 10) columns use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\\ref{tab:headline} (2,000 draws).")
+    return write(df, cfg, "v4_tab_size", "Probability of ruin (\\%) by point-in-time size class.", "tab:size", note)
+
+
+def tab_survivor(cfg):
+    pv = pd.read_csv(_t(cfg) / "population_variants.csv")
+    cols = [("base", "Point-in-time universe"), ("survivors", "Survivors only"), ("top500_pit", "PIT top 500"),
+            ("nifty500_today", "2026 Nifty 500")]
+    rows = {}
+    for (b, T, n), g in pv.groupby(["barrier_loss", "T", "n"]):
+        if n not in (1, 10) or T not in (1, 5, 10):
+            continue
+        g = g.set_index("variant")["p_ruin"]
+        rows[(LOSS[b], f"{T}y", n)] = {lab: P(g.get(v)) for v, lab in cols}
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon", "n"]
+    return write(df, cfg, "v4_tab_survivor", "Decomposing survivorship bias within the Prowess sample: P(ruin) (\\%).",
+                 "tab:survivor",
+                 "Same prices, estimator and seeds in every column; only the population differs. Survivors only: stocks "
+                 "that later exit are removed. PIT top 500: stocks in the top 500 by market cap at the start date "
+                 "(a point-in-time Nifty 500 proxy). 2026 Nifty 500: stocks in the index list of November 2026, "
+                 "i.e.\\ the hindsight sample a study built from today's constituents would use. Portfolio (n = 10) columns use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\\ref{tab:headline} (2,000 draws).")
+
+
+def tab_bucket_models(cfg):
+    d = pd.read_csv(_t(cfg) / "model_vs_empirical_by_bucket.csv")
+    d = d[(d["barrier_loss"] == 0.5) & d["T"].isin([1, 3, 10]) & d["n"].isin([1, 10])]
+    names = {"gbm_cf_disc": "GBM", "garch_mc": "GARCH", "boot_L1": "i.i.d. boot.", "boot_L63": "Block boot."}
+    rows = {}
+    for (T, n, bk), g in d.groupby(["T", "n", "bucket"]):
+        g = g.set_index("model")
+        r = {"Empirical (%)": P(g["p_emp"].iloc[0])}
+        for m, lab in names.items():
+            r[lab] = R(g["ratio"].get(m, np.nan))
+        rows[(f"{T}y", n, bk)] = r
+    df = pd.DataFrame(rows).T
+    order = {"Large": 0, "Mid": 1, "Small": 2, "Micro": 3}
+    df = df.loc[sorted(df.index, key=lambda k: (int(k[0][:-1]), k[1], order.get(k[2], 9)))]
+    df.index.names = ["Horizon", "n", "Size class"]
+    return write(df, cfg, "v4_tab_bucket_models", "Model-implied divided by empirical probability of a 50\\% loss, by "
+                 "size class.", "tab:bucketmodels",
+                 "1 = unbiased; $<$1 = model understates. n = 1: per-stock fits aggregated over the class's paths "
+                 "with empirical weights (block bootstrap: mean block 63 days). n = 10: 60 portfolios per class drawn from "
+                 "the class's eligible pool with at least three years of common history, 2,000 simulated paths per model. "
+                 "i.i.d. boot.: bootstrap of the unit's own daily returns with block length 1 (exact daily distribution, "
+                 "no serial dependence). All models share the sample mean log return.")
+
+
+def tab_blocklen(cfg):
+    d = pd.read_csv(_t(cfg) / "block_length_experiment.csv")
+    d = d[(d["barrier_loss"].isin([0.5, 0.7])) & d["T"].isin([1, 3, 10])]
+    g = d.pivot_table(index=["barrier_loss", "T", "n"], columns="L", values="ratio")
+    g = g[[c for c in g.columns]]
+    keep = [(b, T, n) for b, T, n in g.index if not (b == 0.7 and n == 10)]
+    g = g.loc[keep]
+    df = g.map(R)
+    df.columns = [f"L={c}" for c in df.columns]
+    df.index = pd.MultiIndex.from_tuples([(LOSS[b], f"{T}y", n) for b, T, n in df.index], names=["Loss", "Horizon", "n"])
+    return write(df, cfg, "v4_tab_blocklen", "Bootstrap-implied divided by empirical P(ruin) as serial dependence is "
+                 "restored: stationary bootstrap with mean block length L days.", "tab:blocklen",
+                 "L = 1 resamples single days: the exact empirical distribution of daily returns (tails, skew, jumps) with "
+                 "no dependence across days. Larger L keeps the observed sequence of returns within blocks. n = 1: 400 "
+                 "randomly chosen stocks (2,000 paths each), empirical probability computed on the same stocks and start "
+                 "dates. n = 3--10: the fitted portfolios of Table~\\ref{tab:ratios} (5,000 paths each). Cells with empirical P $<$ 0.5\\% omitted.")
+
+
+def tab_vr(cfg):
+    d = pd.read_csv(_t(cfg) / "variance_ratios_v4.csv")
+    lab = {"nifty50_tri": "Nifty 50 TRI", "vw_top100": "VW top 100", "vw_eligible": "VW eligible",
+           "ew_eligible": "EW eligible", "median_stock": "Median stock"}
+    rows = {}
+    for (f, q), g in d.groupby(["freq", "q"]):
+        g = g.set_index("series")
+        name = f"{q} {'days' if f == 'daily' else 'weeks'}"
+        rows[(f, name)] = {lab[s]: (R(g.loc[s, "VR"]) + ("" if pd.isna(g.loc[s, "z_star"]) else f" ({g.loc[s, 'z_star']:.1f})"))
+                           if s in g.index else "" for s in lab}
+    df = pd.DataFrame(rows).T
+    df = df.loc[sorted(df.index, key=lambda k: (k[0] != "daily", int(k[1].split()[0])))]
+    df.index.names = ["Returns", "q"]
+    return write(df, cfg, "v4_tab_vr", "Variance ratios VR(q) of investable and non-investable series "
+                 "(Lo--MacKinlay robust $z^*$ in parentheses).", "tab:vr",
+                 "VR(q) = Var(q-period log return)/(q Var(one-period)); 1 under serially independent returns. "
+                 "VW: value-weighted by previous-day market cap; EW: equal-weight, rebalanced daily; eligible = "
+                 "liquidity-eligible universe at the latest start date. Weekly returns are Wednesday to Wednesday and are "
+                 "less affected by non-synchronous trading. $|z^*| > 1.96$: reject VR = 1 at 5\\%.")
+
+
+def tab_rank(cfg):
+    sp = pd.read_csv(_t(cfg) / "spearman_beta_v4.csv")
+    g = sp.pivot_table(index=["barrier_loss", "T"], columns="measure", values="rho")
+    g = g[["SD", "VaR95", "CVaR95", "beta_ols", "beta_dimson", "beta_weekly"]]
+    g.columns = ["SD", "VaR95", "CVaR95", "Beta (daily)", "Beta (Dimson)", "Beta (weekly)"]
+    df = g.map(lambda x: R(x))
+    df.index = pd.MultiIndex.from_tuples([(LOSS[b], f"{T}y") for b, T in df.index], names=["Loss", "Horizon"])
+    return write(df, cfg, "v4_tab_rank", "Spearman rank correlation of risk measures with empirical P(ruin) across "
+                 "stocks, with thin-trading-robust betas.", "tab:rank",
+                 "Stocks with at least 12 start dates. Measures from observed daily prices over each stock's full history. "
+                 "Dimson beta sums slopes on the lagged, contemporaneous and leading Nifty 50 TRI return; weekly beta uses "
+                 "Wednesday-to-Wednesday returns.")
+
+
+def tab_predict(cfg):
+    a = pd.read_csv(PROJECT_ROOT / cfg.outputs["tables_dir"] / "oos_indicator_auc.csv")
+    a = a.pivot_table(index=["barrier_loss", "T"], columns="indicator", values="AUC")
+    lg = pd.read_csv(_t(cfg) / "oos_logit.csv").set_index(["barrier_loss", "T"])
+    cols = ["SD", "VaR95", "Beta", "BetaDimson", "MaxDD", "NegMom"]
+    rows = {}
+    for (b, T), r in a.iterrows():
+        row = {c.replace("BetaDimson", "Beta (Dimson)").replace("NegMom", "-Mom."): R(r.get(c)) for c in cols}
+        if (b, T) in lg.index:
+            l = lg.loc[(b, T)]
+            row["Logit"] = R(l["AUC_logit"])
+            row["Logit - SD"] = f"{l['diff']:+.3f} ({l['diff_se']:.3f})"
+        else:
+            row["Logit"] = row["Logit - SD"] = ""
+        rows[(LOSS[b], f"{T}y")] = row
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon"]
+    return write(df, cfg, "v4_tab_predict", "Out-of-sample discrimination of ruin at purchase (AUC).", "tab:predict",
+                 "Indicators from the 252 trading days before each start date; outcome = ruin after it. AUC within start "
+                 "date, averaged over start dates; 0.5 = no skill. Logit: penalised logistic regression on all indicators "
+                 "plus log market cap, log turnover, penny and SME flags, refitted at each test date on start dates whose "
+                 "outcome window had closed (real time); evaluated on the test dates available to it. Logit $-$ SD: "
+                 "difference on the same test dates (Newey--West SE).")
+
+
+def tab_exits(cfg):
+    d = pd.read_csv(_t(cfg) / "exit_rules_v4.csv")
+    d = d[(d["variant"] == "nextopen_locks_nifty_cost") & d["T"].isin([5, 10])]
+    lab = {"hold": "Hold stock", "index_start": "Buy Nifty 50 TRI at start", "fixed_30": "Stop -30%",
+           "fixed_50": "Stop -50%", "trailing_30": "Trail -30%", "trailing_50": "Trail -50%"}
+    rows = {}
+    for _, r in d.iterrows():
+        rows[(f"{int(r['T'])}y", lab[r.strategy])] = {
+            "Trig. (%)": P(r.get("trigger_rate"), 0) if pd.notna(r.get("trigger_rate")) else "--",
+            "Mean": R(r["mean"]), "Median": R(r["median"]), "P10": R(r["p10"]), "P90": R(r["p90"]),
+            "CE ($\\gamma$=2)": R(r["ce2"]), "CE ($\\gamma$=5)": R(r["ce5"]),
+            "End<0.5 (%)": P(r["p_term_lt_half"]),
+            "Median vs index": "--" if r["strategy"] == "index_start" else f"{r['d_median_vs_index']:+.2f} ({r['d_median_vs_index_se']:.2f})"}
+    df = pd.DataFrame(rows).T
+    order = list(lab.values())
+    df = df.loc[sorted(df.index, key=lambda k: (int(k[0][:-1]), order.index(k[1])))]
+    df.index.names = ["Horizon", "Strategy"]
+    return write(df, cfg, "v4_tab_exits", "Exit rules against holding the stock and against buying the index at the "
+                 "start (single stocks; terminal wealth, initial = 1).", "tab:exits",
+                 "Stops are observed at the close and executed at the next day's open; a day locked at the lower circuit "
+                 "cannot be used to sell. 0.2\\% cost on each sale and index purchase; proceeds reinvested in the Nifty 50 "
+                 "TRI. Statistics computed within each start month and averaged over start months. CE: CRRA certainty "
+                 "equivalent with wealth floored at 0.01. Median vs index: strategy minus buying the index at the start "
+                 "(Newey--West SE). Variants with cash at the money-market rate, capital-gains tax and the v3 close-fill "
+                 "rule are in the online tables.")
+
+
+def tab_robust(cfg):
+    pv = pd.read_csv(_t(cfg) / "population_variants.csv")
+    dv = pd.read_csv(_t(cfg) / "definition_variants.csv")
+    allv = pd.concat([pv, dv], ignore_index=True)
+    cols = [("base", "Base"), ("ex_penny", "Price $\\geq$ Rs 10"), ("ex_sme", "Ex SME"),
+            ("ex_penny_sme", "Both"), ("clean_actions", "Ex unadj. actions"), ("real", "Real (CPI)"),
+            ("relative", "Relative to Nifty 50")]
+    rows = {}
+    for (b, T, n), g in allv.groupby(["barrier_loss", "T", "n"]):
+        if n not in (1, 10) or T not in (1, 5, 10):
+            continue
+        g = g.set_index("variant")["p_ruin"]
+        rows[(LOSS[b], f"{T}y", n)] = {lab: P(g.get(v)) for v, lab in cols}
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon", "n"]
+    return write(df, cfg, "v4_tab_robust", "Robustness of P(ruin) (\\%) to data filters and to the definition of wealth.",
+                 "tab:robust",
+                 "Price $\\geq$ Rs 10: start-date unadjusted price of at least Rs 10. Ex SME: stocks on the NSE SME "
+                 "platform at the start date removed (identified from fixed trading lots). Ex unadj. actions: stocks with "
+                 "an unadjusted demerger or capital reduction anywhere in the sample removed. Real: barrier applied to "
+                 "CPI-deflated wealth. Relative: barrier applied to wealth divided by the Nifty 50 TRI growth since the "
+                 "start, i.e.\\ underperforming the index by 50/70/90\\%. Portfolio (n = 10) columns use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\\ref{tab:headline} (2,000 draws).")
+
+
+def tab_sector(cfg):
+    f = _t(cfg) / "pruin_by_industry_T5.csv"
+    if not f.exists():
+        return None
+    g = pd.read_csv(f).sort_values("p70", ascending=False)
+    g = pd.concat([g.head(8), g.tail(5)])
+    df = pd.DataFrame({"Industry (Prowess)": g["industry"], "Stocks": g["stocks"].astype(str),
+                       "Paths": g["paths"].map("{:,}".format), "Halve (%)": g["p50"].map(P),
+                       "Lose 70% (%)": g["p70"].map(P), "Lose 90% (%)": g["p90"].map(P)}).set_index("Industry (Prowess)")
+    note = ("Single stocks, five-year horizon, paths pooled within industry (industries with at least 15 stocks). "
+            "The eight highest and five lowest industries by the probability of a 70\\% loss.")
+    return write(df, cfg, "v4_tab_sector", "Five-year probability of ruin by industry.", "tab:sector", note)
+
+
+def make_all():
+    cfg = load_config()
+    out = []
+    for f in [tab_sector, tab_headline, tab_size, tab_survivor, tab_bucket_models, tab_blocklen, tab_vr, tab_rank, tab_predict,
+              tab_exits, tab_robust]:
+        try:
+            out.append(f(cfg))
+        except FileNotFoundError as e:
+            print("skip", f.__name__, e)
+    return out
+
+
+if __name__ == "__main__":
+    for n in make_all():
+        print(n)

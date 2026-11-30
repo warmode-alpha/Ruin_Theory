@@ -269,3 +269,15 @@ These are working pointers only. Under the research-paper-orchestra workflow eac
   - At 5 years: trailing −30% 1.63× vs hold 1.48×; the other rules are below holding†.
   - P(90% loss) is 0.00% (to four decimals) under every rule†.
 - **Equal-weight sample index:** in v3 it includes failed firms but also illiquid stocks that cannot be rebalanced daily, so it is not investable and is not used for conclusions.
+
+## v4 additions (referee response)
+
+- **Inference.** Circular moving-block bootstrap of the start-month series p_s (block min(12T, n/2), 4,000 reps, percentile). Effective-N t-interval with n_eff = (n + 12T − 1)/(12T). Start-year cohort range, ex-2007/08, 2010+ and leave-one-year-out (`ruin.v4.inference`).
+- **Size classes.** Point-in-time NSE market-cap rank among all NSE firms: Large 1–100, Mid 101–250, Small 251–500, Micro 501+ (SEBI 2017). Penny stocks have an unadjusted close below Rs 10. SME stocks are detected when the gcd of the last 63 daily traded quantities is ≥ 100 (`ruin.v4.panel`).
+- **Survivorship decomposition** on one database: survivors only, point-in-time top 500, and the 2026 Nifty 500 list (`ruin.v4.variants`).
+- **Real ruin** uses CPI-deflated wealth. **Relative ruin** uses wealth divided by Nifty 50 TRI growth.
+- **Mechanism.** Lo–MacKinlay VR with robust z* on investable and non-investable series. A stationary bootstrap of each unit's own returns with L ∈ {1, 5, 21, 63, 126, 252}. Model/empirical ratios by size class (GBM, GARCH, L = 1, L = 63) (`ruin.v4.mechanism`).
+- **Portfolio model fits** require ≥ 756 common observed days (`models.portfolio_min_common_days`).
+- **Betas:** daily OLS, Dimson (−1, 0, +1) and weekly (Wednesday). A real-time ridge logit is fitted out of sample (`ruin.v4.predict`).
+- **Exit rules.** Trigger at the close, fill at the next open not locked at the lower circuit (high = low and close < previous close). 0.2% per trade; proceeds go to the Nifty 50 TRI or to cash at the 3-month interbank rate (FRED INDIR3TIB01STM; the 2011–26 mean is used before Nov 2011). Optional STCG/LTCG tax. Mean, quantiles and CRRA certainty equivalents (γ = 2, 5; W floored at 0.01) are compared against holding and against buying the index at the start (`ruin.v4.exits`).
+- **Corporate actions.** Before the zero-ex-day-return rule, NSE cumulative adjustment factors within ±3 days are applied when they reconcile the move.

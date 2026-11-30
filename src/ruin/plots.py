@@ -283,14 +283,14 @@ def fig_by_start_year(cfg):
 def fig_universe(cfg, tdir):
     e = pd.read_csv(PROJECT_ROOT / "data/reference/eligibility_by_year.csv")
     fig, ax = plt.subplots(figsize=(SINGLE, 2.1))
-    ax.plot(e["year"], e["listed"], color=CAT[0], marker="s", label="With prices (survivors)")
+    ax.plot(e["year"], e["listed"], color=CAT[0], marker="s", label="With prices")
     ax.plot(e["year"], e["eligible"], color=CAT[1], marker="^", label="Liquidity-eligible")
-    ax.annotate("first eligible start Feb-2006\n(1-year liquidity look-back)", (2005, 0), xytext=(2006.6, 40),
+    ax.annotate("first eligible start Mar-2006\n(1-year liquidity look-back)", (2005, 0), xytext=(2015.5, 120),
                 fontsize=6, color=INK2, arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.6})
     ax.set_ylabel("Stocks per start date")
-    ax.set_ylim(0, 470)
-    ax.legend(loc="lower right")
-    _headline(ax, "Sample size grows over time (current Nifty 500)", loc="left", fontweight="bold")
+    ax.set_ylim(0, 1.08 * e[["listed", "eligible"]].to_numpy().max())
+    ax.legend(loc="upper left")
+    _headline(ax, "Stocks with prices and liquidity-eligible stocks", loc="left", fontweight="bold")
     return save(fig, cfg, "figA1_universe_over_time")
 
 
