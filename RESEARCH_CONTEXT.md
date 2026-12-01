@@ -18,7 +18,8 @@ Current title: *Model Risk in First-Passage Loss Probabilities for Concentrated 
 |---|---|---|
 | v2 | Yahoo Finance prices for the 2026 Nifty 500 (survivor sample) | Superseded. Outputs are archived in `outputs/archive_yfinance_v2/`. |
 | v3 | CMIE Prowess, all 3,843 NSE firms 2005-08 to 2026-09, including 660 exits | Was PR #1 (branch `claude/project-thread-ibimri`). A referee review rated it 6/10. |
-| v4 | Same data. Implements every referee fix and is reframed for risk modellers. | Branch `claude/project-thread-cczoc4`. Paper is `paper/latex/main.tex` / `main.pdf`. |
+| v4 | Same data. Implements every referee fix and is reframed for risk modellers. | Branch `claude/project-thread-cczoc4` (PR #2). Paper is `paper/latex/main.tex` / `main.pdf`. |
+| v4.1–4.2 | Adds the out-of-sample forecast test and the browser-collected data (point-in-time index membership, surveillance, T-bills). | Same branch. Self-rated 8/10 for PBFJ (`paper/referee_pass_v4_2.md`). Submission package in `paper/submission/`. |
 
 The v3 referee review (Claude Doc): https://claude.ai/artifact/2Ufc9Vec6FKXayyzxgxTnU. Every item and how it was handled is in `paper/v4_referee_changes.md`.
 
@@ -140,7 +141,9 @@ These numbers are what the paper reports.
 - Other markets with survivorship-free data.
 
 **Paper tasks**
-- Target journals from the review: Financial Analysts Journal or Pacific-Basin Finance Journal. Given the risk-modeller framing, Journal of Risk or Journal of Risk Model Validation also fit.
+- Chosen target: Pacific-Basin Finance Journal. The package is in `paper/submission/` (anonymised manuscript, title page with declarations, highlights, cover letter, SSRN version and abstract); see its README for the steps only the author can do (email, confirmations, checking the guide and the AI policy). Alternatives: Journal of Risk, Journal of Risk Model Validation. FAJ would need a version about half the length.
+- Build: `pdflatex main` gives the named version; `pdflatex manuscript_anon` (`\def\ANON{1}`) gives the anonymised, double-spaced, line-numbered version. Run bibtex on each.
+- Remaining weaknesses: `paper/referee_pass_v4_2.md`.
 
 ## Working preferences
 
