@@ -14,8 +14,10 @@ Status (updated at each milestone; commits are pushed after each one):
   - AR(1)-GARCH lifts 1y capture to 0.54–0.65, AR(5)-GARCH to 0.62–0.71; zero-drift block bootstrap (L=63) 0.92–0.96; GBM with monthly-return volatility 0.72–0.79. So explicit short-lag AR closes about half the gap; the rest is longer-lag dependence.
 - [x] 2. OOS multipliers table `v4_tab_multipliers` (realised / trailing-3y forecast) replaces the in-sample multipliers.
 - [x] 3. Modeller paper restructured: new Section 6.3 (zero drift, AR-GARCH), OOS multipliers in Section 6.6, abstract 187 words, revised intro/implications/conclusion. Surveillance, exit rules, robustness details, data details and four supplementary floats moved to `paper/latex/internet_appendix.tex` (9 pp; cross-refs via `xr-hyper`). Main text ends p. 30 (34 pp with references). Build everything with `paper/latex/build.sh`. Submission package updated (abstract, highlights, cover letter, PDFs, `internet_appendix.pdf`).
-- [ ] 4. Retail-investor paper `paper/latex/retail.tex` (~10–12 pages, plain language, reuses existing figures).
-- [ ] 5. Rebuild PDFs (main, manuscript_anon, internet appendix, retail), update `paper/submission/`, referee pass, methods.md.
+- [x] 4. Retail-investor note `paper/latex/retail.tex` / `retail.pdf` (8 pp, plain language). Every number is taken from the v4 tables (headline, size, survivor, n-stocks, exits, surveillance, OOS forecast); keep it in sync if those change.
+- [x] 5. PDFs rebuilt with `paper/latex/build.sh`; submission package updated; `paper/referee_pass_v4_3.md` (self-rated 8.5/10).
+
+Next steps if continuing: an out-of-sample AR-GARCH forecaster; a regime-switching model for portfolio timing; verify the PBFJ guide (abstract limit, anonymisation, AI policy) and submit (see `paper/submission/README.md`).
 
 ## Goal and audience
 
@@ -32,6 +34,7 @@ Current title: *Model Risk in First-Passage Loss Probabilities for Concentrated 
 | v2 | Yahoo Finance prices for the 2026 Nifty 500 (survivor sample) | Superseded. Outputs are archived in `outputs/archive_yfinance_v2/`. |
 | v3 | CMIE Prowess, all 3,843 NSE firms 2005-08 to 2026-09, including 660 exits | Was PR #1 (branch `claude/project-thread-ibimri`). A referee review rated it 6/10. |
 | v4 | Same data. Implements every referee fix and is reframed for risk modellers. | Branch `claude/project-thread-cczoc4` (PR #2). Paper is `paper/latex/main.tex` / `main.pdf`. |
+| v4.3 | Zero-drift and AR-GARCH model comparison, OOS multipliers, Internet Appendix, retail-investor note. | Same branch. `paper/referee_pass_v4_3.md`. |
 | v4.1–4.2 | Adds the out-of-sample forecast test and the browser-collected data (point-in-time index membership, surveillance, T-bills). | Same branch. Self-rated 8/10 for PBFJ (`paper/referee_pass_v4_2.md`). Submission package in `paper/submission/`. |
 
 The v3 referee review (Claude Doc): https://claude.ai/artifact/2Ufc9Vec6FKXayyzxgxTnU. Every item and how it was handled is in `paper/v4_referee_changes.md`.
