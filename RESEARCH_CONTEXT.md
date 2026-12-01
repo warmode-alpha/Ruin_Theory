@@ -4,20 +4,22 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## Current work in progress (v4.3, Dec 2026) — read this first
+## Current work in progress (v4.4, Dec 2026) — read this first
 
-Request from the author: fix the 7.5/10 review of v4.2 (https://claude.ai/artifact/3ukL6oeDYnnbUdkZ9fLGiD) and write **two papers**: one for risk modellers (journal version, `paper/latex/main.tex`) and one for retail investors (plain language).
+The independent review of v4.3 (`/mnt/project-files/reviews/review_v4_3.md`, also PR #3 as `paper/review_v4_3.md`) rated the modeller paper 8.0/10 and the retail note 7.0/10. The author approved all fixes. Status (pushed after each milestone):
+- [x] Retail note rewritten (`paper/latex/retail.tex`, 5 pp, ~1,650 words). Changes:
+  - The "treat it as a floor" claim is replaced by "right on average, wrong in timing".
+  - The stop-loss table shows means next to medians, and the index's spread across start months.
+  - Figures are re-drawn without jargon (`python -m ruin.v4.retail` writes `outputs/figures/retail_*.pdf` and `outputs/tables/v4/retail_numbers.csv`).
+  - Added a one-page infographic (`outputs/figures/retail_infographic.pdf`).
+  - Added the Nifty 50 comparison: the index itself halved within 10 years for 3.8% of start months, all bought just before 2008.
+- [x] Zenodo-ready release: `CITATION.cff`, `.zenodo.json`, `RELEASE.md`. The author must pick a licence, check what derived data can be public, make the repo public and tag `v4.4.0`. The paper and title page carry a "DOI [to be added on release]" placeholder.
+- [x] Table 7 note explains why its empirical rates differ from Table 2 (400-stock subsample).
+- [ ] AR-GARCH out of sample: `src/ruin/v4/forecast_ar.py`, step `python -m ruin.v4.run forecast_ar` (about 40 min; caches `data/processed/v4_forecast_ar_units.parquet`); table `v4_tab_forecast_ar`.
+- [ ] Abstract and intro: say that the 18–42% shortfall is in-sample, and that out of sample portfolio forecasts are right on average but miss timing.
+- [ ] Rebuild (`paper/latex/build.sh`), refresh `/mnt/project-files/final_v5/`.
 
-Status (updated at each milestone; commits are pushed after each one):
-- [x] 1. Zero-drift model comparison + explicit dependence models (AR(1)-GARCH, AR(5)-GARCH). Code `src/ruin/v4/zerodrift.py`, step `python -m ruin.v4.run zerodrift`; outputs `outputs/tables/v4/zero_drift_*.csv`, table `v4_tab_zerodrift`.
-  - 1-year shortfall survives zero drift (GBM0 captures 0.18 for 10 stocks, 0.38 for 3 stocks vs 0.16/0.24 drift-matched). At 3–5 years most of the gap is drift (GBM0 0.59 at 3y, 0.89 at 5y for 10 stocks).
-  - AR(1)-GARCH lifts 1y capture to 0.54–0.65, AR(5)-GARCH to 0.62–0.71; zero-drift block bootstrap (L=63) 0.92–0.96; GBM with monthly-return volatility 0.72–0.79. So explicit short-lag AR closes about half the gap; the rest is longer-lag dependence.
-- [x] 2. OOS multipliers table `v4_tab_multipliers` (realised / trailing-3y forecast) replaces the in-sample multipliers.
-- [x] 3. Modeller paper restructured: new Section 6.3 (zero drift, AR-GARCH), OOS multipliers in Section 6.6, abstract 187 words, revised intro/implications/conclusion. Surveillance, exit rules, robustness details, data details and four supplementary floats moved to `paper/latex/internet_appendix.tex` (9 pp; cross-refs via `xr-hyper`). Main text ends p. 30 (34 pp with references). Build everything with `paper/latex/build.sh`. Submission package updated (abstract, highlights, cover letter, PDFs, `internet_appendix.pdf`).
-- [x] 4. Retail-investor note `paper/latex/retail.tex` / `retail.pdf` (8 pp, plain language). Every number is taken from the v4 tables (headline, size, survivor, n-stocks, exits, surveillance, OOS forecast); keep it in sync if those change.
-- [x] 5. PDFs rebuilt with `paper/latex/build.sh`; submission package updated; `paper/referee_pass_v4_3.md` (self-rated: modeller paper 8.5/10, retail note 8/10).
-
-Next steps if continuing: an out-of-sample AR-GARCH forecaster; a regime-switching model for portfolio timing; verify the PBFJ guide (abstract limit, anonymisation, AI policy) and submit (see `paper/submission/README.md`).
+Earlier v4.3 work: zero-drift comparison and in-sample AR-GARCH (Section 6.3), OOS multipliers (Section 6.6), Internet Appendix, first retail note.
 
 ## Goal and audience
 

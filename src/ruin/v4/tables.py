@@ -320,6 +320,38 @@ def tab_forecast(cfg):
                  "discrimination and timing.", "tab:forecast", note)
 
 
+def tab_forecast_ar(cfg):
+    f = _t(cfg) / "oos_forecast_ar.csv"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f)
+    cols = [("GBM0", "GBM"), ("GBM0_q21", "GBM-m"), ("AR1G", "AR1-GARCH"), ("AR5G", "AR5-GARCH")]
+    rows = {}
+    for (n, T, b), g in d.groupby(["n", "T", "barrier_loss"]):
+        g = g.set_index("method")
+        if b == 0.9 or g["p_realised"].iloc[0] < 0.003:
+            continue
+        r = {"Realised (%)": P(g["p_realised"].iloc[0])}
+        for m, lab in cols:
+            r[lab] = R(g.loc[m, "ratio"])
+        r["AUC GBM"] = R(g.loc["GBM0", "auc_within"])
+        r["AUC AR5"] = R(g.loc["AR5G", "auc_within"])
+        r["Timing GBM"] = R(g.loc["GBM0", "timing_corr"])
+        r["Timing AR5"] = R(g.loc["AR5G", "timing_corr"])
+        rows[(LOSS[b], f"{int(T)}y", int(n))] = r
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Loss", "Horizon", "n"]
+    note = ("Out-of-sample, as in Table~\\ref{tab:forecast}, on a lighter grid because every unit needs a maximum-likelihood fit: "
+            "every second monthly start date from August 2008; 100 random eligible stocks and 100 random equal-weight "
+            "buy-and-hold portfolios of 3 and of 10 stocks per start date; trailing three years of daily returns only. "
+            "ARp-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors, zero unconditional mean, 400 simulated paths from a "
+            "stationary start; units whose fit failed or was non-stationary are dropped for all columns. GBM, GBM-m: "
+            "zero-drift closed forms on the same units. Ratio columns: mean forecast / realised probability. AUC: within "
+            "start date. Timing: correlation over start dates between the average forecast and the realised rate.")
+    return write(df, cfg, "v4_tab_forecast_ar", "Out-of-sample forecasts with explicit serial dependence (AR-GARCH).",
+                 "tab:forecastar", note)
+
+
 def tab_multipliers(cfg):
     b = pd.read_csv(_t(cfg) / "oos_forecast_calibration_by_bucket.csv")
     a = pd.read_csv(_t(cfg) / "oos_forecast_calibration.csv")
@@ -378,7 +410,7 @@ def make_all():
     cfg = load_config()
     out = []
     for f in [tab_sector, tab_headline, tab_size, tab_survivor, tab_bucket_models, tab_blocklen, tab_vr, tab_rank, tab_predict,
-              tab_exits, tab_robust, tab_forecast, tab_surveillance, tab_multipliers, tab_zerodrift]:
+              tab_exits, tab_robust, tab_forecast, tab_surveillance, tab_multipliers, tab_zerodrift, tab_forecast_ar]:
         try:
             out.append(f(cfg))
         except FileNotFoundError as e:
