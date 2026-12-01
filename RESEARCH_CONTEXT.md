@@ -17,6 +17,8 @@ Status (updated at each milestone; commits are pushed after each one):
 - [x] 4. Retail-investor note `paper/latex/retail.tex` / `retail.pdf` (8 pp, plain language). Every number is taken from the v4 tables (headline, size, survivor, n-stocks, exits, surveillance, OOS forecast); keep it in sync if those change.
 - [x] 5. PDFs rebuilt with `paper/latex/build.sh`; submission package updated; `paper/referee_pass_v4_3.md` (self-rated: modeller paper 8.5/10, retail note 8/10).
 
+Independent review of v4.3 (1 Dec 2026): `paper/review_v4_3.md`. Modeller paper 8.0/10, retail note 7.0/10. Top open items: (1) state in the abstract that out-of-sample zero-drift daily GBM is calibrated in the large for portfolios (Table 11 multiplier ~1.0) while in-sample capture is 18-42%; (2) out-of-sample AR(5)-GARCH forecaster; (3) note that Table 7 uses a 400-stock subsample; (4) public code/DOI. Retail note: soften the 'treat as a floor' claim (Sec. 9), report means and the index spread in Table 5, remove jargon from figures, cut to ~1,800 words.
+
 Next steps if continuing: an out-of-sample AR-GARCH forecaster; a regime-switching model for portfolio timing; verify the PBFJ guide (abstract limit, anonymisation, AI policy) and submit (see `paper/submission/README.md`).
 
 ## Goal and audience
