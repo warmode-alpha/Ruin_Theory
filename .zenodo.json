@@ -1,0 +1,9 @@
+{
+  "title": "Ruin_Theory: replication code for 'Model Risk in First-Passage Loss Probabilities for Concentrated Equity Portfolios: Survivorship-Free Evidence from India'",
+  "upload_type": "software",
+  "version": "4.4.0",
+  "creators": [{"name": "Bengani, Arihant", "affiliation": "Masters Union"}],
+  "description": "Pipeline, configuration, random seeds, tests, derived result tables and figures for the paper. CMIE Prowess price data are licensed and are not included; the pipeline rebuilds every table from them. Public data collected for the paper (NSE index changes, surveillance records, RBI T-bill auctions) are in data/external with sources.",
+  "keywords": ["probability of ruin", "first passage", "model risk", "survivorship bias", "concentrated portfolios", "India"],
+  "related_identifiers": []
+}

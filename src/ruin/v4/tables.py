@@ -366,7 +366,7 @@ def tab_zerodrift(cfg):
     df.index.names = ["Horizon", "n"]
     note = ("Model-implied divided by empirical probability of a 50\\% loss (1 = unbiased). Every model except GBM drift (drift matched to the sample) has "
             "zero drift. Same units as Table~\\ref{tab:blocklen}: 400 randomly chosen stocks and the 100 fitted portfolios of "
-            "each size, full-history parameters. ARp-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median AR(1) coefficient "
+            "each size, full-history parameters. Empirical rates are those of these units, so single-stock rates differ slightly from Table~\\ref{tab:headline}, which uses every eligible stock. ARp-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median AR(1) coefficient "
             f"{phi.loc[1, 'argarch0_phi_sum']:.2f} for stocks, {phi.loc[3, 'argarch0_phi_sum']:.2f} for "
             f"three-stock and {phi.loc[10, 'argarch0_phi_sum']:.2f} for ten-stock portfolios. Boot L: stationary bootstrap of "
             "demeaned returns with mean block L days. GBM-m: closed form with volatility from overlapping 21-day returns.")

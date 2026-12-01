@@ -228,7 +228,7 @@ def run(cfg, prices: pd.DataFrame, elig: pd.DataFrame, horizons=(1, 3), sizes=(1
 # ---------------------------------------------------------------------------
 # evaluation
 # ---------------------------------------------------------------------------
-def evaluate(u: pd.DataFrame, barrier_losses, group_cols=("n", "T")) -> pd.DataFrame:
+def evaluate(u: pd.DataFrame, barrier_losses, group_cols=("n", "T"), methods=None) -> pd.DataFrame:
     """Calibration and Brier scores per (group, barrier, method), start dates weighted equally."""
     rows = []
     for key, g in u.groupby(list(group_cols)):
@@ -239,7 +239,7 @@ def evaluate(u: pd.DataFrame, barrier_losses, group_cols=("n", "T")) -> pd.DataF
             y = g[f"hit_{bl}"].astype(float)
             per_y = y.groupby(g["start_date"]).mean()
             br0 = ((g[f"GBM0_{bl}"] - y) ** 2).groupby(g["start_date"]).mean()
-            for m in METHODS:
+            for m in (methods or METHODS):
                 f = g[f"{m}_{bl}"]
                 per_f = f.groupby(g["start_date"]).mean()
                 br = ((f - y) ** 2).groupby(g["start_date"]).mean()

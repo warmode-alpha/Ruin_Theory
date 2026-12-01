@@ -500,6 +500,41 @@ def step_forecast():
     print(grid.round(3).to_string()); print(bss.round(3).to_string()); print(gb.round(3).to_string())
 
 
+def step_forecast_ar():
+    """Out-of-sample AR(1)/AR(5)-GARCH forecasts from trailing three years (forecast_ar.py)."""
+    from . import forecast as F
+    from . import forecast_ar as FA
+    cfg, proc, tdir = _ctx()
+    uf = proc / "v4_forecast_ar_units.parquet"
+    if uf.exists():
+        u = pd.read_parquet(uf)
+    else:
+        prices = pd.read_parquet(proc / "adj_close_wide.parquet")
+        elig = pd.read_parquet(proc / "eligibility.parquet")
+        u = FA.run(cfg, prices, elig, n_single=100, n_ports=100, n_paths=400, every=2)
+        u.to_parquet(uf, index=False)
+    bls = cfg.ruin.barrier_losses
+    ar_cols = [c for c in u.columns if c.startswith(("AR1G_", "AR5G_"))]
+    n_fail = u[ar_cols].isna().any(axis=1).groupby(u["n"]).mean()
+    v = u.dropna(subset=ar_cols)
+    res = F.evaluate(v, bls, methods=FA.METHODS_AR)
+    res.to_csv(tdir / "oos_forecast_ar.csv", index=False)
+    per = v.groupby(["n", "T", "start_date"])[[c for c in v.columns if c.startswith(("hit_", "GBM0_", "AR1G_", "AR5G_"))]].mean()
+    per.reset_index().to_csv(tdir / "oos_forecast_ar_per_start.csv", index=False)
+    phi = v.groupby("n")[["phi1", "phi5"]].median()
+    grid = res.pivot_table(index=["n", "T", "barrier_loss"], columns="method", values="ratio")[FA.METHODS_AR]
+    tim = res.pivot_table(index=["n", "T", "barrier_loss"], columns="method", values="timing_corr")[FA.METHODS_AR]
+    aucs = res.pivot_table(index=["n", "T", "barrier_loss"], columns="method", values="auc_within")[FA.METHODS_AR]
+    V4Log(cfg).section("v4 out-of-sample AR-GARCH forecasts: mean forecast / realised P(ruin)",
+                       text=f"Every second monthly start from 2008-08; 100 single stocks and 100 portfolios of 3 and 10 "
+                            f"per start; trailing 3 years; zero mean; 400 paths. Units dropped because a fit failed or was "
+                            f"non-stationary, by n: {n_fail.round(3).to_dict()}. Median AR coefficient sums:\n\n"
+                            + phi.to_markdown(floatfmt=".3f") + "\n\nTiming correlation:\n\n" + tim.to_markdown(floatfmt=".2f")
+                            + "\n\nWithin-date AUC:\n\n" + aucs.to_markdown(floatfmt=".3f"),
+                       table=grid, floatfmt=".3f")
+    print(grid.round(3).to_string()); print(tim.round(2).to_string()); print(n_fail)
+
+
 def step_indexpit():
     """Population variants on rebuilt point-in-time Nifty 50 / Nifty 500 membership (browser-collected
     index changes); results are merged into population_variants.csv."""
@@ -628,7 +663,7 @@ def step_zerodrift():
 STEPS = {"panel": step_panel, "ci": step_ci, "vw": step_vw, "variants": step_variants, "defs": step_defs,
          "exits": step_exits, "vr": step_vr, "beta": step_beta, "blocklen": step_blocklen,
          "predict": step_predict, "sector": step_sector,
-         "buckets": step_buckets, "forecast": step_forecast, "indexpit": step_indexpit, "surv": step_surv, "exits_cash": step_exits_cash, "zerodrift": step_zerodrift}
+         "buckets": step_buckets, "forecast": step_forecast, "indexpit": step_indexpit, "surv": step_surv, "exits_cash": step_exits_cash, "zerodrift": step_zerodrift, "forecast_ar": step_forecast_ar}
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
