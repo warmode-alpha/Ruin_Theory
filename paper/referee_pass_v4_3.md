@@ -15,3 +15,8 @@ Remaining weaknesses:
 - The AR-GARCH models are fitted in sample only. An out-of-sample AR-GARCH forecaster would be the natural next test.
 - Five- and ten-year results rest on about two independent windows.
 - Portfolio timing is not forecastable from trailing returns. The paper reports this rather than fixing it; a regime model is the open extension.
+
+## Ratings (Dec 2026)
+
+- **Risk-modeller paper: 8.5/10** for PBFJ. It has a clear contribution, survivorship-free data, mechanism tests, out-of-sample tests and an honest scope. To reach 9: test AR-GARCH out of sample, and add a regime or stress model for portfolio timing.
+- **Retail-investor note: 8/10** as a practitioner piece. It is plain, sourced and actionable. To improve it: add a one-page infographic version, an index-fund drawdown comparison (Nifty 50 first-passage odds), and an outside readability check.

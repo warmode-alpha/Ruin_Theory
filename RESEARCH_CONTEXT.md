@@ -15,7 +15,7 @@ Status (updated at each milestone; commits are pushed after each one):
 - [x] 2. OOS multipliers table `v4_tab_multipliers` (realised / trailing-3y forecast) replaces the in-sample multipliers.
 - [x] 3. Modeller paper restructured: new Section 6.3 (zero drift, AR-GARCH), OOS multipliers in Section 6.6, abstract 187 words, revised intro/implications/conclusion. Surveillance, exit rules, robustness details, data details and four supplementary floats moved to `paper/latex/internet_appendix.tex` (9 pp; cross-refs via `xr-hyper`). Main text ends p. 30 (34 pp with references). Build everything with `paper/latex/build.sh`. Submission package updated (abstract, highlights, cover letter, PDFs, `internet_appendix.pdf`).
 - [x] 4. Retail-investor note `paper/latex/retail.tex` / `retail.pdf` (8 pp, plain language). Every number is taken from the v4 tables (headline, size, survivor, n-stocks, exits, surveillance, OOS forecast); keep it in sync if those change.
-- [x] 5. PDFs rebuilt with `paper/latex/build.sh`; submission package updated; `paper/referee_pass_v4_3.md` (self-rated 8.5/10).
+- [x] 5. PDFs rebuilt with `paper/latex/build.sh`; submission package updated; `paper/referee_pass_v4_3.md` (self-rated: modeller paper 8.5/10, retail note 8/10).
 
 Next steps if continuing: an out-of-sample AR-GARCH forecaster; a regime-switching model for portfolio timing; verify the PBFJ guide (abstract limit, anonymisation, AI policy) and submit (see `paper/submission/README.md`).
 
