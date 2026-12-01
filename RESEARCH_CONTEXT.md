@@ -13,7 +13,7 @@ Status (updated at each milestone; commits are pushed after each one):
   - 1-year shortfall survives zero drift (GBM0 captures 0.18 for 10 stocks, 0.38 for 3 stocks vs 0.16/0.24 drift-matched). At 3–5 years most of the gap is drift (GBM0 0.59 at 3y, 0.89 at 5y for 10 stocks).
   - AR(1)-GARCH lifts 1y capture to 0.54–0.65, AR(5)-GARCH to 0.62–0.71; zero-drift block bootstrap (L=63) 0.92–0.96; GBM with monthly-return volatility 0.72–0.79. So explicit short-lag AR closes about half the gap; the rest is longer-lag dependence.
 - [x] 2. OOS multipliers table `v4_tab_multipliers` (realised / trailing-3y forecast) replaces the in-sample multipliers.
-- [ ] 3. Restructure modeller paper: add zero-drift subsection, revise abstract/intro/conclusion (robust claim = 1y shortfall), move surveillance, exit rules and extra tables to `paper/latex/internet_appendix.tex`, target ~30 pages, abstract ≤ 200 words.
+- [x] 3. Modeller paper restructured: new Section 6.3 (zero drift, AR-GARCH), OOS multipliers in Section 6.6, abstract 187 words, revised intro/implications/conclusion. Surveillance, exit rules, robustness details, data details and four supplementary floats moved to `paper/latex/internet_appendix.tex` (9 pp; cross-refs via `xr-hyper`). Main text ends p. 30 (34 pp with references). Build everything with `paper/latex/build.sh`. Submission package updated (abstract, highlights, cover letter, PDFs, `internet_appendix.pdf`).
 - [ ] 4. Retail-investor paper `paper/latex/retail.tex` (~10–12 pages, plain language, reuses existing figures).
 - [ ] 5. Rebuild PDFs (main, manuscript_anon, internet appendix, retail), update `paper/submission/`, referee pass, methods.md.
 

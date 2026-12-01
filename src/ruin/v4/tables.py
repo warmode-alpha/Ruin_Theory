@@ -352,8 +352,8 @@ def tab_zerodrift(cfg):
     d = pd.read_csv(_t(cfg) / "zero_drift_comparison.csv")
     phi = pd.read_csv(_t(cfg) / "zero_drift_ar_coefs.csv").set_index("n")
     d = d[d["barrier_loss"] == 0.5]
-    cols = [("gbm_drift", "GBM, sample drift"), ("gbm0", "GBM"), ("garch0", "GARCH"), ("argarch0", "AR(1)-GARCH"),
-            ("ar5garch0", "AR(5)-GARCH"), ("boot1_0", "Boot L=1"), ("boot63_0", "Boot L=63"), ("gbm0_q21", "GBM-m")]
+    cols = [("gbm_drift", "GBM drift"), ("gbm0", "GBM"), ("garch0", "GARCH"), ("argarch0", "AR1-GARCH"),
+            ("ar5garch0", "AR5-GARCH"), ("boot1_0", "Boot 1"), ("boot63_0", "Boot 63"), ("gbm0_q21", "GBM-m")]
     rows = {}
     for (T, n), g in d.groupby(["T", "n"]):
         if T not in (1, 3, 5) or n not in (1, 3, 10):
@@ -364,11 +364,11 @@ def tab_zerodrift(cfg):
         rows[(f"{int(T)}y", int(n))] = r
     df = pd.DataFrame(rows).T
     df.index.names = ["Horizon", "n"]
-    note = ("Model-implied divided by empirical probability of a 50\\% loss (1 = unbiased). Every model except the first has "
+    note = ("Model-implied divided by empirical probability of a 50\\% loss (1 = unbiased). Every model except GBM drift (drift matched to the sample) has "
             "zero drift. Same units as Table~\\ref{tab:blocklen}: 400 randomly chosen stocks and the 100 fitted portfolios of "
-            "each size, full-history parameters. AR(p)-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median sum of "
-            f"AR(1) coefficients {phi.loc[1, 'argarch0_phi_sum']:.2f} for stocks, {phi.loc[3, 'argarch0_phi_sum']:.2f} for "
-            f"three-stock and {phi.loc[10, 'argarch0_phi_sum']:.2f} for ten-stock portfolios. Boot: stationary bootstrap of "
+            "each size, full-history parameters. ARp-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median AR(1) coefficient "
+            f"{phi.loc[1, 'argarch0_phi_sum']:.2f} for stocks, {phi.loc[3, 'argarch0_phi_sum']:.2f} for "
+            f"three-stock and {phi.loc[10, 'argarch0_phi_sum']:.2f} for ten-stock portfolios. Boot L: stationary bootstrap of "
             "demeaned returns with mean block L days. GBM-m: closed form with volatility from overlapping 21-day returns.")
     return write(df, cfg, "v4_tab_zerodrift", "Zero-drift models and explicit serial dependence: model / empirical P(ruin).",
                  "tab:zerodrift", note)

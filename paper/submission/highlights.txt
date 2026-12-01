@@ -1,5 +1,5 @@
 Survivorship-free first-passage loss probabilities for all NSE firms, 2005-2026
 A single stock halves within ten years with probability 57%; 38% for large caps
 Today's Nifty 50 list hides 90% losses that hit 7% of members at the time
-Daily i.i.d. models miss ruin because of multi-day dependence, not fat tails
+One-year ruin missed even at zero drift; multi-day dependence is the cause
 Monthly-return volatility fixes single-stock forecasts; portfolio timing fails

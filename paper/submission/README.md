@@ -5,6 +5,7 @@ Target: **Pacific-Basin Finance Journal** (Elsevier). Why: its scope is Asia-Pac
 | File | Use |
 |---|---|
 | `manuscript_anonymised.pdf` | Main file for review: no author details, double-spaced, line numbers. Built by `paper/latex/manuscript_anon.tex` (`\def\ANON{1}` + `main.tex`). |
+| `internet_appendix.pdf` | Internet Appendix (surveillance, exit rules, robustness, data details, supplementary tables). Built by `paper/latex/internet_appendix.tex`; run `paper/latex/build.sh` to build all three PDFs. Upload as supplementary material. |
 | `title_page.pdf` / `.tex` | Separate title page with author, affiliation and the declarations (funding, competing interests, data availability, CRediT, generative AI). |
 | `highlights.txt` | 5 highlights, each 85 characters or fewer (Elsevier format). |
 | `cover_letter.pdf` / `.tex` | Cover letter to the editors. |
