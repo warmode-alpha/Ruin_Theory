@@ -1,0 +1,51 @@
+index_name,as_of_date,symbol,company_name,isin,source_url
+NIFTY 50,2026-12-01,ADANIENT,Adani Enterprises Ltd.,INE423A01024,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ADANIPORTS,Adani Ports and Special Economic Zone Ltd.,INE742F01042,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,APOLLOHOSP,Apollo Hospitals Enterprise Ltd.,INE437A01024,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ASIANPAINT,Asian Paints Ltd.,INE021A01026,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,AXISBANK,Axis Bank Ltd.,INE238A01034,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BSE,BSE Ltd.,INE118H01025,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BAJAJ-AUTO,Bajaj Auto Ltd.,INE917I01010,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BAJFINANCE,Bajaj Finance Ltd.,INE296A01032,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BAJAJFINSV,Bajaj Finserv Ltd.,INE918I01026,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BEL,Bharat Electronics Ltd.,INE263A01024,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,BHARTIARTL,Bharti Airtel Ltd.,INE397D01024,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,CIPLA,Cipla Ltd.,INE059A01026,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,COALINDIA,Coal India Ltd.,INE522F01014,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,DRREDDY,Dr. Reddy's Laboratories Ltd.,INE089A01031,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,EICHERMOT,Eicher Motors Ltd.,INE066A01021,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ETERNAL,Eternal Ltd.,INE758T01015,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,GRASIM,Grasim Industries Ltd.,INE047A01021,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,HCLTECH,HCL Technologies Ltd.,INE860A01027,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,HDFCBANK,HDFC Bank Ltd.,INE040A01034,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,HDFCLIFE,HDFC Life Insurance Company Ltd.,INE795G01014,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,HINDALCO,Hindalco Industries Ltd.,INE038A01020,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,HINDUNILVR,Hindustan Unilever Ltd.,INE030A01027,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ICICIBANK,ICICI Bank Ltd.,INE090A01021,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ITC,ITC Ltd.,INE154A01025,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,INFY,Infosys Ltd.,INE009A01021,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,INDIGO,InterGlobe Aviation Ltd.,INE646L01027,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,JSWSTEEL,JSW Steel Ltd.,INE019A01038,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,JIOFIN,Jio Financial Services Ltd.,INE758E01017,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,KOTAKBANK,Kotak Mahindra Bank Ltd.,INE237A01036,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,LT,Larsen & Toubro Ltd.,INE018A01030,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,M&M,Mahindra & Mahindra Ltd.,INE101A01026,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,MARUTI,Maruti Suzuki India Ltd.,INE585B01010,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,MAXHEALTH,Max Healthcare Institute Ltd.,INE027H01010,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,NTPC,NTPC Ltd.,INE733E01010,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,NESTLEIND,Nestle India Ltd.,INE239A01024,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ONGC,Oil & Natural Gas Corporation Ltd.,INE213A01029,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,POWERGRID,Power Grid Corporation of India Ltd.,INE752E01010,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,RELIANCE,Reliance Industries Ltd.,INE002A01018,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,SBILIFE,SBI Life Insurance Company Ltd.,INE123W01016,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,SHRIRAMFIN,Shriram Finance Ltd.,INE721A01047,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,SBIN,State Bank of India,INE062A01020,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,SUNPHARMA,Sun Pharmaceutical Industries Ltd.,INE044A01036,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TCS,Tata Consultancy Services Ltd.,INE467B01029,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TATACONSUM,Tata Consumer Products Ltd.,INE192A01025,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TMPV,Tata Motors Passenger Vehicles Ltd.,INE155A01022,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TATASTEEL,Tata Steel Ltd.,INE081A01020,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TECHM,Tech Mahindra Ltd.,INE669C01036,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TITAN,Titan Company Ltd.,INE280A01028,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,TRENT,Trent Ltd.,INE849A01020,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv
+NIFTY 50,2026-12-01,ULTRACEMCO,UltraTech Cement Ltd.,INE481G01011,https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv

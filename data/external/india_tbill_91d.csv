@@ -1,0 +1,338 @@
+auction_date,cutoff_yield_pct,cutoff_price,notified_amount_cr,source,source_url,note
+2005-08-03,5.3241,98.69,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13429,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-08-10,5.2418,98.71,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13463,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-08-17,5.2006,98.72,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13490,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-08-24,,98.73,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13519,yield not stated in press release and no Handbook row with the same cut-off price
+2005-08-31,5.2006,98.72,4000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13550,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-09-06,5.1595,98.73,4000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13575,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-09-14,5.1183,98.74,4000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13611,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-09-21,5.2006,98.72,4000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13644,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-09-28,5.4889,98.65,4000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13675,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-10-05,5.4065,98.67,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13711,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-10-11,5.4889,98.65,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13739,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-10-19,5.5302,98.64,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13762,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-10-26,5.5714,98.63,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13791,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-11-02,5.6951,98.60,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13813,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-11-09,5.8189,98.57,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13849,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-11-16,5.8189,98.57,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13875,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-11-23,5.7364,98.59,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13906,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-11-30,5.7364,98.59,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13936,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-12-07,5.6539,98.61,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=13974,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-12-14,5.7776,98.58,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14006,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-12-21,6.0254,98.52,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14040,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2005-12-28,6.1081,98.50,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14074,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-01-04,5.9428,98.54,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14112,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-01-10,6.1908,98.48,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14149,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-01-18,6.1908,98.48,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14187,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-01-25,6.6877,98.36,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14227,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-02-01,6.5634,98.39,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14255,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-02-08,6.5634,98.39,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14290,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-02-15,6.6877,98.36,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14317,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-02-22,6.6877,98.36,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14351,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-03-01,6.6877,98.36,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14383,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-03-08,6.6462,98.37,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14422,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-03-14,6.6048,98.38,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14451,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-03-22,6.5219,98.40,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14489,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-03-29,6.1081,98.50,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14530,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=9730
+2006-04-05,5.7776,98.58,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14577,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-04-12,5.4889,98.65,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14602,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-04-19,5.4065,98.67,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14631,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-04-26,5.4065,98.67,500.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14673,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-05-03,5.7364,98.59,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14706,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-05-10,5.6539,98.61,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14743,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-05-17,5.6539,98.61,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14777,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-05-24,5.6951,98.60,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14815,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-05-31,5.7364,98.59,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14849,
+2006-06-07,5.7364,98.59,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14881,
+2006-06-14,6.1908,98.48,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14908,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-06-21,6.3149,98.45,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14950,
+2006-06-28,6.3563,98.44,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=14991,
+2006-07-05,6.3977,98.43,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15027,
+2006-07-12,6.3977,98.43,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15062,
+2006-07-19,6.4391,98.42,2000.00,RBI press release (auction result) + RBI Handbook of Statistics (yield),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15096,yield not stated in press release; implicit yield at cut-off from RBI Handbook table https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=11807
+2006-07-26,6.4391,98.42,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15136,
+2006-08-02,6.4391,98.42,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15174,
+2006-08-09,6.3563,98.44,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15211,
+2006-08-16,6.3977,98.43,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15239,
+2006-08-23,6.3977,98.43,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15277,
+2006-08-30,6.4391,98.42,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15313,
+2006-09-06,6.4391,98.42,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15352,
+2006-09-13,6.4805,98.41,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15382,
+2006-09-20,6.5219,98.40,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15417,
+2006-09-27,6.6048,98.38,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15449,
+2006-10-04,6.6048,98.38,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15483,
+2006-10-11,6.6048,98.38,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15516,
+2006-10-18,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15554,
+2006-10-26,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15581,
+2006-11-01,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15611,
+2006-11-08,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15642,
+2006-11-15,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15677,
+2006-11-22,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15712,
+2006-11-29,6.6877,98.36,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15750,
+2006-12-06,6.6462,98.37,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15786,
+2006-12-13,7.1027,98.26,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15821,
+2006-12-20,7.1027,98.26,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15855,
+2006-12-27,7.1858,98.24,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15883,
+2007-01-03,7.1443,98.25,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15914,
+2007-01-10,7.1443,98.25,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15944,
+2007-01-17,7.1443,98.25,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=15981,
+2007-01-24,7.3937,98.19,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16018,
+2007-01-31,7.5602,98.15,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16044,
+2007-02-07,7.5186,98.16,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16077,
+2007-02-14,8.1022,98.02,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16111,
+2007-02-21,7.7685,98.10,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16145,
+2007-02-28,7.4769,98.17,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16183,
+2007-03-07,7.4769,98.17,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16219,
+2007-03-14,7.4769,98.17,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16257,
+2007-03-21,7.9770,98.05,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16289,
+2007-03-28,7.9770,98.05,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16324,
+2007-04-04,7.9353,98.06,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16370,
+2007-04-11,7.3521,98.20,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16399,
+2007-04-18,7.4769,98.17,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16434,
+2007-04-25,7.3521,98.20,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16479,
+2007-05-03,7.6851,98.12,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16508,
+2007-05-09,7.6018,98.14,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16544,
+2007-05-16,7.6435,98.13,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16580,
+2007-05-23,7.6435,98.13,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16612,
+2007-05-30,7.3937,98.19,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16649,
+2007-06-06,7.2274,98.23,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16689,
+2007-06-11,7.7268,98.11,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16715,
+2007-06-13,7.7685,98.10,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16732,
+2007-06-20,7.1858,98.24,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16774,
+2007-06-25,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16803,
+2007-06-27,7.3937,98.19,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16816,
+2007-07-04,6.1908,98.48,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16855,
+2007-07-11,5.1183,98.74,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16888,
+2007-07-18,4.5022,98.89,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16922,
+2007-07-25,4.4612,98.90,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=16966,
+2007-08-01,6.4805,98.41,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17007,
+2007-08-08,6.5634,98.39,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17049,
+2007-08-14,6.7292,98.35,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17080,
+2007-08-22,6.8121,98.33,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17110,
+2007-08-29,7.1027,98.26,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17142,
+2007-09-05,7.0612,98.27,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17173,
+2007-09-12,7.1027,98.26,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17202,
+2007-09-19,6.9781,98.29,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17229,
+2007-09-26,7.1858,98.24,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17267,
+2007-10-03,7.1443,98.25,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17301,
+2007-10-10,6.9781,98.29,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17337,
+2007-10-17,7.1027,98.26,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17371,
+2007-10-24,7.0196,98.28,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17402,
+2007-10-31,7.3105,98.21,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17439,
+2007-11-07,7.3105,98.21,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17472,
+2007-11-14,7.5186,98.16,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17504,
+2007-11-21,7.5186,98.16,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17533,
+2007-11-28,7.5186,98.16,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17563,
+2007-12-05,7.5186,98.16,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17595,
+2007-12-12,7.4353,98.18,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17628,
+2007-12-19,7.3521,98.20,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17663,
+2007-12-26,7.3521,98.20,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17682,
+2008-01-02,7.0196,98.28,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17716,
+2008-01-09,7.0196,98.28,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17748,
+2008-01-16,7.1027,98.26,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17778,
+2008-01-23,7.1858,98.24,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17812,
+2008-01-30,7.2689,98.22,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17843,
+2008-02-06,7.2689,98.22,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17880,
+2008-02-13,7.2689,98.22,2500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17912,
+2008-02-20,7.3937,98.19,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17945,
+2008-02-27,7.4353,98.18,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=17973,
+2008-03-05,7.3937,98.19,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18005,
+2008-03-12,7.3937,98.19,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18029,
+2008-03-19,7.3105,98.21,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18059,
+2008-03-26,7.2274,98.23,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18082,
+2008-04-02,6.9366,98.30,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18117,
+2008-04-09,7.2274,98.23,6000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18152,
+2008-04-16,7.4353,98.18,5500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18179,
+2008-04-23,7.4353,98.18,2500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18211,
+2008-04-30,7.3521,98.20,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18243,
+2008-05-07,7.3105,98.21,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18271,
+2008-05-14,7.3937,98.19,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18300,
+2008-05-21,7.4769,98.17,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18325,
+2008-05-28,7.4769,98.17,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18361,
+2008-06-04,7.5602,98.15,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18390,
+2008-06-11,7.6851,98.12,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18423,
+2008-06-18,8.0604,98.03,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18458,
+2008-06-25,8.7293,97.87,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18496,
+2008-07-02,8.8131,97.85,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18596,
+2008-07-09,9.0227,97.80,3500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18802,
+2008-07-16,9.1066,97.78,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18829,
+2008-07-23,9.0646,97.79,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18862,
+2008-07-30,9.3584,97.72,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18895,
+2008-08-06,9.2325,97.75,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18928,
+2008-08-13,9.1485,97.77,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18957,
+2008-08-20,9.1485,97.77,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=18981,
+2008-08-27,9.0646,97.79,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19012,
+2008-09-02,9.0227,97.80,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19043,
+2008-09-10,8.7293,97.87,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19075,
+2008-09-17,8.6456,97.89,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19108,
+2008-09-24,8.5619,97.91,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19148,
+2008-10-01,8.8550,97.84,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19191,
+2008-10-08,8.4782,97.93,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19229,
+2008-10-15,8.6875,97.88,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19261,
+2008-10-22,7.1858,98.24,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19311,
+2008-10-29,7.4353,98.18,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19352,
+2008-11-05,7.3937,98.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19396,
+2008-11-12,7.3521,98.20,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19452,
+2008-11-19,7.3105,98.21,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19494,
+2008-11-26,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19543,
+2008-12-03,6.6048,98.38,3000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19587,
+2008-12-10,5.6539,98.61,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19630,
+2008-12-17,5.4477,98.66,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19682,
+2008-12-24,5.0361,98.76,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19730,
+2008-12-31,4.7074,98.84,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19767,
+2009-01-07,4.7074,98.84,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19825,
+2009-01-14,4.5842,98.87,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19864,
+2009-01-21,4.6663,98.85,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19942,
+2009-01-28,4.7895,98.82,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=19910,
+2009-02-04,4.8306,98.81,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20003,
+2009-02-11,4.7895,98.82,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20062,
+2009-02-18,4.7484,98.83,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20110,
+2009-02-25,4.7484,98.83,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20152,
+2009-03-04,4.6663,98.85,4500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20203,
+2009-03-12,4.5842,98.87,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20290,
+2009-03-18,4.8716,98.80,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20342,
+2009-03-25,4.9538,98.78,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20399,
+2009-04-02,4.5022,98.89,500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20455,
+2009-04-08,4.0924,98.99,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20486,
+2009-04-15,3.8061,99.06,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20519,
+2009-04-22,3.3570,99.17,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20568,
+2009-04-28,3.3162,99.18,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20604,
+2009-05-06,3.1532,99.22,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20641,
+2009-05-13,3.2754,99.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20674,
+2009-05-20,3.2754,99.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20714,
+2009-05-27,3.3162,99.18,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20754,
+2009-06-03,3.3570,99.17,4500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20788,
+2009-06-10,3.3570,99.17,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20826,
+2009-06-17,3.3570,99.17,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20868,
+2009-06-24,3.3162,99.18,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20912,
+2009-07-01,3.1124,99.23,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20945,
+2009-07-08,3.2347,99.20,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=20985,
+2009-07-15,3.2754,99.19,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21019,
+2009-07-22,3.2754,99.19,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21066,
+2009-07-29,3.2347,99.20,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21103,
+2009-08-05,3.2754,99.19,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21143,
+2009-08-12,3.3570,99.17,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21181,
+2009-08-18,3.3570,99.17,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21218,
+2009-08-26,3.3978,99.16,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21257,
+2009-09-02,3.3978,99.16,4500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21299,
+2009-09-09,3.3978,99.16,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21340,
+2009-09-16,3.3978,99.16,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21382,
+2009-09-23,3.3978,99.16,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21420,
+2009-09-29,3.1532,99.22,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21441,
+2009-10-07,3.2347,99.20,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21487,
+2009-10-14,3.2347,99.20,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21515,
+2009-10-21,3.2347,99.20,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21546,
+2009-10-28,3.2347,99.20,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21583,
+2009-11-04,3.2754,99.19,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21609,
+2009-11-11,3.2754,99.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21640,
+2009-11-18,3.2754,99.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21677,
+2009-11-25,3.2754,99.19,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21706,
+2009-12-02,3.3162,99.18,4500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21735,
+2009-12-09,3.3978,99.16,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21768,
+2009-12-16,3.6835,99.09,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21799,
+2009-12-23,3.7652,99.07,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21832,
+2009-12-30,3.6835,99.09,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21853,
+2010-01-06,3.6835,99.09,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21892,release body states auction date 2009-01-06 (typo); release dated 2010-01-06 used
+2010-01-13,3.8061,99.06,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21923,
+2010-01-20,3.9288,99.03,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21958,
+2010-01-27,4.0106,99.01,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=21983,
+2010-02-03,4.0924,98.99,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22019,
+2010-02-10,4.0924,98.99,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22052,
+2010-02-17,4.1334,98.98,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22084,
+2010-02-24,4.1334,98.98,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22116,
+2010-03-03,4.2153,98.96,4500.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22139,
+2010-03-10,4.3382,98.93,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22169,
+2010-03-17,4.4202,98.91,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22194,
+2010-03-23,4.4202,98.91,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22220,
+2010-03-30,4.3792,98.92,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22262,
+2010-04-07,3.9697,99.02,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22306,
+2010-04-13,4.2562,98.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22338,
+2010-04-21,4.1743,98.97,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22369,
+2010-04-28,4.1743,98.97,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22406,
+2010-05-05,4.1334,98.98,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22435,
+2010-05-12,4.1743,98.97,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22474,
+2010-05-19,4.2153,98.96,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22506,
+2010-05-26,5.0361,98.76,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22543,
+2010-06-02,5.2006,98.72,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22573,
+2010-06-09,5.2418,98.71,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22617,
+2010-06-16,5.3653,98.68,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22655,
+2010-06-23,5.3653,98.68,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22699,
+2010-06-30,5.2830,98.70,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22737,
+2010-07-07,5.3653,98.68,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22784,
+2010-07-14,5.4065,98.67,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22821,
+2010-07-21,5.7364,98.59,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22856,
+2010-07-28,5.7364,98.59,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22890,
+2010-08-04,5.9841,98.53,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22930,
+2010-08-11,6.1495,98.49,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=22966,
+2010-08-18,6.2735,98.46,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23008,
+2010-08-25,6.1908,98.48,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23039,
+2010-09-01,6.0668,98.51,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23070,
+2010-09-08,6.0254,98.52,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23104,
+2010-09-15,6.1495,98.49,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23129,
+2010-09-22,6.1908,98.48,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23159,
+2010-09-29,6.2735,98.46,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23193,
+2010-10-06,6.3977,98.43,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23229,Handbook cut-off price differs: 98.44 (id 13807)
+2010-10-13,6.5634,98.39,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23265,Handbook cut-off price differs: 98.40 (id 13807)
+2010-10-20,6.7706,98.34,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23297,Handbook cut-off price differs: 98.35 (id 13807)
+2010-10-27,6.8536,98.32,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23330,Handbook cut-off price differs: 98.34 (id 13807)
+2010-11-03,6.7706,98.34,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23367,Handbook cut-off price differs: 98.36 (id 13807)
+2010-11-10,6.8536,98.32,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23401,Handbook cut-off price differs: 98.33 (id 13807)
+2010-11-16,6.8121,98.33,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23433,
+2010-11-24,6.8536,98.32,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23473,Handbook cut-off price differs: 98.33 (id 13807)
+2010-12-01,6.9366,98.30,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23507,Handbook cut-off price differs: 98.31 (id 13807)
+2010-12-08,7.2274,98.23,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23544,Handbook cut-off price differs: 98.27 (id 13807)
+2010-12-15,7.1858,98.24,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23582,Handbook cut-off price differs: 98.25 (id 13807)
+2010-12-22,7.1858,98.24,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23616,Handbook cut-off price differs: 98.25 (id 13807)
+2010-12-29,7.1858,98.24,2000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23658,Handbook cut-off price differs: 98.25 (id 13807)
+2011-01-05,7.1027,98.26,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23705,
+2011-01-12,7.1443,98.25,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23740,Handbook cut-off price differs: 98.26 (id 13807)
+2011-01-19,7.1858,98.24,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23777,Handbook cut-off price differs: 98.25 (id 13807)
+2011-01-25,7.2274,98.23,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23810,Handbook cut-off price differs: 98.24 (id 13807)
+2011-02-02,7.1858,98.24,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23850,
+2011-02-09,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23889,Handbook cut-off price differs: 98.26 (id 13807)
+2011-02-15,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23923,
+2011-02-23,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23962,
+2011-03-01,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=23994,
+2011-03-09,7.1443,98.25,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24033,
+2011-03-16,7.2274,98.23,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24069,Handbook cut-off price differs: 98.24 (id 13807)
+2011-03-23,7.3105,98.21,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24105,Handbook cut-off price differs: 98.22 (id 13807)
+2011-03-30,7.3105,98.21,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24148,Handbook cut-off price differs: 98.22 (id 13807)
+2011-04-06,7.1443,98.25,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24187,Handbook cut-off price differs: 98.26 (id 13807)
+2011-04-13,7.1858,98.24,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24228,
+2011-04-20,7.4353,98.18,5000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24270,Handbook cut-off price differs: 98.19 (id 13807)
+2011-04-27,7.5186,98.16,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24304,Handbook cut-off price differs: 98.17 (id 13807)
+2011-05-04,7.8936,98.07,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24343,Handbook cut-off price differs: 98.08 (id 13807)
+2011-05-11,8.0604,98.03,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24390,Handbook cut-off price differs: 98.04 (id 13807)
+2011-05-18,8.1022,98.02,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24421,
+2011-05-25,8.1439,98.01,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24461,
+2011-06-01,8.1857,98.00,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24495,
+2011-06-08,8.2275,97.99,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24529,Handbook cut-off price differs: 98.00 (id 13807)
+2011-06-15,8.2692,97.98,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24561,Handbook cut-off price differs: 97.99 (id 13807)
+2011-06-22,8.1857,98.00,8000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24603,
+2011-06-29,8.1857,98.00,6000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24638,
+2011-07-06,8.1857,98.00,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24686,
+2011-07-13,8.1439,98.01,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24721,
+2011-07-20,8.1022,98.02,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24759,
+2011-07-27,8.3946,97.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24796,
+2011-08-03,8.3946,97.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24834,
+2011-08-10,8.3110,97.97,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24876,
+2011-08-17,8.3528,97.96,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24911,
+2011-08-24,8.3528,97.96,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24945,
+2011-08-30,8.3946,97.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=24984,
+2011-09-07,8.3946,97.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25022,
+2011-09-14,8.3946,97.95,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25064,
+2011-09-21,8.4364,97.94,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25101,
+2011-09-28,8.4364,97.94,7000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25144,
+2011-10-05,8.4364,97.94,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25188,
+2011-10-12,8.4782,97.93,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25224,
+2011-10-19,8.6456,97.89,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25271,
+2011-10-25,8.6456,97.89,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25304,
+2011-11-02,8.6456,97.89,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25336,
+2011-11-09,8.8550,97.84,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25379,
+2011-11-16,8.8969,97.83,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25425,
+2011-11-23,8.8550,97.84,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25468,
+2011-11-30,8.8131,97.85,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25505,
+2011-12-07,8.6038,97.90,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25546,
+2011-12-14,8.4782,97.93,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25591,
+2011-12-21,8.3946,97.95,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25634,
+2011-12-28,8.4782,97.93,4000.00,RBI press release (auction result),https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=25678,

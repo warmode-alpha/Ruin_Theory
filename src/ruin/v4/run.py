@@ -267,6 +267,93 @@ def step_blocklen():
     print(grid.round(3).to_string())
 
 
+def _predict_panel(cfg, proc):
+    panel = pd.read_parquet(proc / "oos_indicator_panel.parquet")
+    chars = pd.read_parquet(proc / "v4_chars.parquet")
+    elig = pd.read_parquet(proc / "eligibility.parquet")[["start_date", "ticker", "median_traded_value"]]
+    d = panel.merge(chars[["start_date", "ticker", "mcap", "penny", "sme", "bucket"]], on=["start_date", "ticker"], how="left")
+    d = d.merge(elig, on=["start_date", "ticker"], how="left")
+    d["log_mcap"] = np.log(d["mcap"])
+    d["log_tv"] = np.log(d["median_traded_value"].clip(lower=1))
+    d["penny"] = d["penny"].astype(float)
+    d["sme"] = d["sme"].fillna(False).astype(float)
+    return d
+
+
+def step_surv():
+    """NSE surveillance (ASM/GSM/trade-for-trade) status at purchase: ruin by status, and whether the flags
+    add to the real-time logit. Starts from 2014-01 (flags are collected from Jan 2013 circulars, so a
+    spell begun before 2013 is missed in 2013)."""
+    from . import predict as PR
+    from ..data import external as X
+    from ..empirical import newey_west_se
+    cfg, proc, tdir = _ctx()
+    d = _predict_panel(cfg, proc)
+    d = d[d["start_date"] >= "2014-01-01"].copy()
+    sv, _ = X.load("surveillance")
+    sv = X.attach_ticker(sv)
+    iv = X.surveillance_intervals(sv[sv["ticker"].notna()].assign(id=lambda x: x["ticker"]))
+    fl = X.surveillance_at(iv, sorted(d["start_date"].unique())).rename(columns={"id": "ticker"})
+    d = d.merge(fl, on=["start_date", "ticker"], how="left")
+    for c in ("asm", "gsm", "t2t", "any_now", "any_12m"):
+        d[c] = d[c].fillna(False).astype(bool)
+    rows = []
+    for T in (1, 3, 5):
+        g = d[d["T"] == T]
+        for flag in ("any_now", "any_12m", "asm", "gsm", "t2t"):
+            for b in cfg.ruin.barrier_losses:
+                h = f"hit_{b:.2f}"
+                per = g.groupby(["start_date", flag])[h].mean().unstack()
+                if True not in per.columns:
+                    continue
+                diff = (per[True] - per[False]).dropna()
+                rows.append({"T": T, "flag": flag, "barrier_loss": b, "p_flagged": per[True].mean(),
+                             "p_unflagged": per[False].mean(), "diff": diff.mean(), "diff_se": newey_west_se(diff.to_numpy(), 12 * T),
+                             "share_flagged": g.groupby("start_date")[flag].mean().mean(),
+                             "p_flagged_large_mid": g[g["bucket"].isin(["Large", "Mid"]) & g[flag]].groupby("start_date")[h].mean().mean()})
+    desc = pd.DataFrame(rows)
+    desc.to_csv(tdir / "surveillance_ruin.csv", index=False)
+    # is the flag informative beyond volatility? flagged minus unflagged within trailing-SD quintiles at s
+    d["sdq"] = d.groupby(["start_date", "T"])["SD"].transform(lambda x: pd.qcut(x.rank(method="first"), 5, labels=False))
+    wq = []
+    for T in (1, 3, 5):
+        g = d[d["T"] == T]
+        for b in cfg.ruin.barrier_losses:
+            h = f"hit_{b:.2f}"
+            per = g.groupby(["start_date", "sdq", "any_now"])[h].mean().unstack()
+            if True not in per.columns:
+                continue
+            dd = (per[True] - per[False]).dropna().groupby("start_date").mean()
+            wq.append({"T": T, "barrier_loss": b, "diff_within_sd_quintile": dd.mean(),
+                       "se": newey_west_se(dd.to_numpy(), 12 * T),
+                       "flagged_in_top_sd_quintile": g[g["any_now"]]["sdq"].eq(4).mean()})
+    wq = pd.DataFrame(wq)
+    wq.to_csv(tdir / "surveillance_within_sd.csv", index=False)
+    for c in ("asm", "gsm", "t2t", "any_12m"):
+        d[c] = d[c].astype(float)
+    base = list(PR.FEATURES)
+    out = []
+    for name, feats in (("base", base), ("base+surveillance", base + ["asm", "gsm", "t2t", "any_12m"])):
+        PR.FEATURES = feats
+        r, _ = PR.oos_logit(d, cfg.ruin.barrier_losses, horizons=(1, 3), min_train_starts=24)
+        out.append(r.assign(model=name))
+    PR.FEATURES = base
+    lg = pd.concat(out, ignore_index=True)
+    lg.to_csv(tdir / "surveillance_logit.csv", index=False)
+    piv = lg.pivot_table(index=["T", "barrier_loss"], columns="model", values="AUC_logit")
+    piv["AUC_SD"] = lg[lg["model"] == "base"].set_index(["T", "barrier_loss"])["AUC_SD"]
+    V4Log(cfg).section("v4 NSE surveillance status at purchase (starts from 2014)",
+                       text="Single stocks; flags from browser-collected NSE circulars (ASM long/short term, GSM, "
+                            "trade-for-trade). any_12m = under any measure within the 12 months before purchase. "
+                            "P(ruin) averaged over start dates:\n\n"
+                            + desc.set_index(["T", "flag", "barrier_loss"]).to_markdown(floatfmt=".3f")
+                            + "\n\nFlagged minus unflagged within trailing-SD quintiles (any measure in force):\n\n"
+                            + wq.to_markdown(index=False, floatfmt=".3f")
+                            + "\n\nReal-time logit AUC with and without surveillance flags (24 training starts minimum):",
+                       table=piv, floatfmt=".3f")
+    print(desc.round(3).to_string()); print(wq.round(3).to_string()); print(piv.round(3).to_string())
+
+
 def step_predict():
     from .predict import oos_logit
     cfg, proc, tdir = _ctx()
@@ -289,13 +376,6 @@ def step_predict():
         d = d.merge(pa[["start_date", "ticker", "pledged_of_total"]], on=["start_date", "ticker"], how="left")
         d["pledged"] = d["pledged_of_total"].fillna(0.0)
         PR.FEATURES = PR.FEATURES + ["pledged"]
-    sv, _ = X.load("surveillance")
-    if len(sv):
-        fl = X.surveillance_at(X.surveillance_intervals(X.attach_ticker(sv)), starts).rename(columns={"id": "ticker"})
-        d = d.merge(fl, on=["start_date", "ticker"], how="left")
-        for c in ("asm", "gsm", "t2t"):
-            d[c] = d[c].fillna(False).astype(float)
-        PR.FEATURES = PR.FEATURES + ["asm", "gsm", "t2t"]
     res, coefs = PR.oos_logit(d, cfg.ruin.barrier_losses)
     res.to_csv(tdir / "oos_logit.csv", index=False)
     coefs.to_csv(tdir / "oos_logit_coefs_last.csv")
@@ -420,10 +500,84 @@ def step_forecast():
     print(grid.round(3).to_string()); print(bss.round(3).to_string()); print(gb.round(3).to_string())
 
 
+def step_indexpit():
+    """Population variants on rebuilt point-in-time Nifty 50 / Nifty 500 membership (browser-collected
+    index changes); results are merged into population_variants.csv."""
+    from .variants import population_variants
+    from ..data.external import pit_membership
+    cfg, proc, tdir = _ctx()
+    prices = pd.read_parquet(proc / "adj_close_wide.parquet")
+    elig = pd.read_parquet(proc / "eligibility.parquet")
+    chars = pd.read_parquet(proc / "v4_chars.parquet")
+    pit, diag, match = pit_membership(elig["start_date"].unique(), chars)
+    pit.to_parquet(proc / "v4_index_pit.parquet", index=False)
+    diag.to_csv(tdir / "index_pit_diagnostics.csv", index=False)
+    exits = pd.read_csv(cfg.data.reference_dir / "prowess_exits.csv")
+    uni = pd.read_csv(cfg.data.reference_dir / "prowess_universe.csv")
+    n50 = pd.read_csv(cfg.data.processed_dir.parent / "external" / "index_constituents_nifty50_20261201.csv")
+    sym2t = dict(zip(uni["nse_symbol"], uni["ticker"]))
+    n50_today = {sym2t[s] for s in n50["symbol"] if s in sym2t}
+    e2 = elig.merge(pit, on=["start_date", "ticker"], how="left")
+    pit = pit.assign(nifty50_today=False)
+    extra = pd.DataFrame({"start_date": elig["start_date"], "ticker": elig["ticker"],
+                          "nifty50_today": elig["ticker"].isin(n50_today)})
+    pit = pit.drop(columns="nifty50_today").merge(extra, on=["start_date", "ticker"], how="outer")
+    names = ["nifty500_pit", "nifty500_pit_trim", "nifty50_pit", "nifty50_pit_trim", "nifty50_today"]
+    res = population_variants(cfg, prices, elig, chars, exits, set(), set(), which=names, pit=pit)
+    f = tdir / "population_variants.csv"
+    pv = pd.read_csv(f)
+    pv = pd.concat([pv[~pv["variant"].isin(names)], res], ignore_index=True)
+    pv.to_csv(f, index=False)
+    # overlap of rebuilt membership with the market-cap proxy, eligible stocks only
+    m = e2[e2["eligible"]].merge(chars[["start_date", "ticker", "top500", "mcap_rank"]], on=["start_date", "ticker"], how="left")
+    m["nifty500_pit"] = m["nifty500_pit"].fillna(False)
+    ov = m.groupby("start_date").apply(lambda g: pd.Series({
+        "pit": g["nifty500_pit"].sum(), "proxy": g["top500"].fillna(False).sum(),
+        "both": (g["nifty500_pit"] & g["top500"].fillna(False)).sum()}))
+    ov["jaccard"] = ov["both"] / (ov["pit"] + ov["proxy"] - ov["both"])
+    ov.to_csv(tdir / "index_pit_overlap.csv")
+    grid = pv[pv["variant"].isin(["base", "top500_pit", "nifty500_today"] + names)].pivot_table(
+        index=["barrier_loss", "T", "n"], columns="variant", values="p_ruin")
+    dsum = diag.groupby("index")[["rebuilt", "matched_tickers", "trimmed"]].describe().T
+    V4Log(cfg).section("v4 point-in-time index membership (rebuilt from published Nifty changes)",
+                       text="Share of published changes matched to a Prowess ticker, by year:\n\n"
+                            + match.to_frame("matched").T.to_markdown(floatfmt=".2f")
+                            + "\n\nRebuilt set sizes over start dates:\n\n" + dsum.to_markdown(floatfmt=".0f")
+                            + f"\n\nEligible stocks: mean Jaccard overlap of rebuilt Nifty 500 with the market-cap top-500 proxy "
+                            f"{ov['jaccard'].mean():.2f} (min {ov['jaccard'].min():.2f}); mean members {ov['pit'].mean():.0f} vs proxy {ov['proxy'].mean():.0f}.",
+                       table=grid, floatfmt=".3f")
+    print(match.round(2).to_dict()); print(ov.describe().round(2)); print((grid * 100).round(2).to_string())
+
+
+def step_exits_cash():
+    """Rerun only the cash-reinvestment exit variant (after the T-bill series replaced the pre-2011 proxy)."""
+    from .exits import daily_cash_index, exit_study
+    cfg, proc, tdir = _ctx()
+    prices = pd.read_parquet(proc / "adj_close_wide.parquet")
+    paths = pd.read_parquet(proc / "empirical_stock_paths.parquet")
+    cash = daily_cash_index(prices.index, cfg.data.reference_dir / "india_3m_interbank_fred.csv")
+    of = pd.read_parquet(proc / "v4_open_frac.parquet")
+    lk = pd.read_parquet(proc / "v4_locked.parquet")
+    name = "nextopen_locks_cash_cost"
+    agg, ps = exit_study(cfg, prices, paths, _bench(proc), cash, open_frac=of, locked=lk, reinvest="cash", cost=0.002)
+    ps.to_parquet(proc / f"v4_exits_per_start_{name}.parquet", index=False)
+    f = tdir / "exit_rules_v4.csv"
+    old = pd.read_csv(f)
+    prev = old[old["variant"] == name].set_index(["T", "strategy"])["median"]
+    res = pd.concat([old[old["variant"] != name], agg.assign(variant=name)], ignore_index=True)
+    res.to_csv(f, index=False)
+    new = agg.set_index(["T", "strategy"])["median"]
+    cmp = pd.DataFrame({"median_constant_proxy": prev, "median_tbill": new})
+    V4Log(cfg).section("v4 exit rules, cash reinvestment rerun with RBI 91-day T-bill yields before Nov 2011",
+                       text="Pre-Nov-2011 cash rate now the monthly mean 91-day T-bill cut-off yield (RBI auction "
+                            "releases, browser-collected) instead of a constant 2011-26 mean.", table=cmp, floatfmt=".4f")
+    print(cmp.round(4).to_string())
+
+
 STEPS = {"panel": step_panel, "ci": step_ci, "vw": step_vw, "variants": step_variants, "defs": step_defs,
          "exits": step_exits, "vr": step_vr, "beta": step_beta, "blocklen": step_blocklen,
          "predict": step_predict, "sector": step_sector,
-         "buckets": step_buckets, "forecast": step_forecast}
+         "buckets": step_buckets, "forecast": step_forecast, "indexpit": step_indexpit, "surv": step_surv, "exits_cash": step_exits_cash}
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")

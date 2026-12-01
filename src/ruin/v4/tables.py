@@ -63,8 +63,9 @@ def tab_size(cfg):
 
 def tab_survivor(cfg):
     pv = pd.read_csv(_t(cfg) / "population_variants.csv")
-    cols = [("base", "Point-in-time universe"), ("survivors", "Survivors only"), ("top500_pit", "PIT top 500"),
-            ("nifty500_today", "2026 Nifty 500")]
+    cols = [("base", "PIT universe"), ("survivors", "Survivors"), ("top500_pit", "PIT top 500"),
+            ("nifty500_pit", "PIT Nifty 500"), ("nifty500_today", "2026 Nifty 500"), ("nifty50_pit", "PIT Nifty 50"),
+            ("nifty50_today", "2026 Nifty 50")]
     rows = {}
     for (b, T, n), g in pv.groupby(["barrier_loss", "T", "n"]):
         if n not in (1, 10) or T not in (1, 5, 10):
@@ -73,12 +74,51 @@ def tab_survivor(cfg):
         rows[(LOSS[b], f"{T}y", n)] = {lab: P(g.get(v)) for v, lab in cols}
     df = pd.DataFrame(rows).T
     df.index.names = ["Loss", "Horizon", "n"]
+    pop = pv.groupby("variant")["avg_pop"].first()
     return write(df, cfg, "v4_tab_survivor", "Decomposing survivorship bias within the Prowess sample: P(ruin) (\\%).",
                  "tab:survivor",
-                 "Same prices, estimator and seeds in every column; only the population differs. Survivors only: stocks "
-                 "that later exit are removed. PIT top 500: stocks in the top 500 by market cap at the start date "
-                 "(a point-in-time Nifty 500 proxy). 2026 Nifty 500: stocks in the index list of November 2026, "
-                 "i.e.\\ the hindsight sample a study built from today's constituents would use. Portfolio (n = 10) columns use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\\ref{tab:headline} (2,000 draws).")
+                 "Same prices, estimator and seeds in every column; only the population of eligible stocks differs. "
+                 "Survivors: stocks that later exit are removed. PIT top 500: top 500 by market cap at the start date. "
+                 "PIT Nifty 500 / Nifty 50: members of the index at the start date, rebuilt backwards from the December "
+                 "2026 lists by undoing every change published in NSE Indices press releases since 2005. 2026 Nifty "
+                 "500 / Nifty 50: members of today's lists, the hindsight sample a study built from current constituents "
+                 "would use. Average eligible stocks per start date: "
+                 + ", ".join(f"{lab} {pop.get(v, np.nan):.0f}" for v, lab in cols if v in pop.index)
+                 + ". Portfolio (n = 10) rows use 1,000 draws per start date with common seeds, so the first column can "
+                 "differ by 0.1 point from Table~\\ref{tab:headline} (2,000 draws).")
+
+
+def tab_surveillance(cfg):
+    d = pd.read_csv(_t(cfg) / "surveillance_ruin.csv")
+    w = pd.read_csv(_t(cfg) / "surveillance_within_sd.csv").set_index(["T", "barrier_loss"])
+    lg = pd.read_csv(_t(cfg) / "surveillance_logit.csv").pivot_table(index=["T", "barrier_loss"], columns="model",
+                                                                     values="AUC_logit")
+    rows = {}
+    for (T, b), g in d.groupby(["T", "barrier_loss"]):
+        g = g.set_index("flag")
+        a, m = g.loc["any_now"], g.loc["any_12m"]
+        r = {"Flagged": P(a.p_flagged), "Not": P(a.p_unflagged),
+             "Diff (SE)": f"{P(a['diff'])} ({P(a.diff_se)})",
+             "Within-SD diff (SE)": f"{P(w.loc[(T, b), 'diff_within_sd_quintile'])} ({P(w.loc[(T, b), 'se'])})",
+             "Flagged 12m": P(m.p_flagged), "Not 12m": P(m.p_unflagged)}
+        if (T, b) in lg.index:
+            r["AUC"] = R(lg.loc[(T, b), "base"])
+            r["AUC+flags"] = R(lg.loc[(T, b), "base+surveillance"])
+        rows[(f"{int(T)}y", LOSS[b])] = r
+    df = pd.DataFrame(rows).T.fillna("")
+    df.index.names = ["Horizon", "Loss"]
+    sh = d[(d["flag"] == "any_now")].groupby("T")["share_flagged"].first()
+    sh12 = d[(d["flag"] == "any_12m")].groupby("T")["share_flagged"].first()
+    note = ("Single stocks bought at monthly start dates from January 2014. Flags from NSE surveillance circulars "
+            "(long- and short-term Additional Surveillance Measure, Graded Surveillance Measure, trade-for-trade "
+            "segment), rebuilt from 48,000 entry and exit records. Flagged: under any measure on the purchase date "
+            f"({sh.iloc[0] * 100:.1f}\\% of eligible stocks); 12m: under any measure at some time in the year "
+            f"before purchase ({sh12.iloc[0] * 100:.1f}\\%). Probabilities in \\% averaged over start dates; SE: "
+            "Newey--West, lag 12T. Within-SD diff: flagged minus unflagged within quintiles of trailing volatility "
+            "at the same start date. AUC: real-time penalised logit of Table~\\ref{tab:predict} re-estimated on starts "
+            "from 2014, without and with the four flags.")
+    return write(df, cfg, "v4_tab_surveillance", "Exchange surveillance status at purchase and subsequent ruin.",
+                 "tab:surveillance", note)
 
 
 def tab_bucket_models(cfg):
@@ -284,7 +324,7 @@ def make_all():
     cfg = load_config()
     out = []
     for f in [tab_sector, tab_headline, tab_size, tab_survivor, tab_bucket_models, tab_blocklen, tab_vr, tab_rank, tab_predict,
-              tab_exits, tab_robust, tab_forecast]:
+              tab_exits, tab_robust, tab_forecast, tab_surveillance]:
         try:
             out.append(f(cfg))
         except FileNotFoundError as e:

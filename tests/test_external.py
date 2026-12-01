@@ -51,7 +51,8 @@ def test_surveillance_intervals_and_flags():
     iv = X.surveillance_intervals(ev)
     assert list(iv["stage"]) == ["I", "II"] and iv["end"].iloc[-1] == pd.Timestamp("2019-06-01")
     f = X.surveillance_at(iv, ["2018-12-01", "2019-04-01", "2019-07-01"])
-    assert len(f) == 1 and f["gsm"].iloc[0] and f["start_date"].iloc[0] == pd.Timestamp("2019-04-01")
+    now = f[f["any_now"]]
+    assert len(now) == 1 and now["gsm"].iloc[0] and now["start_date"].iloc[0] == pd.Timestamp("2019-04-01")
 
 
 def test_pledge_asof_has_reporting_lag():
@@ -82,3 +83,19 @@ def test_iid_bootstrap_close_to_gbm_for_normal_returns():
     p = F.bootstrap_hits([x], [0.7], 252, 1, 4000, rng)[0, 0]
     g = F.gbm_fp(np.zeros(1), np.array([x.std()]), np.array([x.std()]), 0.7, 252)[0]
     assert abs(p - g) < 0.03
+
+
+def test_norm_name_strips_industry_and_initials():
+    assert X.norm_name("Jindal Iron & Steel Co. Ltd. Steel & Steel Products") == X.norm_name("JINDAL IRON & STEEL CO. LTD.")
+    assert X.norm_name("D L F LTD.") == X.norm_name("DLF Limited") == "dlf"
+    assert X.norm_name("SAMVARDHANA MOTHERSON INTL. LTD.") == X.norm_name("Samvardhana Motherson International Ltd.")
+
+
+def test_entry_exit_events_make_intervals():
+    ev = pd.DataFrame({"id": ["S", "S"], "measure": ["ASM_LT", "ASM_LT"], "stage": ["Stage 1", ""],
+                       "event": ["ENTRY", "EXIT"], "effective_date": pd.to_datetime(["2020-01-01", "2020-02-01"])})
+    iv = X.surveillance_intervals(ev)
+    assert len(iv) == 1 and iv["end"].iloc[0] == pd.Timestamp("2020-02-01")
+    f = X.surveillance_at(iv, ["2020-01-15", "2020-06-01"]).set_index("start_date")
+    assert f.loc["2020-01-15", "asm"] and f.loc["2020-01-15", "any_now"]
+    assert not f.loc["2020-06-01", "any_now"] and f.loc["2020-06-01", "any_12m"]

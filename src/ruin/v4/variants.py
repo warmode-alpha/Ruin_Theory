@@ -14,6 +14,9 @@ Population variants
   ex_penny        start price >= Rs 10
   ex_sme          not on the SME platform at s
   ex_penny_sme    both filters
+  nifty500_pit    eligible and a member of the Nifty 500 at s, membership rebuilt from the published
+                  index changes (ruin.data.external.pit_membership); _trim: rebuilt set trimmed to
+                  501 members by market-cap rank; nifty50_pit / nifty50_pit_trim likewise
   clean_actions   paths of stocks with an unadjusted corporate action (ex-day return set to 0)
                   anywhere in the sample are excluded (demerger robustness)
 
@@ -39,9 +42,15 @@ def _run(cfg, prices, elig, n_draws):
 
 def population_variants(cfg: Config, prices: pd.DataFrame, elig: pd.DataFrame, chars: pd.DataFrame,
                         exits: pd.DataFrame, nifty500_today: set, unadj_tickers: set,
-                        n_draws: int = 1000, which=None) -> pd.DataFrame:
+                        n_draws: int = 1000, which=None, pit: pd.DataFrame | None = None) -> pd.DataFrame:
     e = elig.merge(chars[["start_date", "ticker", "bucket", "top500", "penny", "sme"]],
                    on=["start_date", "ticker"], how="left")
+    pit_cols = []
+    if pit is not None and len(pit):
+        pit_cols = [c for c in pit.columns if c not in ("start_date", "ticker")]
+        e = e.merge(pit, on=["start_date", "ticker"], how="left")
+        for c in pit_cols:
+            e[c] = e[c].fillna(False).astype(bool)
     exited = set(exits.loc[exits["exited"], "ticker"])
     masks = {
         "base": np.ones(len(e), bool),
@@ -54,6 +63,7 @@ def population_variants(cfg: Config, prices: pd.DataFrame, elig: pd.DataFrame, c
         "ex_sme": ~e["sme"].fillna(False).astype(bool),
         "ex_penny_sme": ~(e["penny"].fillna(False).astype(bool) | e["sme"].fillna(False).astype(bool)),
         "clean_actions": ~e["ticker"].isin(unadj_tickers),
+        **{c: e[c] for c in pit_cols},
     }
     out = []
     for name, m in masks.items():

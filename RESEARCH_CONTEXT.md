@@ -37,7 +37,7 @@ The v3 referee review (Claude Doc): https://claude.ai/artifact/2Ufc9Vec6FKXayyzx
 - **Penny and SME stocks.** Penny means close below ₹10. SME stocks are detected from fixed trading lots.
 - **Reference series** in `data/reference/`:
   - Nifty 50 TRI;
-  - cash rate: FRED `INDIR3TIB01STM` from Nov 2011, with the 2011–26 mean (6.4%) used before that;
+  - cash rate: FRED `INDIR3TIB01STM` from Nov 2011; before that the monthly mean RBI 91-day T-bill cut-off yield (`data/external/india_tbill_91d.csv`);
   - CPI from the World Bank;
   - the November 2026 Nifty 500 list.
 
@@ -49,7 +49,7 @@ All runs are seeded (master seed in `config/config.yaml`, named streams in `ruin
 python -m ruin download | clean --skip-audit | empirical | models | compare | paper
 python -m ruin.robustness merton_thr_mc ; python -m ruin.robustness bootstrap_mc
 python -m ruin.mitigation_pipeline           # OOS indicators, v3 exit tables
-python -m ruin.v4.run panel ci vw variants defs exits vr beta blocklen predict sector buckets forecast
+python -m ruin.v4.run panel ci vw variants defs exits vr beta blocklen predict sector buckets forecast indexpit surv exits_cash
 python -m ruin.v4.tables ; python -m ruin.v4.figures
 cd paper/latex && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
@@ -103,6 +103,10 @@ These numbers are what the paper reports.
 - Portfolios: no forecaster has timing (corr. over start dates −0.25 to −0.02). Realised ruin clusters in 2008 and 2017–19 starts; forecasts peak after crises. Zero-drift i.i.d. is ~calibrated on average (0.97, 10 stocks 1y) only through offsetting errors; dependence-aware forecasts overstate 1.6–4.2× at 50%.
 - Calibration guidance revised: monthly-return volatility for single names; for portfolios report an i.i.d.–dependence-aware range plus stress scenarios.
 
+**Index membership and surveillance (v4.2)**
+- 10-year 90% loss, single stock: PIT Nifty 500 (rebuilt) 15.1% vs top-500 proxy 17.8% vs 2026 Nifty 500 3.6%. PIT Nifty 50 7.3% vs 2026 Nifty 50 0.0%; halving 36.9% vs 18.4%.
+- Surveillance flag at purchase (5.4% of stocks): 1-year halving 29.7% vs 11.0%; 70% loss 11.3% vs 2.7%. Within trailing-SD quintiles still +7.7 pp (SE 4.2) at 1y/50%, +14.8 pp (3.0) at 5y/70%. Adds ≤ 0.01 AUC to the logit → use as an override, not a score input.
+
 **Ranking risk measures**
 - Spearman ρ with P(halve): SD and VaR 0.68–0.76, daily beta 0.12–0.16, Dimson beta 0.25–0.31, weekly beta 0.32–0.36.
 - Out-of-sample AUC for SD is about 0.72.
@@ -115,14 +119,15 @@ These numbers are what the paper reports.
 
 ## Limitations and open items (could raise the paper further)
 
-**Data being collected by the user (browser prompts in `data_requests/`)**
-- Drop the CSVs in `data/external/` and run `python -m ruin.data.external` to validate them (`src/ruin/data/external.py`).
-- The T-bill file automatically replaces the constant pre-2011 cash proxy in the exit study. Pledging and surveillance files are added as features in `python -m ruin.v4.run predict` when present. Index changes: `index_members_at` rebuilds point-in-time Nifty 50/500 membership; it still needs wiring into `v4/variants.py` (replace the `top500` proxy) once the data arrive.
+**Browser-collected public data (Dec 2026, in `data/external/`, sources in `data/external/SOURCES.md`)**
+- Validate with `python -m ruin.data.external`; loaders in `src/ruin/data/external.py`.
+- T-bills (337 auctions 2005–11): replace the pre-2011 cash proxy. Effect on exit results ≤ 0.004 in median wealth.
+- Index changes (2,260, 2005–26) + Dec-2026 lists: `pit_membership` rebuilds point-in-time Nifty 50/500 (92% of changes matched by ISIN/symbol/name). Step `indexpit` adds variants `nifty500_pit`, `nifty50_pit`, `nifty50_today` to `population_variants.csv`.
+- Surveillance (48k ASM/GSM/T2T entry-exit records, 2013–26): step `surv` (starts from 2014).
+- Promoter pledging: only a current snapshot exists (kept in `data/external/snapshots/`, not used: look-ahead).
 
 **Data we could not obtain**
-- Official historical NSE index constituents. Point-in-time market-cap rank is used as a proxy.
-- Daily 91-day T-bill yields before 2011. The RBI site blocked access with a CAPTCHA.
-- NSE surveillance flags (T2T/ASM/GSM) and promoter pledging, which could improve prediction.
+- Historical promoter pledging (only per-company XBRL filings from ~2016; no bulk route).
 
 **Known limitations**
 - There are only about two independent 10-year windows, so 5- and 10-year results are descriptive.

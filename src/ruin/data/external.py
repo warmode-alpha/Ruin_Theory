@@ -34,14 +34,13 @@ SCHEMAS = {
               "cols": ["auction_date", "cutoff_yield_pct", "cutoff_price", "notified_amount_cr", "source",
                        "source_url", "note"],
               "dates": ["auction_date"], "nums": ["cutoff_yield_pct", "cutoff_price", "notified_amount_cr"],
-              "enums": {"source": {"DBIE", "Handbook", "WSS"}}, "key": ["auction_date"]},
+              "enums": {}, "key": ["auction_date"]},
     "index_changes": {"prefix": "index_changes_",
                       "cols": ["index_name", "effective_date", "announcement_date", "action", "symbol", "company_name",
                                "isin", "reason", "source_url", "note"],
                       "dates": ["effective_date", "announcement_date"], "nums": [],
-                      "enums": {"action": {"ADD", "REMOVE"},
-                                "reason": {"semiannual_review", "merger", "delisting", "suspension", "other", ""}},
-                      "key": ["index_name", "effective_date", "action", "symbol"]},
+                      "enums": {"action": {"ADD", "REMOVE"}},
+                      "key": ["index_name", "effective_date", "action", "symbol", "company_name"]},
     "index_constituents": {"prefix": "index_constituents_",
                            "cols": ["index_name", "as_of_date", "symbol", "company_name", "isin", "source_url"],
                            "dates": ["as_of_date"], "nums": [], "enums": {}, "key": ["index_name", "as_of_date", "symbol"]},
@@ -49,8 +48,8 @@ SCHEMAS = {
                      "cols": ["symbol", "company_name", "isin", "measure", "stage", "event", "effective_date",
                               "circular_no", "circular_date", "source_url", "note"],
                      "dates": ["effective_date", "circular_date"], "nums": [],
-                     "enums": {"measure": {"ASM_LT", "ASM_ST", "GSM", "T2T"}, "event": {"IN", "OUT", "STAGE_CHANGE"}},
-                     "key": ["symbol", "measure", "event", "effective_date", "stage"]},
+                     "enums": {"measure": {"ASM_LT", "ASM_ST", "GSM", "T2T"}, "event": {"ENTRY", "EXIT", "IN", "OUT", "STAGE_CHANGE"}},
+                     "key": ["symbol", "isin", "measure", "event", "effective_date", "stage"]},
     "pledge": {"prefix": "promoter_pledge_",
                "cols": ["symbol", "isin", "quarter_end", "promoter_holding_pct", "promoter_pledged_pct_of_promoter",
                         "promoter_pledged_pct_of_total", "source", "source_url", "note"],
@@ -106,6 +105,8 @@ def load(kind: str, ext_dir: Path | None = None) -> tuple[pd.DataFrame, list[str
     nourl = d["source_url"] == ""
     if nourl.any():
         issues.append(f"source_url: {int(nourl.sum())} rows without a source")
+    if kind == "surveillance":            # 36 rows without a w.e.f. date: use the circular date
+        d["effective_date"] = d["effective_date"].fillna(d["circular_date"])
     for c in sc["dates"][:1]:
         if d[c].isna().any():
             issues.append(f"{c}: {int(d[c].isna().sum())} rows without a date dropped")
@@ -129,11 +130,71 @@ def ticker_map(reference_dir: Path | None = None) -> tuple[dict, dict]:
     return by_isin, by_sym
 
 
-def attach_ticker(d: pd.DataFrame, maps: tuple[dict, dict] | None = None) -> pd.DataFrame:
+_DROP = {"ltd", "limited", "the", "co", "company", "corp", "corpn", "corporation", "india", "of", "and", "inc", "pvt"}
+_ABBR = {"intl": "international", "mgmt": "management", "inds": "industries", "ind": "industries", "engg": "engineering",
+         "fin": "finance", "servs": "services", "svcs": "services", "tech": "technologies", "techno": "technologies",
+         "mfg": "manufacturing", "chem": "chemicals", "pharma": "pharmaceuticals", "bk": "bank", "hsg": "housing",
+         "infra": "infrastructure", "dev": "development", "elec": "electricals", "prods": "products", "intnl": "international"}
+
+
+def norm_name(x: str) -> str:
+    """Normalise a company name: cut text after 'Ltd.'/'Limited' (releases append the industry), drop
+    punctuation and legal words."""
+    import re
+    x = str(x).lower().replace("&", " and ")
+    m = re.search(r"\b(ltd|limited)\b\.?", x)
+    if m:
+        x = x[: m.end()]
+    toks = re.sub(r"[^a-z0-9 ]", " ", x).split()
+    out, run = [], ""
+    for t in toks:                       # collapse spaced initials: "d l f" -> "dlf"
+        if len(t) == 1:
+            run += t
+            continue
+        if run:
+            out.append(run)
+            run = ""
+        out.append(_ABBR.get(t, t))
+    if run:
+        out.append(run)
+    return " ".join(t for t in out if t not in _DROP)
+
+
+def name_map(reference_dir: Path | None = None) -> dict:
+    u = pd.read_csv(Path(reference_dir or REF_DIR) / "prowess_universe.csv", dtype=str)
+    out = {}
+    for n, t in zip(u["name"], u["ticker"]):
+        out.setdefault(norm_name(n), t)
+    return out
+
+
+def match_name(name: str, nm: dict, cutoff: float = 0.92):
+    """Exact normalised match, else the closest normalised name with difflib ratio >= cutoff."""
+    import difflib
+    k = norm_name(name)
+    if not k:
+        return None
+    if k in nm:
+        return nm[k]
+    c = difflib.get_close_matches(k, nm.keys(), n=1, cutoff=cutoff)
+    return nm[c[0]] if c else None
+
+
+def attach_ticker(d: pd.DataFrame, maps: tuple[dict, dict] | None = None, by_name: bool = False) -> pd.DataFrame:
     by_isin, by_sym = maps or ticker_map()
     t = d["isin"].map(by_isin) if "isin" in d else pd.Series(np.nan, index=d.index)
     t = t.fillna(d["symbol"].map(by_sym))
-    return d.assign(ticker=t, id=t.fillna(d["symbol"]))
+    if by_name and "symbol" in d:        # historical symbols seen with an ISIN in surveillance circulars
+        sv, _ = load("surveillance")
+        if len(sv):
+            hist = sv[(sv["symbol"] != "") & (sv["isin"] != "")].drop_duplicates("symbol").set_index("symbol")["isin"]
+            t = t.fillna(d["symbol"].map(hist).map(by_isin))
+    if by_name and "company_name" in d:
+        nm = name_map()
+        miss = t.isna()
+        t[miss] = [match_name(x, nm) for x in d.loc[miss, "company_name"]]
+    ident = t.fillna(d["symbol"].where(d["symbol"] != "")).fillna("NAME:" + d.get("company_name", "").map(norm_name))
+    return d.assign(ticker=t, id=ident)
 
 
 # ---------------------------------------------------------------------------
@@ -200,11 +261,11 @@ def surveillance_intervals(d: pd.DataFrame, end=pd.Timestamp("2026-11-30")) -> p
     for (i, m), g in d.sort_values("effective_date").groupby(["id", "measure"]):
         cur = None
         for _, r in g.iterrows():
-            if r["event"] in ("IN", "STAGE_CHANGE"):
+            if r["event"] in ("IN", "ENTRY", "STAGE_CHANGE"):
                 if cur is not None:
                     rows.append({**cur, "end": r["effective_date"]})
                 cur = {"id": i, "measure": m, "stage": r["stage"], "start": r["effective_date"]}
-            elif r["event"] == "OUT" and cur is not None:
+            elif r["event"] in ("OUT", "EXIT") and cur is not None:
                 rows.append({**cur, "end": r["effective_date"]})
                 cur = None
         if cur is not None:
@@ -212,16 +273,19 @@ def surveillance_intervals(d: pd.DataFrame, end=pd.Timestamp("2026-11-30")) -> p
     return pd.DataFrame(rows, columns=["id", "measure", "stage", "start", "end"])
 
 
-def surveillance_at(intervals: pd.DataFrame, dates) -> pd.DataFrame:
-    """(date, id) -> asm, gsm, t2t flags in force on that date (start <= date < end)."""
+def surveillance_at(intervals: pd.DataFrame, dates, lookback_days: int = 365) -> pd.DataFrame:
+    """(date, id) -> asm, gsm, t2t flags in force on that date (start <= date < end), and
+    ``any_12m``: under any measure at some point in the ``lookback_days`` before the date."""
     rows = []
     for d in pd.to_datetime(list(dates)):
-        a = intervals[(intervals["start"] <= d) & (intervals["end"] > d)]
+        lo = d - pd.Timedelta(days=lookback_days)
+        a = intervals[(intervals["start"] <= d) & (intervals["end"] > lo)]
         for i, g in a.groupby("id"):
-            ms = set(g["measure"])
+            now = g[g["end"] > d]
+            ms = set(now["measure"])
             rows.append({"start_date": d, "id": i, "asm": bool(ms & {"ASM_LT", "ASM_ST"}), "gsm": "GSM" in ms,
-                         "t2t": "T2T" in ms})
-    return pd.DataFrame(rows, columns=["start_date", "id", "asm", "gsm", "t2t"])
+                         "t2t": "T2T" in ms, "any_now": bool(ms), "any_12m": True})
+    return pd.DataFrame(rows, columns=["start_date", "id", "asm", "gsm", "t2t", "any_now", "any_12m"])
 
 
 # ---------------------------------------------------------------------------
@@ -260,3 +324,46 @@ def status(ext_dir: Path | None = None) -> pd.DataFrame:
 if __name__ == "__main__":
     pd.set_option("display.max_colwidth", 200)
     print(status().to_string(index=False))
+
+
+def pit_membership(starts, chars: pd.DataFrame | None = None, trim_to: dict | None = None):
+    """Point-in-time Nifty 50 / Nifty 500 membership at each start date.
+
+    Rebuilt backwards from the Dec-2026 official lists by undoing every published change (temporary
+    demerger dummies excluded). Changes are matched to Prowess tickers by ISIN, symbol (current or seen in
+    a surveillance circular) and normalised company name. Unmatched changes make the rebuilt set drift
+    above the index size further back in time, so the function also returns a trimmed version that keeps
+    at most ``trim_to[index]`` members with the best point-in-time market-cap rank (needs ``chars``).
+    Returns (long frame start_date, ticker, nifty500_pit, nifty500_pit_trim, nifty50_pit, nifty50_pit_trim;
+    diagnostics frame).
+    """
+    c, _ = load("index_changes")
+    c = attach_ticker(c, by_name=True)
+    c = c[~c["symbol"].str.upper().str.startswith("DUMMY")]
+    k, _ = load("index_constituents")
+    k = attach_ticker(k)
+    trim_to = trim_to or {"NIFTY 500": 501, "NIFTY 50": 50}
+    starts = pd.to_datetime(sorted(set(starts)))
+    flags, diag = {}, []
+    for idx, col in (("NIFTY 500", "nifty500"), ("NIFTY 50", "nifty50")):
+        anchor = set(k.loc[k["index_name"].str.upper() == idx, "id"])
+        asof = k.loc[k["index_name"].str.upper() == idx, "as_of_date"].max()
+        mem = index_members_at(c, anchor, asof, idx, starts)
+        for s in starts:
+            m = mem[s]
+            tick = {x for x in m if not str(x).startswith("NAME:")}
+            keep = tick
+            if chars is not None:
+                r = chars[(chars["start_date"] == s) & chars["ticker"].isin(tick)].sort_values("mcap_rank")
+                keep = set(r["ticker"].head(trim_to[idx]))
+            for t in tick:
+                flags.setdefault((s, t), {})[f"{col}_pit"] = True
+            for t in keep:
+                flags.setdefault((s, t), {})[f"{col}_pit_trim"] = True
+            diag.append({"index": idx, "start_date": s, "rebuilt": len(m), "matched_tickers": len(tick),
+                         "trimmed": len(keep)})
+    out = pd.DataFrame([{"start_date": s, "ticker": t, **v} for (s, t), v in flags.items()])
+    for col in ("nifty500_pit", "nifty500_pit_trim", "nifty50_pit", "nifty50_pit_trim"):
+        out[col] = out.get(col, pd.Series(False, index=out.index)).fillna(False).astype(bool)
+    match = c.groupby(c["effective_date"].dt.year)["ticker"].apply(lambda s: s.notna().mean())
+    return out, pd.DataFrame(diag), match
