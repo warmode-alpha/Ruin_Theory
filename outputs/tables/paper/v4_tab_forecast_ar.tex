@@ -1,0 +1,30 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Out-of-sample forecasts with explicit serial dependence (AR-GARCH).}
+\label{tab:forecastar}
+\begin{tabular}{lllrrrrrrrrr}
+\toprule
+n & Horizon & Loss & Realised (\%) & GBM & GBM-m & AR1-G & AR5-G & AUC GBM & AUC AR5 & Timing GBM & Timing AR5 \\
+\midrule
+1 & 1y & 50\% & 12.5 & 0.96 & 1.14 & 1.17 & 1.12 & 0.77 & 0.78 & -0.09 & -0.08 \\
+ &  & 70\% & 3.3 & 0.46 & 0.86 & 0.89 & 0.88 & 0.78 & 0.78 & -0.07 & -0.07 \\
+ & 3y & 50\% & 30.9 & 1.12 & 1.18 & 1.22 & 1.17 & 0.75 & 0.75 & 0.06 & -0.01 \\
+ &  & 70\% & 15.0 & 0.84 & 1.01 & 1.06 & 1.01 & 0.77 & 0.77 & 0.15 & 0.06 \\
+\addlinespace
+3 & 1y & 50\% & 4.6 & 0.82 & 1.64 & 1.35 & 1.39 & 0.79 & 0.78 & -0.02 & -0.03 \\
+ & 3y & 50\% & 17.7 & 1.18 & 1.55 & 1.44 & 1.44 & 0.72 & 0.72 & 0.05 & -0.00 \\
+ &  & 70\% & 4.2 & 0.98 & 1.98 & 1.66 & 1.72 & 0.77 & 0.76 & 0.00 & -0.04 \\
+\addlinespace
+10 & 1y & 50\% & 1.5 & 0.88 & 3.20 & 2.46 & 2.67 & 0.79 & 0.79 & 0.06 & 0.03 \\
+ & 3y & 50\% & 10.8 & 1.14 & 2.01 & 1.77 & 1.83 & 0.73 & 0.72 & -0.05 & -0.10 \\
+ &  & 70\% & 0.8 & 1.86 & 6.78 & 5.48 & 5.92 & 0.86 & 0.79 & -0.14 & -0.15 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Out-of-sample, as in Table~\ref{tab:forecast}, on a lighter grid because every unit needs a maximum-likelihood fit: every second monthly start date from August 2008; 100 random eligible stocks and 100 random equal-weight buy-and-hold portfolios of 3 and of 10 stocks per start date; trailing three years of daily returns only. ARp-G: AR(p)-GARCH(1,1), Gaussian errors, zero unconditional mean, 400 simulated paths from a stationary start; units whose fit failed or was non-stationary are dropped for all columns. GBM, GBM-m: zero-drift closed forms on the same units. Ratio columns: mean forecast / realised probability. AUC: within start date. Timing: correlation over start dates between the average forecast and the realised rate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

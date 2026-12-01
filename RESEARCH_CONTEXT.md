@@ -15,9 +15,15 @@ The independent review of v4.3 (`/mnt/project-files/reviews/review_v4_3.md`, als
   - Added the Nifty 50 comparison: the index itself halved within 10 years for 3.8% of start months, all bought just before 2008.
 - [x] Zenodo-ready release: `CITATION.cff`, `.zenodo.json`, `RELEASE.md`. The author must pick a licence, check what derived data can be public, make the repo public and tag `v4.4.0`. The paper and title page carry a "DOI [to be added on release]" placeholder.
 - [x] Table 7 note explains why its empirical rates differ from Table 2 (400-stock subsample).
-- [ ] AR-GARCH out of sample: `src/ruin/v4/forecast_ar.py`, step `python -m ruin.v4.run forecast_ar` (about 40 min; caches `data/processed/v4_forecast_ar_units.parquet`); table `v4_tab_forecast_ar`.
-- [ ] Abstract and intro: say that the 18–42% shortfall is in-sample, and that out of sample portfolio forecasts are right on average but miss timing.
-- [ ] Rebuild (`paper/latex/build.sh`), refresh `/mnt/project-files/final_v5/`.
+- [x] AR-GARCH out of sample: `src/ruin/v4/forecast_ar.py`, step `python -m ruin.v4.run forecast_ar` (about 10 min on 4 cores; caches `data/processed/v4_forecast_ar_units.parquet`); table `v4_tab_forecast_ar` (Table 11). Single stocks: calibrates 70% losses (0.88). Portfolios: overstates 1-year halving 1.4–2.7×; timing correlation −0.15 to 0.06. It does not solve portfolio timing.
+- [x] Abstract (188 words) and intro now say the 18–42% shortfall is in-sample, and that out of sample portfolio forecasts are close on average only because errors offset and miss timing.
+- [x] Rebuilt (main 33 pp, Internet Appendix 9, retail 5); submission package and `/mnt/project-files/final_v5/` refreshed. Self-ratings in `paper/referee_pass_v4_4.md`: modeller 8.5, retail 8.3.
+
+Next steps:
+- Author: licence + Zenodo DOI (`RELEASE.md`).
+- Author: check the PBFJ guide and submit (`paper/submission/README.md`).
+- Author: post the retail note on SSRN; pitch a short version to Mint, Moneylife or Enterprising Investor.
+- Research: a regime-switching forecaster for portfolio timing.
 
 Earlier v4.3 work: zero-drift comparison and in-sample AR-GARCH (Section 6.3), OOS multipliers (Section 6.6), Internet Appendix, first retail note.
 
@@ -36,6 +42,7 @@ Current title: *Model Risk in First-Passage Loss Probabilities for Concentrated 
 | v2 | Yahoo Finance prices for the 2026 Nifty 500 (survivor sample) | Superseded. Outputs are archived in `outputs/archive_yfinance_v2/`. |
 | v3 | CMIE Prowess, all 3,843 NSE firms 2005-08 to 2026-09, including 660 exits | Was PR #1 (branch `claude/project-thread-ibimri`). A referee review rated it 6/10. |
 | v4 | Same data. Implements every referee fix and is reframed for risk modellers. | Branch `claude/project-thread-cczoc4` (PR #2). Paper is `paper/latex/main.tex` / `main.pdf`. |
+| v4.4 | Out-of-sample AR-GARCH, in-sample/OOS framing in abstract, Zenodo metadata, retail note rewritten (5 pp, plain figures, infographic, Nifty 50 comparison). | Same branch. `paper/referee_pass_v4_4.md`. |
 | v4.3 | Zero-drift and AR-GARCH model comparison, OOS multipliers, Internet Appendix, retail-investor note. | Same branch. `paper/referee_pass_v4_3.md`. |
 | v4.1–4.2 | Adds the out-of-sample forecast test and the browser-collected data (point-in-time index membership, surveillance, T-bills). | Same branch. Self-rated 8/10 for PBFJ (`paper/referee_pass_v4_2.md`). Submission package in `paper/submission/`. |
 

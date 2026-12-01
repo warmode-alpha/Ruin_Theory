@@ -295,3 +295,17 @@ At each monthly start date with three years of history (first: Aug 2008), single
 Units: the 400-stock random subsample and 300 fitted portfolios (n = 3, 5, 10) of the block-length experiment, full-history parameters. Every model is rerun with zero drift: closed-form GBM (BGK correction) with daily volatility or volatility from overlapping 21-day returns; Gaussian GARCH(1,1) with μ = 0; AR(1)-GARCH(1,1) and AR(5)-GARCH(1,1) (`arch`, mean="AR", Gaussian errors, fitted on returns × 100), simulated as r_t = Σ φ_i r_{t-i} + e_t with GARCH errors and a 500-day burn-in; stationary bootstraps (L = 1, 63) of demeaned returns. 1,000 paths per stock, 2,000 per portfolio. Drift-matched references come from the Phase 4 and block-length runs. Output: `outputs/tables/v4/zero_drift_comparison.csv`, `zero_drift_ar_coefs.csv`; table `v4_tab_zerodrift`.
 
 Out-of-sample multipliers (`v4_tab_multipliers`): realised first-passage rate divided by the mean zero-drift closed-form forecast from trailing three-year data (Section "OOS forecast" above), by size class for single stocks and for 3- and 10-stock portfolios; cells with realised rate below 0.3% are omitted.
+
+## v4.4: out-of-sample AR-GARCH (`src/ruin/v4/forecast_ar.py`, step `forecast_ar`)
+
+The design is the same as the OOS forecast test, on a lighter grid:
+- every second monthly start date from August 2008;
+- 100 random eligible stocks and 100 random portfolios of 3 and of 10 stocks per date;
+- each unit's trailing 756 daily returns;
+- AR(1)- and AR(5)-GARCH(1,1), Gaussian, zero unconditional mean, refitted at every date.
+
+Each fit is simulated with 400 paths over 3 years from a stationary start (500-day burn-in). The 1-year outcome is read from the same paths. Fits are dropped if they fail, if α+β ≥ 0.999 or if Σ|φ| ≥ 0.95 (1–4% of units). GBM0 and GBM0_q21 are recomputed on the same units. Evaluation uses `forecast.evaluate`. Output: `outputs/tables/v4/oos_forecast_ar*.csv`, table `v4_tab_forecast_ar`.
+
+Retail note numbers (`python -m ruin.v4.retail`) are written to `outputs/tables/v4/retail_numbers.csv`:
+- Nifty 50 TRI first-passage and end-of-period probabilities at the eligible monthly start dates;
+- exit-rule mean, median, P10 and P90, and the index's spread across start months.

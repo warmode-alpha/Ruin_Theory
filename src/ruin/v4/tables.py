@@ -325,7 +325,7 @@ def tab_forecast_ar(cfg):
     if not f.exists():
         return None
     d = pd.read_csv(f)
-    cols = [("GBM0", "GBM"), ("GBM0_q21", "GBM-m"), ("AR1G", "AR1-GARCH"), ("AR5G", "AR5-GARCH")]
+    cols = [("GBM0", "GBM"), ("GBM0_q21", "GBM-m"), ("AR1G", "AR1-G"), ("AR5G", "AR5-G")]
     rows = {}
     for (n, T, b), g in d.groupby(["n", "T", "barrier_loss"]):
         g = g.set_index("method")
@@ -338,13 +338,13 @@ def tab_forecast_ar(cfg):
         r["AUC AR5"] = R(g.loc["AR5G", "auc_within"])
         r["Timing GBM"] = R(g.loc["GBM0", "timing_corr"])
         r["Timing AR5"] = R(g.loc["AR5G", "timing_corr"])
-        rows[(LOSS[b], f"{int(T)}y", int(n))] = r
+        rows[(int(n), f"{int(T)}y", LOSS[b])] = r
     df = pd.DataFrame(rows).T
-    df.index.names = ["Loss", "Horizon", "n"]
+    df.index.names = ["n", "Horizon", "Loss"]
     note = ("Out-of-sample, as in Table~\\ref{tab:forecast}, on a lighter grid because every unit needs a maximum-likelihood fit: "
             "every second monthly start date from August 2008; 100 random eligible stocks and 100 random equal-weight "
             "buy-and-hold portfolios of 3 and of 10 stocks per start date; trailing three years of daily returns only. "
-            "ARp-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors, zero unconditional mean, 400 simulated paths from a "
+            "ARp-G: AR(p)-GARCH(1,1), Gaussian errors, zero unconditional mean, 400 simulated paths from a "
             "stationary start; units whose fit failed or was non-stationary are dropped for all columns. GBM, GBM-m: "
             "zero-drift closed forms on the same units. Ratio columns: mean forecast / realised probability. AUC: within "
             "start date. Timing: correlation over start dates between the average forecast and the realised rate.")
