@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Zero-drift models and explicit serial dependence: model / empirical P(ruin).}
+\label{tab:zerodrift}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Horizon & n & Empirical (\%) & GBM, sample drift & GBM & GARCH & AR(1)-GARCH & AR(5)-GARCH & Boot L=1 & Boot L=63 & GBM-m \\
+\midrule
+1y & 1 & 15.9 & 0.70 & 0.77 & 0.83 & 0.96 & 0.95 & 0.73 & 0.93 & 0.97 \\
+ & 3 & 7.8 & 0.24 & 0.38 & 0.42 & 0.65 & 0.71 & 0.38 & 0.92 & 0.79 \\
+ & 10 & 5.2 & 0.16 & 0.18 & 0.28 & 0.54 & 0.62 & 0.20 & 0.96 & 0.72 \\
+\addlinespace
+3y & 1 & 38.9 & 0.73 & 0.91 & 0.94 & 1.00 & 0.99 & 0.90 & 0.99 & 0.99 \\
+ & 3 & 25.2 & 0.38 & 0.77 & 0.77 & 0.93 & 0.96 & 0.77 & 1.07 & 1.02 \\
+ & 10 & 18.5 & 0.37 & 0.59 & 0.62 & 0.90 & 0.97 & 0.59 & 1.15 & 1.05 \\
+\addlinespace
+5y & 1 & 49.3 & 0.74 & 0.95 & 0.98 & 1.02 & 1.01 & 0.95 & 1.01 & 1.01 \\
+ & 3 & 33.5 & 0.42 & 0.93 & 0.93 & 1.06 & 1.07 & 0.92 & 1.16 & 1.12 \\
+ & 10 & 23.2 & 0.48 & 0.89 & 0.92 & 1.20 & 1.25 & 0.89 & 1.41 & 1.32 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Model-implied divided by empirical probability of a 50\% loss (1 = unbiased). Every model except the first has zero drift. Same units as Table~\ref{tab:blocklen}: 400 randomly chosen stocks and the 100 fitted portfolios of each size, full-history parameters. AR(p)-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median sum of AR(1) coefficients 0.05 for stocks, 0.10 for three-stock and 0.15 for ten-stock portfolios. Boot: stationary bootstrap of demeaned returns with mean block L days. GBM-m: closed form with volatility from overlapping 21-day returns.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

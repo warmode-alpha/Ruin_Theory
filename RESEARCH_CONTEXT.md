@@ -4,6 +4,19 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
+## Current work in progress (v4.3, Dec 2026) — read this first
+
+Request from the author: fix the 7.5/10 review of v4.2 (https://claude.ai/artifact/3ukL6oeDYnnbUdkZ9fLGiD) and write **two papers**: one for risk modellers (journal version, `paper/latex/main.tex`) and one for retail investors (plain language).
+
+Status (updated at each milestone; commits are pushed after each one):
+- [x] 1. Zero-drift model comparison + explicit dependence models (AR(1)-GARCH, AR(5)-GARCH). Code `src/ruin/v4/zerodrift.py`, step `python -m ruin.v4.run zerodrift`; outputs `outputs/tables/v4/zero_drift_*.csv`, table `v4_tab_zerodrift`.
+  - 1-year shortfall survives zero drift (GBM0 captures 0.18 for 10 stocks, 0.38 for 3 stocks vs 0.16/0.24 drift-matched). At 3–5 years most of the gap is drift (GBM0 0.59 at 3y, 0.89 at 5y for 10 stocks).
+  - AR(1)-GARCH lifts 1y capture to 0.54–0.65, AR(5)-GARCH to 0.62–0.71; zero-drift block bootstrap (L=63) 0.92–0.96; GBM with monthly-return volatility 0.72–0.79. So explicit short-lag AR closes about half the gap; the rest is longer-lag dependence.
+- [x] 2. OOS multipliers table `v4_tab_multipliers` (realised / trailing-3y forecast) replaces the in-sample multipliers.
+- [ ] 3. Restructure modeller paper: add zero-drift subsection, revise abstract/intro/conclusion (robust claim = 1y shortfall), move surveillance, exit rules and extra tables to `paper/latex/internet_appendix.tex`, target ~30 pages, abstract ≤ 200 words.
+- [ ] 4. Retail-investor paper `paper/latex/retail.tex` (~10–12 pages, plain language, reuses existing figures).
+- [ ] 5. Rebuild PDFs (main, manuscript_anon, internet appendix, retail), update `paper/submission/`, referee pass, methods.md.
+
 ## Goal and audience
 
 The paper is about the **probability of ruin for undiversified (concentrated) Indian equity investors**: the probability that wealth *touches* a 50%, 70% or 90% loss within 1, 3, 5 or 10 years. This is a first-passage measure, not a terminal one. It covers single stocks and equal-weight buy-and-hold portfolios of n = 1–30 stocks.
@@ -137,7 +150,7 @@ These numbers are what the paper reports.
 
 **Possible extensions**
 - Leveraged or withdrawing investors (margin-call ruin).
-- An explicit dependence model, for example AR-GARCH or regime-switching, as a forecasting alternative to the block bootstrap.
+- Regime-switching or longer-memory dependence models (AR-GARCH done in v4.3; it closes only about half the gap).
 - Other markets with survivorship-free data.
 
 **Paper tasks**

@@ -320,11 +320,65 @@ def tab_forecast(cfg):
                  "discrimination and timing.", "tab:forecast", note)
 
 
+def tab_multipliers(cfg):
+    b = pd.read_csv(_t(cfg) / "oos_forecast_calibration_by_bucket.csv")
+    a = pd.read_csv(_t(cfg) / "oos_forecast_calibration.csv")
+    a = a[a["sample"] == "all"]
+    rows = {}
+    for T in (1, 3):
+        for bl in (0.5, 0.7, 0.9):
+            for m, lab in (("GBM0", "daily vol."), ("GBM0_q21", "monthly-return vol.")):
+                r = {}
+                for k in ("Large", "Mid", "Small", "Micro"):
+                    x = b[(b["T"] == T) & (b["barrier_loss"] == bl) & (b["bucket"] == k) & (b["method"] == m)]
+                    r[k] = R(1 / x["ratio"].iloc[0], 1) if len(x) and x["p_realised"].iloc[0] >= 0.003 else "--"
+                for n, lab_n in ((1, "All stocks"), (3, "3 stocks"), (10, "10 stocks")):
+                    x = a[(a["T"] == T) & (a["barrier_loss"] == bl) & (a["n"] == n) & (a["method"] == m)]
+                    r[lab_n] = R(1 / x["ratio"].iloc[0], 1) if len(x) and x["p_realised"].iloc[0] >= 0.003 else "--"
+                rows[(f"{T}y", LOSS[bl], lab)] = r
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Horizon", "Loss", "Zero-drift GBM with"]
+    note = ("Out-of-sample multiplier = realised probability of ruin divided by the mean forecast, so a forecast "
+            "multiplied by it is calibrated in the large. Forecasts use only the trailing three years of daily returns at "
+            "each monthly start date from August 2008 (Table~\\ref{tab:forecast}). Single stocks by point-in-time size "
+            "class; portfolios are random equal-weight buy-and-hold portfolios of all eligible stocks. -- : realised "
+            "probability below 0.3\\%. Portfolio multipliers average over very different regimes and should not be "
+            "applied without stress scenarios (Section~\\ref{sec:oos}).")
+    return write(df, cfg, "v4_tab_multipliers", "Out-of-sample calibration multipliers for horizon-scaled first-passage "
+                 "probabilities.", "tab:multipliers", note)
+
+
+def tab_zerodrift(cfg):
+    d = pd.read_csv(_t(cfg) / "zero_drift_comparison.csv")
+    phi = pd.read_csv(_t(cfg) / "zero_drift_ar_coefs.csv").set_index("n")
+    d = d[d["barrier_loss"] == 0.5]
+    cols = [("gbm_drift", "GBM, sample drift"), ("gbm0", "GBM"), ("garch0", "GARCH"), ("argarch0", "AR(1)-GARCH"),
+            ("ar5garch0", "AR(5)-GARCH"), ("boot1_0", "Boot L=1"), ("boot63_0", "Boot L=63"), ("gbm0_q21", "GBM-m")]
+    rows = {}
+    for (T, n), g in d.groupby(["T", "n"]):
+        if T not in (1, 3, 5) or n not in (1, 3, 10):
+            continue
+        g = g.set_index("model")
+        r = {"Empirical (%)": P(g["p_emp"].iloc[0])}
+        r.update({lab: R(g.loc[m, "ratio"]) for m, lab in cols})
+        rows[(f"{int(T)}y", int(n))] = r
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Horizon", "n"]
+    note = ("Model-implied divided by empirical probability of a 50\\% loss (1 = unbiased). Every model except the first has "
+            "zero drift. Same units as Table~\\ref{tab:blocklen}: 400 randomly chosen stocks and the 100 fitted portfolios of "
+            "each size, full-history parameters. AR(p)-GARCH: AR(p) mean with GARCH(1,1) Gaussian errors; median sum of "
+            f"AR(1) coefficients {phi.loc[1, 'argarch0_phi_sum']:.2f} for stocks, {phi.loc[3, 'argarch0_phi_sum']:.2f} for "
+            f"three-stock and {phi.loc[10, 'argarch0_phi_sum']:.2f} for ten-stock portfolios. Boot: stationary bootstrap of "
+            "demeaned returns with mean block L days. GBM-m: closed form with volatility from overlapping 21-day returns.")
+    return write(df, cfg, "v4_tab_zerodrift", "Zero-drift models and explicit serial dependence: model / empirical P(ruin).",
+                 "tab:zerodrift", note)
+
+
 def make_all():
     cfg = load_config()
     out = []
     for f in [tab_sector, tab_headline, tab_size, tab_survivor, tab_bucket_models, tab_blocklen, tab_vr, tab_rank, tab_predict,
-              tab_exits, tab_robust, tab_forecast, tab_surveillance]:
+              tab_exits, tab_robust, tab_forecast, tab_surveillance, tab_multipliers, tab_zerodrift]:
         try:
             out.append(f(cfg))
         except FileNotFoundError as e:

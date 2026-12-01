@@ -574,10 +574,61 @@ def step_exits_cash():
     print(cmp.round(4).to_string())
 
 
+def step_zerodrift():
+    """Zero-drift model comparison incl. AR(1)/AR(5)-GARCH (zerodrift.py), same units as the block-length step."""
+    from . import zerodrift as ZD
+    from ..model_pipeline import log_returns
+    cfg, proc, tdir = _ctx()
+    uf = proc / "v4_zerodrift_units.parquet"
+    params = pd.read_parquet(proc / "model_params.parquet")
+    keys = params.loc[params["n"] == 1, "key"].to_numpy()
+    rng = np.random.default_rng(cfg.seed)
+    sub = set(rng.choice(keys, size=min(400, len(keys)), replace=False))
+    if uf.exists():
+        res = pd.read_parquet(uf)
+        extra = pd.read_parquet(proc / "v4_zerodrift_extra.parquet")
+    else:
+        R = log_returns(cfg)
+        res, extra = ZD.run(cfg, R, params, sub)
+        res.to_parquet(uf, index=False)
+        extra.to_parquet(proc / "v4_zerodrift_extra.parquet", index=False)
+    # drift-matched references on the same units
+    mu = pd.read_parquet(proc / "model_pruin_units.parquet")
+    mu = mu[mu["model"].isin(["gbm_cf_disc", "garch_mc"])][["n", "key", "model", "barrier_loss", "T", "p"]]
+    mu = mu[(mu["n"] > 1) | mu["key"].isin(sub)]
+    bl = pd.read_parquet(proc / "v4_blocklen_units.parquet")
+    bl = bl[bl["L"].isin([1, 63])].assign(model=lambda d: "boot" + d["L"].astype(str) + "_drift")[mu.columns]
+    allm = pd.concat([res, mu.replace({"gbm_cf_disc": "gbm_drift", "garch_mc": "garch_drift"}), bl], ignore_index=True)
+    paths = pd.read_parquet(proc / "empirical_stock_paths.parquet")
+    p = paths[paths["ticker"].isin(sub)]
+    emp = pd.read_csv(PROJECT_ROOT / cfg.outputs["tables_dir"] / "empirical_pruin.csv").set_index(["barrier_loss", "T", "n"])
+    rows = []
+    for (m, b, T), g in allm[allm["n"] == 1].groupby(["model", "barrier_loss", "T"]):
+        x = p[p["T"] == T][["start_date", "ticker", f"hit_{b:.2f}"]].merge(g.rename(columns={"key": "ticker"})[["ticker", "p"]], on="ticker")
+        per = x.groupby("start_date").agg(pm=("p", "mean"), pe=(f"hit_{b:.2f}", "mean"))
+        rows.append({"n": 1, "model": m, "barrier_loss": b, "T": T, "p_model": per["pm"].mean(), "p_emp": per["pe"].mean()})
+    for (m, b, T, n), g in allm[allm["n"] > 1].groupby(["model", "barrier_loss", "T", "n"]):
+        rows.append({"n": n, "model": m, "barrier_loss": b, "T": T, "p_model": g["p"].mean(), "p_emp": emp.loc[(b, T, n), "p_ruin"]})
+    agg = pd.DataFrame(rows)
+    agg["ratio"] = agg["p_model"] / agg["p_emp"].where(agg["p_emp"] >= 0.005)
+    agg.to_csv(tdir / "zero_drift_comparison.csv", index=False)
+    phi = extra.groupby("n")[["argarch0_phi_sum", "ar5garch0_phi_sum", "vr21"]].median()
+    phi.to_csv(tdir / "zero_drift_ar_coefs.csv")
+    order = ["gbm_drift", "gbm0", "garch_drift", "garch0", "argarch0", "ar5garch0", "boot1_drift", "boot1_0",
+             "boot63_drift", "boot63_0", "gbm0_q21"]
+    grid = agg[agg["barrier_loss"] == 0.5].pivot_table(index=["T", "n"], columns="model", values="ratio")[order]
+    V4Log(cfg).section("v4 zero-drift model comparison and AR-GARCH: model / empirical P(ruin), 50% barrier",
+                       text="Same units as the block-length step (400 stocks; the 300 fitted portfolios). _drift = drift "
+                            "matched to the unit's sample mean (Phase 4 / block-length runs); 0 = zero drift. Medians of the "
+                            "AR coefficient sum and VR(21) by n:\n\n" + phi.to_markdown(floatfmt=".3f"),
+                       table=grid, floatfmt=".3f")
+    print(phi.round(3).to_string()); print(grid.round(3).to_string())
+
+
 STEPS = {"panel": step_panel, "ci": step_ci, "vw": step_vw, "variants": step_variants, "defs": step_defs,
          "exits": step_exits, "vr": step_vr, "beta": step_beta, "blocklen": step_blocklen,
          "predict": step_predict, "sector": step_sector,
-         "buckets": step_buckets, "forecast": step_forecast, "indexpit": step_indexpit, "surv": step_surv, "exits_cash": step_exits_cash}
+         "buckets": step_buckets, "forecast": step_forecast, "indexpit": step_indexpit, "surv": step_surv, "exits_cash": step_exits_cash, "zerodrift": step_zerodrift}
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
