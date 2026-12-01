@@ -269,3 +269,43 @@ These are working pointers only. Under the research-paper-orchestra workflow eac
   - At 5 years: trailing −30% 1.63× vs hold 1.48×; the other rules are below holding†.
   - P(90% loss) is 0.00% (to four decimals) under every rule†.
 - **Equal-weight sample index:** in v3 it includes failed firms but also illiquid stocks that cannot be rebalanced daily, so it is not investable and is not used for conclusions.
+
+## v4 additions (referee response)
+
+- **Inference.** Circular moving-block bootstrap of the start-month series p_s (block min(12T, n/2), 4,000 reps, percentile). Effective-N t-interval with n_eff = (n + 12T − 1)/(12T). Start-year cohort range, ex-2007/08, 2010+ and leave-one-year-out (`ruin.v4.inference`).
+- **Size classes.** Point-in-time NSE market-cap rank among all NSE firms: Large 1–100, Mid 101–250, Small 251–500, Micro 501+ (SEBI 2017). Penny stocks have an unadjusted close below Rs 10. SME stocks are detected when the gcd of the last 63 daily traded quantities is ≥ 100 (`ruin.v4.panel`).
+- **Survivorship decomposition** on one database: survivors only, point-in-time top 500, and the 2026 Nifty 500 list (`ruin.v4.variants`).
+- **Real ruin** uses CPI-deflated wealth. **Relative ruin** uses wealth divided by Nifty 50 TRI growth.
+- **Mechanism.** Lo–MacKinlay VR with robust z* on investable and non-investable series. A stationary bootstrap of each unit's own returns with L ∈ {1, 5, 21, 63, 126, 252}. Model/empirical ratios by size class (GBM, GARCH, L = 1, L = 63) (`ruin.v4.mechanism`).
+- **Portfolio model fits** require ≥ 756 common observed days (`models.portfolio_min_common_days`).
+- **Betas:** daily OLS, Dimson (−1, 0, +1) and weekly (Wednesday). A real-time ridge logit is fitted out of sample (`ruin.v4.predict`).
+- **Exit rules.** Trigger at the close, fill at the next open not locked at the lower circuit (high = low and close < previous close). 0.2% per trade; proceeds go to the Nifty 50 TRI or to cash at the 3-month interbank rate (FRED INDIR3TIB01STM; the 2011–26 mean is used before Nov 2011). Optional STCG/LTCG tax. Mean, quantiles and CRRA certainty equivalents (γ = 2, 5; W floored at 0.01) are compared against holding and against buying the index at the start (`ruin.v4.exits`).
+- **Corporate actions.** Before the zero-ex-day-return rule, NSE cumulative adjustment factors within ±3 days are applied when they reconcile the move.
+
+## v4.1: out-of-sample forecast test (`src/ruin/v4/forecast.py`, step `forecast`)
+At each monthly start date with three years of history (first: Aug 2008), single stocks (eligible, full horizon, ≥ 504 trailing returns) and 200 random 3- and 10-stock equal-weight buy-and-hold portfolios are forecast from trailing 756-day log returns only. Forecasters (all zero drift except GBM): closed-form GBM with BGK daily-monitoring correction using daily volatility, or volatility from overlapping 21/63-day returns (σ_q² = Var(q-day return)/q); i.i.d. and 63-day stationary bootstraps of the demeaned trailing returns (500 paths); and the closed forms on all history up to s. Evaluation: mean forecast / realised rate (start dates weighted equally), Brier score, within-date AUC, and correlation over start dates between average forecast and realised rate.
+
+## v4.2: browser-collected public data (`src/ruin/data/external.py`)
+- **Cash:** monthly mean RBI 91-day T-bill cut-off yield before Nov 2011 (FRED interbank after); step `exits_cash` reruns the cash-reinvestment exit variant.
+- **Index membership:** start from the Dec-2026 Nifty 50/500 lists and undo every published change with effective date after s (demerger placeholders excluded). Changes are matched to Prowess tickers by ISIN, current symbol, historical symbol (symbol–ISIN pairs from surveillance circulars), then normalised company name (industry suffix cut, legal words dropped, spaced initials collapsed, difflib ratio ≥ 0.92). Step `indexpit`.
+- **Surveillance:** ENTRY/EXIT events per (stock, measure) become spells; a stock is flagged at s if a spell covers s, and `any_12m` if one overlaps the prior 365 days. Analysis from 2014 starts (step `surv`): P(ruin) by flag, flagged-minus-unflagged within trailing-SD quintiles, and the real-time logit with and without flags.
+
+## v4.3: zero-drift comparison and explicit dependence models (`src/ruin/v4/zerodrift.py`, step `zerodrift`)
+
+Units: the 400-stock random subsample and 300 fitted portfolios (n = 3, 5, 10) of the block-length experiment, full-history parameters. Every model is rerun with zero drift: closed-form GBM (BGK correction) with daily volatility or volatility from overlapping 21-day returns; Gaussian GARCH(1,1) with μ = 0; AR(1)-GARCH(1,1) and AR(5)-GARCH(1,1) (`arch`, mean="AR", Gaussian errors, fitted on returns × 100), simulated as r_t = Σ φ_i r_{t-i} + e_t with GARCH errors and a 500-day burn-in; stationary bootstraps (L = 1, 63) of demeaned returns. 1,000 paths per stock, 2,000 per portfolio. Drift-matched references come from the Phase 4 and block-length runs. Output: `outputs/tables/v4/zero_drift_comparison.csv`, `zero_drift_ar_coefs.csv`; table `v4_tab_zerodrift`.
+
+Out-of-sample multipliers (`v4_tab_multipliers`): realised first-passage rate divided by the mean zero-drift closed-form forecast from trailing three-year data (Section "OOS forecast" above), by size class for single stocks and for 3- and 10-stock portfolios; cells with realised rate below 0.3% are omitted.
+
+## v4.4: out-of-sample AR-GARCH (`src/ruin/v4/forecast_ar.py`, step `forecast_ar`)
+
+The design is the same as the OOS forecast test, on a lighter grid:
+- every second monthly start date from August 2008;
+- 100 random eligible stocks and 100 random portfolios of 3 and of 10 stocks per date;
+- each unit's trailing 756 daily returns;
+- AR(1)- and AR(5)-GARCH(1,1), Gaussian, zero unconditional mean, refitted at every date.
+
+Each fit is simulated with 400 paths over 3 years from a stationary start (500-day burn-in). The 1-year outcome is read from the same paths. Fits are dropped if they fail, if α+β ≥ 0.999 or if Σ|φ| ≥ 0.95 (1–4% of units). GBM0 and GBM0_q21 are recomputed on the same units. Evaluation uses `forecast.evaluate`. Output: `outputs/tables/v4/oos_forecast_ar*.csv`, table `v4_tab_forecast_ar`.
+
+Retail note numbers (`python -m ruin.v4.retail`) are written to `outputs/tables/v4/retail_numbers.csv`:
+- Nifty 50 TRI first-passage and end-of-period probabilities at the eligible monthly start dates;
+- exit-rule mean, median, P10 and P90, and the index's spread across start months.

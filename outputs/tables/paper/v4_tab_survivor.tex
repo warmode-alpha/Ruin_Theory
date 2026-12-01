@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Decomposing survivorship bias within the Prowess sample: P(ruin) (\%).}
+\label{tab:survivor}
+\begin{tabular}{lllrrrrrrr}
+\toprule
+Loss & Horizon & n & PIT universe & Survivors & PIT top 500 & PIT Nifty 500 & 2026 Nifty 500 & PIT Nifty 50 & 2026 Nifty 50 \\
+\midrule
+50\% & 1y & 1 & 15.9 & 14.2 & 12.2 & 12.2 & 8.8 & 6.7 & 4.4 \\
+ &  & 10 & 5.2 & 4.7 & 4.4 & 4.1 & 2.9 & 2.1 & 1.2 \\
+ & 5y & 1 & 48.1 & 44.5 & 41.8 & 41.3 & 31.3 & 27.7 & 15.6 \\
+ &  & 10 & 23.2 & 20.3 & 14.7 & 14.5 & 7.4 & 3.5 & 2.0 \\
+ & 10y & 1 & 57.0 & 51.7 & 52.2 & 50.2 & 37.5 & 36.9 & 18.4 \\
+ &  & 10 & 22.7 & 18.9 & 17.9 & 15.7 & 8.5 & 4.7 & 3.0 \\
+\addlinespace
+70\% & 1y & 1 & 5.4 & 4.0 & 3.9 & 3.7 & 2.1 & 1.6 & 0.9 \\
+ &  & 10 & 0.7 & 0.5 & 0.5 & 0.3 & 0.1 & 0.0 & 0.0 \\
+ & 5y & 1 & 28.9 & 24.3 & 23.2 & 22.4 & 13.3 & 10.3 & 3.5 \\
+ &  & 10 & 2.4 & 1.7 & 1.2 & 0.7 & 0.2 & 0.0 & 0.0 \\
+ & 10y & 1 & 41.2 & 34.0 & 36.4 & 33.2 & 20.0 & 18.6 & 5.5 \\
+ &  & 10 & 2.8 & 1.8 & 1.9 & 1.1 & 0.3 & 0.0 & 0.0 \\
+\addlinespace
+90\% & 1y & 1 & 0.6 & 0.3 & 0.5 & 0.4 & 0.1 & 0.2 & 0.0 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & 5y & 1 & 9.3 & 5.2 & 6.7 & 6.2 & 1.2 & 2.6 & 0.0 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & 10y & 1 & 21.0 & 12.6 & 17.8 & 15.1 & 3.6 & 7.3 & 0.0 \\
+ &  & 10 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Same prices, estimator and seeds in every column; only the population of eligible stocks differs. Survivors: stocks that later exit are removed. PIT top 500: top 500 by market cap at the start date. PIT Nifty 500 / Nifty 50: members of the index at the start date, rebuilt backwards from the December 2026 lists by undoing every change published in NSE Indices press releases since 2005. 2026 Nifty 500 / Nifty 50: members of today's lists, the hindsight sample a study built from current constituents would use. Average eligible stocks per start date: PIT universe 734, Survivors 657, PIT top 500 426, PIT Nifty 500 418, 2026 Nifty 500 294, PIT Nifty 50 50, 2026 Nifty 50 44. Portfolio (n = 10) rows use 1,000 draws per start date with common seeds, so the first column can differ by 0.1 point from Table~\ref{tab:headline} (2,000 draws).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

@@ -37,6 +37,12 @@ pytest                    # 51 unit tests
 5. Model vs empirical comparison; risk-measure rank correlations; diagnostics ✅
 6. Paper outputs: figures, tables, `paper/methods.md` ✅
 
+7. v4 referee response (risk-modeller framing): `src/ruin/v4/` ✅
+   `python -m ruin.v4.run panel ci vw variants defs exits vr beta blocklen predict sector buckets`,
+   then `python -m ruin.v4.tables` and `python -m ruin.v4.figures`. Requires the Prowess pipeline
+   (`ruin download/clean/empirical/models`, `ruin.robustness`, `ruin compare`, `ruin.mitigation_pipeline`).
+   Change list: `paper/v4_referee_changes.md`; numbers: `paper/experimental_log_v4.md`; paper: `paper/latex/main.tex`.
+
 Key documents: `paper/methods.md` (every assumption), `paper/experimental_log.md` (every number),
 `data/reference/corporate_actions_manual.csv` (every manual correction with source).
 

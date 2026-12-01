@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.12}
+\setlist{itemsep=1pt,topsep=3pt}
+\graphicspath{{../../outputs/figures/}}
+\definecolor{boxbg}{RGB}{240,244,248}
+\newcommand{\keybox}[1]{\par\smallskip\noindent\colorbox{boxbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\smallskip #1\smallskip}}\par\smallskip}
+
+\title{How Often Does a Stock Investment Lose Half Its Value?\\[4pt]
+\large Twenty years of evidence on every NSE-listed company, for individual investors}
+\author{Arihant Bengani\thanks{Masters Union. A plain-language summary of the research paper \emph{Model Risk in First-Passage Loss Probabilities for Concentrated Equity Portfolios: Survivorship-Free Evidence from India}, which gives the methods and the statistical uncertainty behind every number. Price data: CMIE Prowess (licensed). A one-page summary graphic accompanies this note. For education only; not investment advice.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\keybox{\textbf{The short version}
+\begin{itemize}
+\item Hold a single Indian stock for ten years and the chance that it falls to \textbf{half} of what you paid at some point is \textbf{57\%}. The chance that it falls to \textbf{a tenth} is \textbf{21\%}. For a Nifty~50 index fund, the chance of halving was \textbf{4\%}.
+\item Small companies are much riskier: 75\% of them halved within ten years, against 38\% of the largest 100.
+\item Charts of today's big companies hide the losers. Stocks in the Nifty~50 at the time of purchase later fell to a tenth 7\% of the time; today's members, never.
+\item Ten stocks instead of one cut the ten-year chance of halving to 23\% and practically remove the chance of a wipe-out.
+\item Stop-losses stopped wipe-outs but, in a typical case, did not beat buying an index fund at the start.
+\end{itemize}}
+
+\section{What we measured}
+
+Most investors judge a stock by where it ends up. But what decides whether you lose money is often what happens \emph{along the way}: if your holding halves, you may panic and sell, need the money, or face a margin call if you borrowed against it. So we ask: \emph{what is the chance that an investment, at some point within one, three, five or ten years, falls to half (or to a tenth) of what you paid?}
+
+We use daily prices from CMIE Prowess for \textbf{all 3,843 companies} that traded on the NSE between August 2005 and September 2026, including the \textbf{660 that stopped trading} because they failed, were delisted or were taken over. Free data sources usually keep only companies that still exist, which hides the worst outcomes. We imagine an investor who, at the start of any month since 2006, buys a reasonably liquid stock (or several, in equal amounts), reinvests dividends and simply holds. We count how often each loss was reached. Very illiquid stocks are left out, so for them the risk is probably higher.
+
+\section{The odds}
+
+\begin{table}[!htbp]
+\centering
+\caption{Chance (\%) that an investment falls to half, or to a tenth, of its cost at some point.}
+\label{tab:odds}
+\begin{tabular}{lrrr@{\hskip 18pt}rr@{\hskip 18pt}r}
+\toprule
+ & \multicolumn{3}{c}{Any single stock} & \multicolumn{2}{c}{Single stock, 10 years} & Nifty~50 \\
+Falls to & 1 year & 3 years & 10 years & Largest 100 & Ranked beyond 500 & fund, 10 years \\
+\midrule
+Half & 15.9 & 37.9 & 57.0 & 38.3 & 75.0 & 3.8 \\
+A tenth & 0.6 & 4.7 & 21.0 & 8.0 & 33.8 & 0.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Average over liquid NSE stocks bought at monthly dates, 2006--2026, with failed companies included. Company size is the rank by market value at the time of purchase. The index fund is the Nifty~50 with dividends reinvested.
+\end{table}
+
+Over ten years, \textbf{more than half} of single-stock investments fell to half their value at some point, and \textbf{about one in five} fell to a tenth (Table~\ref{tab:odds}). These are not a few famous disasters: the ten-year falls to a tenth came from 475 different companies, and only about one in twenty of those investments ended the decade above its purchase price. The odds depend on when you bought: buyers just before 2008 fared much worse, and the ten-year chance of halving ranges from 41\% to 78\% by year of purchase.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{retail_size.pdf}
+\caption{Chance that a single stock fell to half, or to a tenth, at some point within ten years, by company size.}
+\label{fig:size}
+\end{figure}
+
+Company size matters a great deal (Figure~\ref{fig:size}). Even one of the 100 largest companies halved within ten years more than a third of the time. A company ranked beyond 500 halved three times in four and fell to a tenth one time in three. ``Small-cap'' is not just a label for higher returns: it means a much higher chance of a deep, lasting loss.
+
+\keybox{\textbf{Today's winners hide the losers.} Many charts and studies use the past prices of companies that are famous \emph{today}. Using the same data and method, the ten-year chance of falling to a tenth is 21.0\% for all stocks, 12.6\% if we keep only companies that still exist, and 3.6\% for today's Nifty~500 members. Among stocks that were in the Nifty~50 \emph{when bought}, 7.3\% later fell to a tenth; among today's Nifty~50 members, none did. Companies that collapsed were removed from the index along the way, and nobody knows which of today's names will be next.}
+
+\section{How many stocks are enough?}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{retail_nstocks.pdf}
+\caption{Chance that a portfolio of randomly chosen stocks (equal amounts, held ten years) fell to half, to 30\% or to a tenth of its cost at some point. Dashed line: a Nifty~50 index fund.}
+\label{fig:nstocks}
+\end{figure}
+
+Spreading money across stocks helps most against wipe-outs (Figure~\ref{fig:nstocks}). Going from one stock to five cuts the ten-year chance of falling to a tenth from 21\% to 0.3\%; with ten stocks it essentially disappears. Against halving, it helps less: twenty random stocks still halved 18\% of the time, mostly because the whole market fell in 2008 and small companies fell together in 2017--2019. The Nifty~50 index fund halved within ten years only 3.8\% of the time, and only when bought in the months just before the 2008 crash.
+
+Size matters here too. Ten of the largest stocks halved within ten years 7.7\% of the time; ten of the smallest, 50.4\%, about as often as a single large company. \textbf{Ten small stocks are not diversified in the way ten large ones are}, because small stocks tend to fall together and keep falling for weeks or months.
+
+\keybox{\textbf{Falling is not the same as ending down.} Over ten years, 26.3\% of single stocks \emph{ended} below half their cost, but 57.0\% \emph{fell} below half along the way. For ten-stock portfolios the figures are 0.2\% and 22.6\%. Recoveries helped only investors who held on, did not need the money and had not borrowed against it.}
+
+\section{Warning signs before you buy}
+
+\textbf{Price swings.} Stocks whose prices swung the most over the previous year were far more likely to halve later. Sorting stocks at purchase into five groups by past swings, the ten-year chance of halving was 32.8\% in the calmest group and 80.1\% in the wildest. Most brokerage apps show this as volatility.
+
+\textbf{NSE surveillance lists.} NSE publicly flags stocks whose price, trading or finances look abnormal (the ASM and GSM lists and the trade-for-trade segment). Since 2014, flagged stocks halved within a year 29.7\% of the time, against 11.0\% for others. Even compared with equally volatile stocks, a flag added about 8 percentage points.
+
+\textbf{Beta is not a safety signal.} Beta measures how much a stock moves with the market. Most collapses are about the company, not the market, and volatility ranked later losses more than twice as well as even the best-measured beta.
+
+\textbf{Treat risk estimates as averages, not forecasts.} Many tools estimate risk from daily price moves. In our tests, such estimates were roughly right \emph{on average} for portfolios over 2008--2026, but wrong in timing: they were highest just after crashes, when the worst was over, and lowest just before the next fall. For a single stock they understated the chance of a 70\% fall within a year by about half; measuring price swings over months rather than days roughly corrected this.
+
+\section{Do stop-losses help?}
+
+A stop-loss sells after a set fall (say 30\%) from the purchase price; a trailing stop sells after a set fall from the highest price since purchase. We tested both realistically: selling at the next day's opening price, unable to sell on days a stock is stuck at its lower price limit, with costs, and with the money moved into a Nifty~50 index fund (Figure~\ref{fig:exits}, Table~\ref{tab:exits}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{retail_exits.pdf}
+\caption{Value after ten years of each rupee invested in a single stock. For the index fund, the bar shows how the outcome varied with the month of purchase.}
+\label{fig:exits}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Value after ten years of each rupee invested (single stocks).}
+\label{tab:exits}
+\begin{tabular}{lrrrr}
+\toprule
+Strategy & Average & Typical & Bad case & Good case \\
+ & (mean) & (median) & (worst 10\%) & (best 10\%) \\
+\midrule
+Hold the stock & 4.06 & 2.11 & 0.08 & 9.46 \\
+Sell after a 30\% fall from the purchase price & 3.61 & 2.22 & 1.53 & 6.48 \\
+Sell after a 30\% fall from the highest price & 3.44 & 2.88 & 2.21 & 5.11 \\
+Buy a Nifty~50 index fund at the start & 3.22 & 3.22 & 2.42 & 4.03 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize For the stock strategies, the bad and good cases are across stocks bought in the same month, averaged over months. For the index fund, every stock bought in a month shares one index outcome, so its bad and good cases are across months of purchase (lowest month: 1.86).
+\end{table}
+
+Holding a single stock had the \textbf{highest average} (4.06), because a few stocks multiplied many times. But it had the \textbf{lowest typical result} and by far the worst bad case: one investment in ten was worth less than a tenth of its cost. Stop-losses removed those wipe-outs and raised the typical result. But in a typical case none beat simply buying the index fund at the start, which was never below 1.86 for any month of purchase. The trailing stop sold in 98\% of cases, usually turning the stock into an index fund after a 30\% loss; if you are willing to end up in the index, starting there is better. Stop-losses make most sense for someone who \emph{cannot} diversify at the start, such as an employee with company shares.
+
+\section{A checklist}
+
+\begin{enumerate}
+\item \textbf{Ask whether you could live with a holding at half its value.} For a single stock over ten years, that happened more often than not.
+\item \textbf{Start from an index fund}; pick stocks only with money you can afford to see halve.
+\item \textbf{If you pick stocks, hold at least five to ten}, and more if they are small companies.
+\item \textbf{Check price swings and NSE's surveillance lists before buying}; ignore beta as a safety signal.
+\item \textbf{Be sceptical of charts of today's winners}, and of risk estimates that look reassuring just after a rally.
+\item \textbf{Never borrow against a single stock} unless you could survive it halving.
+\end{enumerate}
+
+\paragraph{Limits.} These are historical frequencies for 2006--2026, a period with one global crisis and one long small-cap slump; the future may differ. Ten-year results rest on about two non-overlapping decades, so they are less certain than one-year results. We assume equal amounts bought together and held, with prices checked at each day's close. Nothing here is a recommendation to buy or sell any security.
+
+\end{document}

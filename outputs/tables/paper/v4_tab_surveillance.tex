@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Exchange surveillance status at purchase and subsequent ruin.}
+\label{tab:surveillance}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Horizon & Loss & Flagged & Not & Diff (SE) & Within-SD diff (SE) & Flagged 12m & Not 12m & AUC & AUC+flags \\
+\midrule
+1y & 50\% & 29.7 & 11.0 & 18.3 (4.8) & 7.7 (4.2) & 21.7 & 9.7 & 0.73 & 0.73 \\
+ & 70\% & 11.3 & 2.7 & 8.5 (3.1) & 4.5 (1.9) & 7.3 & 2.3 & 0.79 & 0.79 \\
+ & 90\% & 2.1 & 0.4 & 1.6 (0.8) & 1.5 (0.9) & 1.0 & 0.4 & 0.76 & 0.72 \\
+\addlinespace
+3y & 50\% & 56.0 & 28.8 & 26.4 (6.5) & 10.7 (5.3) & 45.9 & 26.9 & 0.66 & 0.67 \\
+ & 70\% & 36.9 & 13.6 & 22.9 (7.6) & 11.9 (4.5) & 26.0 & 12.7 & 0.72 & 0.71 \\
+ & 90\% & 12.6 & 3.8 & 8.9 (4.1) & 5.5 (2.7) & 8.7 & 3.5 & 0.83 & 0.83 \\
+\addlinespace
+5y & 50\% & 70.0 & 42.5 & 27.8 (4.4) & 10.0 (3.9) & 61.0 & 40.9 &  &  \\
+ & 70\% & 53.3 & 23.9 & 30.1 (5.7) & 14.8 (3.0) & 44.1 & 22.8 &  &  \\
+ & 90\% & 23.4 & 7.9 & 16.1 (4.7) & 10.1 (2.5) & 17.1 & 7.5 &  &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Single stocks bought at monthly start dates from January 2014. Flags from NSE surveillance circulars (long- and short-term Additional Surveillance Measure, Graded Surveillance Measure, trade-for-trade segment), rebuilt from 48,000 entry and exit records. Flagged: under any measure on the purchase date (5.4\% of eligible stocks); 12m: under any measure at some time in the year before purchase (22.9\%). Probabilities in \% averaged over start dates; SE: Newey--West, lag 12T. Within-SD diff: flagged minus unflagged within quintiles of trailing volatility at the same start date. AUC: real-time penalised logit of Table~\ref{tab:predict} re-estimated on starts from 2014, without and with the four flags.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

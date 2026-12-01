@@ -1,0 +1,39 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Out-of-sample forecasts of ruin from trailing data: calibration, discrimination and timing.}
+\label{tab:forecast}
+\begin{tabular}{lllrrrrrrrrr}
+\toprule
+Loss & Horizon & n & Realised (\%) & GBM & Boot L=1 & GBM-m & Boot L=63 & GBM-m all & AUC GBM & AUC GBM-m & Timing corr. \\
+\midrule
+50\% & 1y & 1 & 12.7 & 0.96 & 0.93 & 1.14 & 1.11 & 1.35 & 0.74 & 0.76 & -0.11 \\
+\addlinespace
+70\% & 1y & 1 & 3.3 & 0.47 & 0.45 & 0.89 & 0.95 & 0.99 & 0.74 & 0.78 & -0.14 \\
+\addlinespace
+90\% & 1y & 1 & 0.4 & 0.03 & 0.03 & 0.23 & 0.39 & 0.18 & 0.61 & 0.66 & -0.26 \\
+\addlinespace
+50\% & 3y & 1 & 31.6 & 1.10 & 1.09 & 1.16 & 1.14 & 1.30 & 0.74 & 0.75 & -0.04 \\
+\addlinespace
+70\% & 3y & 1 & 15.3 & 0.84 & 0.82 & 1.01 & 0.99 & 1.17 & 0.75 & 0.78 & 0.05 \\
+\addlinespace
+90\% & 3y & 1 & 4.3 & 0.24 & 0.23 & 0.52 & 0.57 & 0.55 & 0.70 & 0.73 & -0.01 \\
+\addlinespace
+50\% & 1y & 3 & 4.3 & 0.88 & 0.88 & 1.76 & 1.90 & 2.60 & 0.75 & 0.76 & -0.05 \\
+ & 3y & 3 & 17.4 & 1.19 & 1.18 & 1.58 & 1.58 & 1.98 & 0.72 & 0.73 & -0.11 \\
+\addlinespace
+70\% & 3y & 3 & 4.2 & 0.97 & 0.96 & 1.97 & 2.09 & 2.72 & 0.78 & 0.78 & -0.09 \\
+\addlinespace
+50\% & 1y & 10 & 1.4 & 0.97 & 1.01 & 3.46 & 4.19 & 5.03 & 0.77 & 0.76 & -0.02 \\
+ & 3y & 10 & 10.3 & 1.20 & 1.19 & 2.11 & 2.18 & 2.79 & 0.74 & 0.76 & -0.25 \\
+\addlinespace
+70\% & 3y & 10 & 0.7 & 2.25 & 2.30 & 8.06 & 9.41 & 10.86 & 0.77 & 0.79 & -0.18 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Out-of-sample: at each monthly start date from August 2008 every forecast uses only the unit's trailing three years of daily returns (GBM-m all: all history up to the start date). Units: eligible stocks with at least 504 trailing returns (n = 1) and 200 random equal-weight buy-and-hold portfolios per start date (n = 3, 10). All forecasters have zero drift. GBM: closed form with daily volatility. GBM-m: the same closed form with volatility measured from overlapping 21-day returns. Boot: stationary bootstrap of the demeaned trailing returns with mean block L days, 500 paths per unit. Ratio columns: mean forecast divided by realised probability (start dates weighted equally; 1 = calibrated in the large). AUC: discrimination between units at the same start date, averaged over start dates. Timing corr.: correlation over start dates between the average GBM-m forecast and the realised rate. Cells with realised probability below 0.3\% are omitted.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

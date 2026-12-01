@@ -115,20 +115,31 @@ def _flat_params(res: dict, extra: dict) -> dict:
 
 def sample_portfolios(cfg: Config, R: pd.DataFrame, elig: pd.DataFrame, n: int, k: int):
     """k random portfolios of size n: random empirical start date, n eligible stocks."""
+    # v4: portfolios are drawn from the empirical populations (stocks eligible at s, the same
+    # pool the empirical estimator samples from) and must share at least
+    # models.portfolio_min_common_days observed trading days (default 756 = 3 years). v3 allowed
+    # any common history, so a few portfolios were fitted on short windows inside a collapse and
+    # dominated the deep-barrier, long-horizon averages. Rejected draws are counted and logged.
     rng = get_rng(cfg.seed, "model_portfolios", n)
+    min_days = int(cfg.models.get("portfolio_min_common_days", 0))
     eg = elig[elig["eligible"]]
     starts = np.array(sorted(eg["start_date"].unique()))
     by_start = {s: g["ticker"].to_numpy() for s, g in eg.groupby("start_date")}
-    out = []
+    obs = R.notna()
+    out, rejected = [], 0
     while len(out) < k:
         s = starts[rng.integers(len(starts))]
-        pool = by_start[s]
+        pool = [t for t in by_start[s] if t in R.columns]
         if len(pool) < n:
             continue
         members = sorted(rng.choice(pool, n, replace=False).tolist())
+        if obs[members].all(axis=1).sum() < min_days:
+            rejected += 1
+            continue
         simple = np.expm1(R[members])
         rp = np.log1p(simple.mean(axis=1, skipna=False)).dropna()   # days with all members
         out.append((f"P{n}_{len(out):03d}", members, str(pd.Timestamp(s).date()), rp.to_numpy()))
+    log.info("portfolios n=%d: %d kept, %d rejected for < %d common days", n, len(out), rejected, min_days)
     return out
 
 

@@ -1,0 +1,12 @@
+Title: Model Risk in First-Passage Loss Probabilities for Concentrated Equity Portfolios: Survivorship-Free Evidence from India
+
+Author: Arihant Bengani (Masters Union)
+
+Abstract:
+Risk models for concentrated equity positions are fitted to daily returns and scaled to longer horizons. We test this practice on the probability that wealth touches a 50%, 70% or 90% loss within one to ten years, using all 3,843 NSE-listed firms in CMIE Prowess over 2005–2026, including 660 that delist, with point-in-time eligibility and index membership. A liquid single stock halves within ten years with probability 57% and loses 90% with probability 21%, from 34% for the smallest firms to 8% for the largest; samples of today's index members hide most deep losses. Fitted in sample, independent-increment models capture only 18–42% of one-year halving of three- to ten-stock portfolios even at zero drift; the gap is multi-day dependence concentrated in small stocks, half closed by AR-GARCH and nearly all by multi-month bootstrap blocks. Out of sample, daily-volatility forecasts of portfolio ruin are close on average only because missing dependence offsets crisis-laden trailing windows, and no forecaster, AR-GARCH included, anticipates when ruin clusters. For single stocks, volatility from monthly returns calibrates forecasts and ranks stocks best. Volatility, not beta, ranks ruin; stop-losses are dominated by buying the index.
+
+Keywords: probability of ruin; first passage; model risk; horizon scaling; serial dependence; survivorship bias; concentrated portfolios; India
+
+JEL: G11, G17, G32, C22, C58
+
+Suggested SSRN eJournals: Risk Management eJournal; Emerging Markets: Finance eJournal; Capital Markets: Asset Pricing & Valuation eJournal

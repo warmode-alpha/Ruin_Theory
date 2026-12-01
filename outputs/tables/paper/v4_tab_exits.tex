@@ -1,0 +1,31 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Exit rules against holding the stock and against buying the index at the start (single stocks; terminal wealth, initial = 1).}
+\label{tab:exits}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Horizon & Strategy & Trig. (\%) & Mean & Median & P10 & P90 & CE ($\gamma$=2) & CE ($\gamma$=5) & End$<$0.5 (\%) & Median vs index \\
+\midrule
+5y & Hold stock & -- & 2.16 & 1.48 & 0.32 & 4.46 & 0.42 & 0.04 & 21.2 & -0.33 (0.12) \\
+ & Buy Nifty 50 TRI at start & -- & 1.81 & 1.81 & 1.81 & 1.81 & 1.81 & 1.81 & 0.0 & -- \\
+ & Stop -30\% & 66 & 2.00 & 1.37 & 0.99 & 3.50 & 1.38 & 1.00 & 0.5 & -0.44 (0.06) \\
+ & Stop -50\% & 48 & 2.04 & 1.25 & 0.72 & 4.07 & 1.17 & 0.69 & 2.6 & -0.57 (0.09) \\
+ & Trail -30\% & 95 & 1.92 & 1.62 & 1.23 & 2.88 & 1.63 & 1.24 & 0.3 & -0.19 (0.03) \\
+ & Trail -50\% & 73 & 1.99 & 1.39 & 0.89 & 3.61 & 1.36 & 0.94 & 0.7 & -0.42 (0.06) \\
+\addlinespace
+10y & Hold stock & -- & 4.06 & 2.11 & 0.08 & 9.46 & 0.16 & 0.02 & 26.3 & -1.12 (0.14) \\
+ & Buy Nifty 50 TRI at start & -- & 3.22 & 3.22 & 3.22 & 3.22 & 3.22 & 3.22 & 0.0 & -- \\
+ & Stop -30\% & 72 & 3.61 & 2.22 & 1.53 & 6.48 & 2.20 & 1.49 & 0.2 & -1.00 (0.07) \\
+ & Stop -50\% & 57 & 3.74 & 1.83 & 1.01 & 7.86 & 1.71 & 0.96 & 0.9 & -1.40 (0.07) \\
+ & Trail -30\% & 98 & 3.44 & 2.88 & 2.21 & 5.11 & 2.87 & 1.99 & 0.1 & -0.35 (0.04) \\
+ & Trail -50\% & 86 & 3.54 & 2.34 & 1.52 & 6.35 & 2.30 & 1.50 & 0.2 & -0.89 (0.09) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Stops are observed at the close and executed at the next day's open; a day locked at the lower circuit cannot be used to sell. 0.2\% cost on each sale and index purchase; proceeds reinvested in the Nifty 50 TRI. Statistics computed within each start month and averaged over start months. CE: CRRA certainty equivalent with wealth floored at 0.01. Median vs index: strategy minus buying the index at the start (Newey--West SE). Variants with cash at the money-market rate, capital-gains tax and the v3 close-fill rule are in the online tables.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

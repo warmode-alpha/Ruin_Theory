@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{setspace}
+\usepackage[section]{placeins}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[M-]{main}
+\externaldocument{main}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\graphicspath{{../../outputs/figures/}}
+\newcommand{\tabdir}{../../outputs/tables/paper}
+\renewcommand{\thesection}{IA.\Alph{section}}
+\renewcommand{\thetable}{IA.\arabic{table}}
+\renewcommand{\thefigure}{IA.\arabic{figure}}
+\renewcommand{\theequation}{IA.\arabic{equation}}
+
+\title{Internet Appendix to\\ ``Model Risk in First-Passage Loss Probabilities for Concentrated Equity Portfolios: Survivorship-Free Evidence from India''}
+\author{}\date{}
+
+\begin{document}
+\maketitle
+\noindent This appendix reports material summarised in the main text: exchange surveillance as a warning signal (\ref{sec:surveillance}), exit rules after purchase (\ref{app:exits}), robustness checks (\ref{app:robust}) data and method details (\ref{app:details}), and supplementary tables and figures for the main text (\ref{app:supp}). Section, table and figure numbers without the prefix IA refer to the main text.
+
+\section{Does exchange surveillance warn of ruin?}\label{sec:surveillance}
+\input{\tabdir/v4_tab_surveillance.tex}
+
+NSE places stocks under surveillance when their price, volume or fundamentals look abnormal, and the flag is public on the day it applies. Table~\ref{tab:surveillance} (main-text Section~\ref{M-sec:predict}) asks whether it is a useful warning for a modeller, using purchases from 2014. About 5\% of eligible stocks are under some measure on the purchase date. Their probability of halving within a year is 29.7\%, against 11.0\% for other stocks, and their probability of a 70\% loss is 11.3\% against 2.7\%; a flag at any time in the previous year raises the one-year halving probability from 9.7\% to 21.7\%. Part of this is volatility: flagged stocks are disproportionately volatile, and about half of them are in the top quintile of trailing volatility. Within volatility quintiles the flag still adds 7.7 percentage points to the one-year halving probability (standard error 4.2) and 14.8 points to the five-year probability of a 70\% loss (3.0). It does not, however, improve the real-time logit's ranking of stocks: because few stocks carry a flag, the AUC changes by at most 0.01 at the 50\% and 70\% barriers. For a modeller, a surveillance flag is best used as an override that moves a position to a higher-risk class, not as one more input to a cross-sectional score.
+\section{Supplementary tables and figures}\label{app:supp}
+These tables and figures support Sections~\ref{M-sec:empirical}--\ref{M-sec:predict} of the main text.
+
+\input{\tabdir/tab5_pruin_vs_size.tex}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_ratio_by_portfolio_size.pdf}
+\caption{Ratio of model-implied to empirical probability of a 50\% loss by portfolio size (log scale; 1 = unbiased). Shaded: 95\% intervals for GBM and the block bootstrap.}
+\label{fig:ratiosize}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_v4_variance_ratios.pdf}
+\caption{Variance ratios $VR(q)$ by return horizon for the Nifty~50 TRI, value-weighted and equal-weighted portfolios of eligible stocks, and the median stock; 1 corresponds to i.i.d.\ daily returns.}
+\label{fig:vr}
+\end{figure}
+\input{\tabdir/v4_tab_rank.tex}
+
+\section{Exit rules after purchase}\label{app:exits}
+
+\input{\tabdir/v4_tab_exits.tex}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{fig_v4_exit_rules.pdf}
+\caption{Distribution of ten-year terminal wealth under exit rules, holding the stock and buying the Nifty~50 TRI at the start (single stocks; next-open execution with circuit locks and costs; proceeds reinvested in the index). Quantiles within each start month, averaged over start months; CE(2): certainty equivalent at relative risk aversion 2.}
+\label{fig:exits}
+\end{figure}
+
+An investor who already holds a concentrated position, or a lender who holds it as collateral, may ask whether a mechanical exit rule can limit ruin after purchase. \citet{kaminski2014} show that a stop-loss can add value only if returns are serially dependent, and Section~\ref{M-sec:models} of the main text shows that the dependence relevant here is positive for small stocks. Table~\ref{tab:exits} and Fig.~\ref{fig:exits} compare four rules with holding the stock and with buying the Nifty~50 TRI at the outset, under realistic execution.
+
+Three results hold. First, every rule removes 90\% losses: this is mechanical, because a rule that sells after a 30\% or 50\% fall cannot experience a 90\% fall unless the price gaps through the stop, and the interesting question is what the rule costs. Execution matters little on average: the median fill is within 0.2\% of the triggering close, and 1--4\% of triggered exits are delayed by a lower-circuit lock. Second, against holding the stock the rules trade mean for safety. Holding has the highest mean ten-year wealth (4.06) because of the right tail of single-stock returns, but a 10th percentile of 0.08 and a certainty equivalent at risk aversion 2 of only 0.16; the 30\% trailing stop has mean 3.44, median 2.88 and certainty equivalent 2.87. Third, and decisively, no rule beats the simple alternative of buying the index at the start on median or certainty-equivalent wealth. Over ten years the index gives 3.22 on both; the best rule, the 30\% trailing stop, falls short on the median by 0.35 (standard error 0.04) and on the certainty equivalent by 0.35, and the other rules by 0.9--1.4. The same ordering holds at five years (index 1.81, trailing stop 1.62). With proceeds held in cash at the money-market rate the shortfall widens (trailing-stop median 1.74), and capital-gains tax lowers it slightly further (2.85).
+
+The 30\% trailing stop triggers on 98\% of ten-year paths, so in practice it converts the stock into the index after its first 30\% decline. Its outcome is therefore close to the index minus the loss incurred before conversion, which explains why it ranks second. Against holding the stock the rule raises median ten-year wealth from 2.11 to 2.89, but the relevant benchmark for an investor who is willing to sell into the index is to buy the index in the first place. Exit rules are a tool for an investor who is already concentrated---for example because of promoter, employee or inherited holdings---and cannot diversify at the outset; for that investor they remove the wipe-out tail at a cost in expected wealth.
+
+
+\section{Robustness checks}\label{app:robust}
+\paragraph{Penny, SME and corporate-action filters.} Excluding penny stocks (close below Rs~10 at purchase), NSE SME-platform stocks, or both, changes no headline probability by more than 0.6 percentage points (ten-year single-stock halving 56.5\%, 90\% loss 20.8\% without either group). Excluding every stock with an unadjusted demerger or capital reduction gives 56.2\% and 20.9\%. The results are not driven by the smallest or most error-prone securities.
+
+\paragraph{Delisting returns.} Setting the delisting return for non-merger exits to zero or to $-100\%$ instead of $-30\%$ changes no empirical probability by more than one percentage point (ten-year single-stock 90\% loss: 20.8\% to 21.8\%), because most failing firms have already lost most of their value by their last trade.
+
+\paragraph{Sub-periods.} Table~\ref{M-tab:headline} reports estimates without 2007--2008 start dates and from 2010. Single-stock probabilities fall by three to six points; portfolio probabilities at one to three years fall by more than half. Without 2007--2008 start dates the GBM ratio for single stocks is 0.81--0.88, and for portfolios at the 50\% barrier it is 0.44--0.69 at one to five years, except ten stocks at one year (0.96, on an empirical probability of 0.9\%); at ten years the model exceeds the data for ten stocks (1.45). Underestimation at short and medium horizons is therefore not only a crisis effect, although its size depends on the crisis.
+
+\paragraph{Weighting of start dates.} Pooling all paths instead of weighting each start month equally changes no empirical probability by more than 1.5 percentage points.
+
+\paragraph{Rare-crash jumps.} Calibrating Merton jumps by thresholding---only returns beyond three robust standard deviations count as jumps---produces rare, large jumps but leaves the model ratios essentially unchanged (Table~\ref{M-tab:ratios}). Jump risk in individual returns is not the missing ingredient.
+
+\paragraph{Conventions.} Horizons use 252 trading days per year against about 248 in the sample, so a ten-year horizon spans about 10.2 calendar years; daily-close monitoring makes estimates slightly conservative; and one-day reversing spikes are removed, which could hide a genuine one-day dip.
+
+\section{Additional details}\label{app:details}
+\paragraph{Data processing.} Every automatic correction is logged in the replication files: corporate actions adjusted with NSE factors or set to a zero ex-day return, replaced vendor returns, removed spikes, exit classification and delisting returns, long trading gaps and large moves kept for review. The 683 remaining daily moves above 35\% in included stocks (158 of them declines) were spot-checked; the largest declines are genuine events, such as Satyam Computer Services (January 2009), the NSEL settlement crisis at 63 Moons (2013) and Yes Bank (March 2020).
+
+\paragraph{Size classes and flags.} Market capitalisation is the start-date close times shares outstanding from Prowess. Ranks are taken among all NSE firms with a market capitalisation at the start date, eligible or not, so that the class boundaries match the published classification. SME-platform stocks are identified when the greatest common divisor of their daily traded quantities over the preceding 63 days is at least 100 (they trade in fixed lots); penny stocks have an unadjusted close below Rs~10.
+
+\paragraph{GBM closed form.} Let $X_t=\nu t+\sigma B_t$ with $X_0=0$ and $a<0$. By Girsanov's theorem and the reflection principle, $P(\min_{0\le u\le t}X_u\le a)=\Phi\big((a-\nu t)/(\sigma\sqrt t)\big)+e^{2\nu a/\sigma^2}\Phi\big((a+\nu t)/(\sigma\sqrt t)\big)$. For $\nu=0$ this equals $2\Phi(a/(\sigma\sqrt t))$; as $t\to\infty$ it converges to $b^{2\nu/\sigma^2}<1$ when $\nu>0$ and to one when $\nu<0$. All three limits are verified in the replication tests. Across stock--barrier--horizon cells, standardised differences between daily-step Monte Carlo and the corrected closed form have mean close to zero and standard deviation close to one (Table~\ref{tab:diag}).
+
+\paragraph{Inference.} The moving-block bootstrap resamples blocks of $b=\min(12T,\lfloor n_s/2\rfloor)$ consecutive start months with circular wrapping and 4,000 replications. With the block capped at half the sample it still understates uncertainty at $T=10$, which is why we also report the effective-sample interval and cohort range.
+
+\paragraph{Industry.} Table~\ref{tab:sector} reports five-year single-stock ruin by Prowess industry. Construction, infrastructure and diversified holding companies have the highest probabilities of deep loss; cement, pharmaceuticals and banks the lowest.
+
+\input{\tabdir/v4_tab_sector.tex}
+\input{\tabdir/v4_tab_robust.tex}
+\input{\tabdir/tab6_diagnostics.tex}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\textwidth]{figA1_universe_over_time.pdf}
+\caption{Stocks with prices and liquidity-eligible stocks per start date (averaged within year). The first eligible start date is March 2006 because eligibility uses a one-year look-back.}
+\label{fig:universe}
+\end{figure}
+
+
+\bibliographystyle{plainnat}
+\bibliography{../lit/references}
+
+\end{document}

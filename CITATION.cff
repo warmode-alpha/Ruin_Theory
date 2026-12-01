@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or the derived tables, please cite the paper and this software release."
+title: "Ruin_Theory: replication code for 'Model Risk in First-Passage Loss Probabilities for Concentrated Equity Portfolios: Survivorship-Free Evidence from India'"
+type: software
+authors:
+  - family-names: Bengani
+    given-names: Arihant
+    affiliation: Masters Union
+version: "4.4.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/warmode-alpha/Ruin_Theory"
+keywords:
+  - probability of ruin
+  - first passage
+  - model risk
+  - survivorship bias
+  - Indian equities
+# doi: add the Zenodo DOI here after the first release (see RELEASE.md)

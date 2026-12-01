@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\caption{Variance ratios VR(q) of investable and non-investable series (Lo--MacKinlay robust $z^*$ in parentheses).}
+\label{tab:vr}
+\begin{tabular}{llrrrrr}
+\toprule
+Returns & q & Nifty 50 TRI & VW top 100 & VW eligible & EW eligible & Median stock \\
+\midrule
+daily & 5 days & 1.03 (0.5) & 1.08 (1.4) & 1.14 (2.3) & 1.44 (7.8) & 1.09 \\
+ & 21 days & 1.10 (0.7) & 1.21 (1.6) & 1.30 (2.2) & 1.83 (7.2) & 1.13 \\
+ & 63 days & 1.08 (0.4) & 1.24 (1.1) & 1.36 (1.7) & 1.98 (5.3) & 1.13 \\
+ & 252 days & 1.01 (0.0) & 1.23 (0.6) & 1.40 (1.1) & 2.27 (4.0) & 1.29 \\
+\addlinespace
+weekly & 4 weeks & 1.10 (1.2) & 1.14 (1.7) & 1.17 (1.9) & 1.30 (3.5) &  \\
+ & 13 weeks & 1.10 (0.6) & 1.20 (1.1) & 1.24 (1.3) & 1.43 (2.5) &  \\
+ & 52 weeks & 1.04 (0.1) & 1.21 (0.6) & 1.31 (0.9) & 1.66 (2.1) &  \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item VR(q) = Var(q-period log return)/(q Var(one-period)); 1 under serially independent returns. VW: value-weighted by previous-day market cap; EW: equal-weight, rebalanced daily; eligible = liquidity-eligible universe at the latest start date. Weekly returns are Wednesday to Wednesday and are less affected by non-synchronous trading. $|z^*| > 1.96$: reject VR = 1 at 5\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

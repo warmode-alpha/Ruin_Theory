@@ -1,6 +1,4 @@
 Group,Statistic,Value
-Variance ratio,"VR(1y), equal-weight market",3.01
-Variance ratio,"VR(1y), median stock",1.11
 Correlation,"Avg pairwise, all months",0.17
 Correlation,"Avg pairwise, 2008-01 to 2009-03",0.27
 Correlation,"Avg pairwise, 2020-02 to 2020-04",0.22
