@@ -93,6 +93,14 @@ Tables~\ref{tab:stopsweep5y} and~\ref{tab:stopsweep10y} and Fig.~\ref{fig:stopsw
 \end{figure}
 \FloatBarrier
 
+\section{Can Bayesian optimisation find a better rule?}\label{app:bayesopt}
+The stop sweep varies one parameter. Here a Gaussian-process Bayesian optimiser (Mat\'ern 5/2 kernel, expected improvement, 16 Sobol and 44 guided evaluations) jointly chooses the stop type (none, trailing, fixed from cost) and level (5--60\%), where stop proceeds go (T-bills or the Nifty~50 TRI), a portfolio brake (trigger 10--50\% below peak, share sold 0--100\%) and a ring-fenced T-bill bucket (0--50\%, which for one stock is the position cap). The objective is three-year expected geometric return, penalised when the probability of halving exceeds 10\%. To measure overfitting the rule is tuned walk-forward: for each cut-off year 2012, 2014, \ldots, 2022 it is tuned on start dates whose window ends before the cut-off and tested on the next two years of start dates. Four rules fixed in advance are evaluated on the same test dates (Table~\ref{tab:bayesopt}).
+
+The optimiser always sends stop proceeds to the index, and for a single stock it almost always picks a very tight stop (5--7\% in five of six folds). Everything else is unstable across folds: the chosen bucket ranges from 0\% to 50\%, the ten-stock stop from 6\% to 39\%, and the brake is on in some folds and off in others. This instability is the signature of fitting noise. Out of sample the optimised rule does not beat the simple rules: for a single stock it adds 4.6 points a year over holding (standard error 3.7), against 6.5 for a 10\% trailing stop into the Nifty; for ten stocks it costs 2.5 points, against 1.0 for a 35\% trailing stop into the Nifty, and it does not even beat that rule in sample on the full sample. The higher out-of-sample than training returns reflect the calmer test periods after 2012, not skill. A practitioner should therefore fix a simple rule from the sweep rather than optimise a multi-parameter one on two decades of one market.
+
+\input{\tabdir/v5_tab_bayes_opt.tex}
+\FloatBarrier
+
 \section{Robustness checks}\label{app:robust}
 \paragraph{Penny, SME and corporate-action filters.} Excluding penny stocks (close below Rs~10 at purchase), NSE SME-platform stocks, or both, changes no headline probability by more than 0.6 percentage points (ten-year single-stock halving 56.5\%, 90\% loss 20.8\% without either group). Excluding every stock with an unadjusted demerger or capital reduction gives 56.2\% and 20.9\%. The results are not driven by the smallest or most error-prone securities.
 
