@@ -92,7 +92,7 @@ def tab_hedges(cfg, T, name, label, main=True):
              "Newey--West SE (lag 12T) in parentheses; the unhedged row shows the level. Stops and exits are executed at "
              "the next open on which the stock trades and is not locked at the lower circuit, 0.2\\% cost, proceeds in "
              "T-bills. Options are priced by Black--Scholes on trailing realised volatility with a volatility premium "
-             "and skew (Section~\\ref{sec:hedge-design}); no option price data are used. Panel B needs NSE surveillance "
+             "and skew (" + ("Section~\\ref{sec:hedge-design}" if main else "main text, Section~\\ref{M-sec:hedge-design}") + "); no option price data are used. Panel B needs NSE surveillance "
              "circulars, available from 2013; its unhedged row is recomputed on the same start months.")
     L = [r"\begin{table}[!htbp]", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{3pt}",
          r"\begin{threeparttable}", rf"\caption{{{cap}}}", rf"\label{{{label}}}", r"\begin{tabular}{lrrrrrr}",
@@ -125,9 +125,9 @@ def tab_gaps(cfg):
         "Median fill / stop": g["median_fill_vs_stop"].map(lambda x: f"{x:.3f}"),
         "5th pct.": g["p05_fill_vs_stop"].map(lambda x: f"{x:.3f}"),
         "1st pct.": g["p01_fill_vs_stop"].map(lambda x: f"{x:.3f}"),
-        "Gap $>$10\\% (\\%)": g["share_gap_gt10pct"].map(P),
-        "Gap $>$20\\% (\\%)": g["share_gap_gt20pct"].map(P),
-        "Circuit-delayed (\\%)": g["share_delayed_by_circuit"].map(P),
+        "Gap over 10% (%)": g["share_gap_gt10pct"].map(P),
+        "Gap over 20% (%)": g["share_gap_gt20pct"].map(P),
+        "Circuit-delayed (%)": g["share_delayed_by_circuit"].map(P),
         "Days delayed": g["mean_delay_if_delayed"].map(lambda x: "--" if pd.isna(x) else f"{x:.1f}"),
     })
     df.index.name = "Size class"
@@ -194,8 +194,8 @@ def make_all():
     cfg = load_config()
     style()
     out = [tab_hedges(cfg, 5, "v5_tab_hedges_5y", "tab:hedges"),
-           tab_hedges(cfg, 1, "v5_tab_hedges_1y", "tab:hedges1y"),
-           tab_hedges(cfg, 10, "v5_tab_hedges_10y", "tab:hedges10y"),
+           tab_hedges(cfg, 1, "v5_tab_hedges_1y", "tab:hedges1y", main=False),
+           tab_hedges(cfg, 10, "v5_tab_hedges_10y", "tab:hedges10y", main=False),
            tab_gaps(cfg)]
     out += fig_frontier(cfg)
     print("\n".join(out))

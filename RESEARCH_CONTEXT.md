@@ -4,7 +4,20 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## Current work in progress (v4.4, Dec 2026) — read this first
+## Current work in progress (v5, Dec 2026): hedging backtest — read this first
+
+Asked by the author: "how do I really hedge and protect my capital (not diversification)? Backtest it exactly." Branch `claude/project-thread-4l1j7f` (built on v4.4).
+- Code: `src/ruin/v5/hedges.py` (engine; docstring lists every lever and assumption), `src/ruin/v5/run.py` (`python -m ruin.v5.run run tables`, ~10 min on 4 cores; needs `python -m ruin download`, `clean`, `python -m ruin.v4.run panel` first), `src/ruin/v5/tables.py` (LaTeX tables + `fig_v5_frontier`).
+- Outputs: `outputs/tables/v5/hedge_results.csv` (every lever x horizon 1/3/5/10 x n 1/5/10, samples `full` and `post2014`), `stop_gap_diagnostics.csv`, `hedge_cost_inputs.csv`; log `paper/experimental_log_v5.md`.
+- Paper: new main-text Section "Which hedges cut ruin, and at what cost?" (`sec:hedges`, Table `tab:hedges`, `tab:gaps`, Fig. `fig:frontier`); Internet Appendix section `app:hedges` (1y and 10y tables). Abstract (194 words) and a seventh implication rule updated.
+- Design: same survivorship-free paths; ruin on total wealth (stocks+cash+options); next-open fills, circuit locks, 0.2% costs, T-bill cash. Options priced by Black-Scholes (no option data): Nifty IV = 1.15 x realised (+4 put skew, floor 11%), stock IV = 1.10 x max(63d,252d realised)+3; F&O proxy = mcap rank <= 200; premium x1.5 sensitivity. Surveillance levers from 2014. Pledging NOT testable (only a Sep-2026 snapshot).
+- Results (5y, all starts): single stock halves 47.7% unhedged (g 2.3%/yr). 30% trailing stop 0.7%, brake (halve at -20%) 4.1%, quarter Kelly 0.2%, vol target 11.3% — all RAISE g (cash beats one stock's volatility drag) but none beats buying the Nifty at the start. Nifty puts 44.3% (-1.9pp/yr), stock puts 45.0%, deletion exit 44.1%.
+  Ten stocks: unhedged 22.7% (g 13.4%). 30% T-bill bucket 0.6% for -1.1pp; 20% bucket 5.2% for -0.7pp; brake 0.1% for -2.1pp; collar 8.3% for -1.6pp; vol target 8.5% for -1.7pp; Nifty puts 12.9% for -2.1pp; stops 0% for -4.7pp.
+  Post-2014: surveillance purchase screen lowers single-stock halving 43.1->40.9% and raises g by 0.8pp (SE 0.2), the only near-free lever; exit on surveillance entry/deletion cuts 10-stock ruin 19.5->3.8% but costs ~5pp/yr (ASM flags also hit winners).
+  Gaps: median stop fill 1.5% below stop; 6.1% of fills >10% below, 1.7% >20% below; 1.2% delayed by circuit locks (~8 days). Raises 5y single-stock halving under the stop from 0.1% (ideal) to 0.7%.
+- Next: author review of the new section; possible extensions: real option quotes (NSE bhavcopy F&O archives) to replace modelled premiums; re-entry rules after stops; pledge history if XBRL filings can be collected.
+
+## Previous milestone (v4.4, Dec 2026)
 
 The independent review of v4.3 (`/mnt/project-files/reviews/review_v4_3.md`, also PR #3 as `paper/review_v4_3.md`) rated the modeller paper 8.0/10 and the retail note 7.0/10. The author approved all fixes. Status (pushed after each milestone):
 - [x] Retail note rewritten (`paper/latex/retail.tex`, 5 pp, ~1,650 words). Changes:
@@ -44,6 +57,7 @@ Current title: *Model Risk in First-Passage Loss Probabilities for Concentrated 
 | v4 | Same data. Implements every referee fix and is reframed for risk modellers. | Branch `claude/project-thread-cczoc4` (PR #2). Paper is `paper/latex/main.tex` / `main.pdf`. |
 | v4.4 | Out-of-sample AR-GARCH, in-sample/OOS framing in abstract, Zenodo metadata, retail note rewritten (5 pp, plain figures, infographic, Nifty 50 comparison). | Same branch. `paper/referee_pass_v4_4.md`. |
 | v4.3 | Zero-drift and AR-GARCH model comparison, OOS multipliers, Internet Appendix, retail-investor note. | Same branch. `paper/referee_pass_v4_3.md`. |
+| v5 | Hedging backtest (Section `sec:hedges`), branch `claude/project-thread-4l1j7f`. | See top of this file. |
 | v4.1–4.2 | Adds the out-of-sample forecast test and the browser-collected data (point-in-time index membership, surveillance, T-bills). | Same branch. Self-rated 8/10 for PBFJ (`paper/referee_pass_v4_2.md`). Submission package in `paper/submission/`. |
 
 The v3 referee review (Claude Doc): https://claude.ai/artifact/2Ufc9Vec6FKXayyzxgxTnU. Every item and how it was handled is in `paper/v4_referee_changes.md`.

@@ -69,6 +69,13 @@ Three results hold. First, every rule removes 90\% losses: this is mechanical, b
 The 30\% trailing stop triggers on 98\% of ten-year paths, so in practice it converts the stock into the index after its first 30\% decline. Its outcome is therefore close to the index minus the loss incurred before conversion, which explains why it ranks second. Against holding the stock the rule raises median ten-year wealth from 2.11 to 2.89, but the relevant benchmark for an investor who is willing to sell into the index is to buy the index in the first place. Exit rules are a tool for an investor who is already concentrated---for example because of promoter, employee or inherited holdings---and cannot diversify at the outset; for that investor they remove the wipe-out tail at a cost in expected wealth.
 
 
+\section{Hedging levers at one and ten years}\label{app:hedges}
+Tables~\ref{tab:hedges1y} and~\ref{tab:hedges10y} repeat Table~\ref{M-tab:hedges} of the main text at one and ten years. At one year a single stock halves with probability 16.1\% unhedged and ten-stock portfolios with 5.3\%, almost all of it in 2008 start dates; the ranking of levers is the same. At ten years only about two independent windows are available, and Panel~B (from 2014) has 31 start months. Full results for every horizon, portfolio size (1, 5, 10) and lever, with per-start diagnostics, are in \texttt{outputs/tables/v5/}.
+
+\input{\tabdir/v5_tab_hedges_1y.tex}
+\input{\tabdir/v5_tab_hedges_10y.tex}
+\FloatBarrier
+
 \section{Robustness checks}\label{app:robust}
 \paragraph{Penny, SME and corporate-action filters.} Excluding penny stocks (close below Rs~10 at purchase), NSE SME-platform stocks, or both, changes no headline probability by more than 0.6 percentage points (ten-year single-stock halving 56.5\%, 90\% loss 20.8\% without either group). Excluding every stock with an unadjusted demerger or capital reduction gives 56.2\% and 20.9\%. The results are not driven by the smallest or most error-prone securities.
 
