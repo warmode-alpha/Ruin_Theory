@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Execution of a 30\% trailing stop: fill price relative to the stop level.}
+\label{tab:gaps}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Size class & Stops filled & Median fill / stop & 5th pct. & 1st pct. & Gap $$>$$10\\% (\\%) & Gap $$>$$20\\% (\\%) & Circuit-delayed (\\%) & Days delayed \\
+\midrule
+Large & 8,836 & 0.985 & 0.883 & 0.809 & 6.4 & 0.8 & 0.5 & 6.8 \\
+Mid & 15,512 & 0.985 & 0.874 & 0.716 & 7.3 & 1.9 & 0.8 & 9.9 \\
+Small & 26,455 & 0.985 & 0.874 & 0.701 & 6.9 & 2.4 & 1.1 & 10.9 \\
+Micro & 47,765 & 0.985 & 0.898 & 0.753 & 5.2 & 1.5 & 1.6 & 7.1 \\
+All & 98,586 & 0.985 & 0.886 & 0.739 & 6.1 & 1.7 & 1.2 & 8.3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Single stocks, one-year windows from every monthly start date. The stop is observed at a close; the sale is at the open of the next day on which the stock trades and is not locked at its lower circuit. Fill / stop below one is gap loss. Circuit-delayed: share of fills not on the next trading day; days delayed: mean delay in trading days for those. Size class by point-in-time NSE market-cap rank.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

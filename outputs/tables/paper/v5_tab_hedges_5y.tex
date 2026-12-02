@@ -1,0 +1,51 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Hedging levers against first-passage ruin within 5 years: probability (\%) and cost in expected geometric return (percentage points a year).}
+\label{tab:hedges}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Single stock} & \multicolumn{3}{c}{Ten stocks} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Lever & P(halve) & P($-70\%$) & $\Delta$CAGR (SE) & P(halve) & P($-70\%$) & $\Delta$CAGR (SE) \\
+\midrule
+\multicolumn{7}{l}{\emph{A. All start dates (181 start months)}} \\
+Unhedged buy-and-hold & 47.7 & 28.7 & 2.3 & 22.7 & 2.4 & 13.4 \\
+Trailing stop 30\% (next open) & 0.7 & 0.3 & +3.9 (3.4) & 0.0 & 0.0 & -4.7 (2.7) \\
+\quad same, filled at trigger close & 0.1 & 0.0 & +4.1 (3.4) & 0.0 & 0.0 & -4.5 (2.7) \\
+Trailing stop 20\% & 0.3 & 0.1 & +4.2 (3.4) & 0.0 & 0.0 & -5.3 (2.7) \\
+Stop 30\% below cost & 1.2 & 0.5 & +2.6 (2.6) & 0.0 & 0.0 & -3.3 (1.7) \\
+Brake: halve exposure at -20\% from peak & 4.1 & 0.1 & +5.5 (1.9) & 0.1 & 0.0 & -2.1 (1.1) \\
+Volatility target 20\% & 11.3 & 2.0 & +4.9 (2.0) & 8.5 & 0.2 & -1.7 (1.0) \\
+Quarter Kelly & 0.2 & 0.1 & +4.5 (3.2) & 0.0 & 0.0 & -4.3 (2.2) \\
+T-bill bucket 20\% & 31.7 & 6.1 & +4.2 (1.1) & 5.2 & 0.0 & -0.7 (0.4) \\
+T-bill bucket 30\% & 18.6 & 0.0 & +4.9 (1.4) & 0.6 & 0.0 & -1.1 (0.7) \\
+Nifty puts, 10\% OTM, quarterly & 44.3 & 25.9 & -1.9 (0.5) & 12.9 & 0.7 & -2.1 (0.5) \\
+\quad same, premiums x1.5 & 47.2 & 28.3 & -4.2 (0.8) & 17.9 & 1.5 & -4.4 (0.8) \\
+Nifty collar (put 10\%, call 10\% OTM) & 42.7 & 24.7 & -1.5 (0.2) & 8.3 & 0.3 & -1.6 (0.2) \\
+Single-stock puts 15\% OTM (F\&O names) & 45.0 & 26.2 & -1.2 (0.1) & 18.5 & 1.1 & -1.7 (0.2) \\
+Exit on Nifty 500 deletion & 44.1 & 25.1 & +0.8 (0.7) & 18.6 & 1.8 & -0.4 (0.4) \\
+Trailing stop 30\% + bucket 20\% & 0.4 & 0.0 & +4.3 (3.4) & 0.0 & 0.0 & -4.8 (2.7) \\
+Brake + Nifty puts & 5.8 & 0.1 & +3.0 (1.7) & 0.0 & 0.0 & -4.7 (0.8) \\
+Reference: Nifty 50 TRI at start & 2.8 & 0.0 & +9.3 (2.3) & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{l}{\emph{B. Start dates from 2014 (93 start months)}} \\
+Unhedged buy-and-hold & 43.1 & 24.5 & 6.0 & 19.5 & 1.4 & 16.2 \\
+Surveillance screen at purchase & 40.9 & 22.8 & +0.8 (0.2) & 17.8 & 1.2 & +0.1 (0.1) \\
+\quad + exit on surveillance entry & 34.9 & 15.0 & -1.8 (1.9) & 5.6 & 0.0 & -4.7 (1.8) \\
+\quad + exit on Nifty 500 deletion & 31.4 & 12.5 & -1.5 (2.3) & 3.8 & 0.0 & -5.1 (2.1) \\
+Screens + trailing stop 30\% & 0.3 & 0.1 & -0.2 (4.6) & 0.0 & 0.0 & -8.0 (3.8) \\
+Screens + stop + bucket 20\% & 0.2 & 0.0 & +0.0 (4.6) & 0.0 & 0.0 & -8.2 (3.8) \\
+Screens + brake + Nifty collar & 2.3 & 0.0 & -1.6 (4.0) & 0.0 & 0.0 & -8.8 (3.0) \\
+Screens + volatility target & 4.1 & 0.2 & +0.3 (3.5) & 2.4 & 0.0 & -6.1 (2.1) \\
+Screens + stop + collar + bucket 20\% & 0.2 & 0.0 & -2.1 (5.0) & 0.0 & 0.0 & -10.3 (4.1) \\
+Screens + single-stock puts + Nifty puts & 27.1 & 9.8 & -4.8 (2.7) & 0.8 & 0.0 & -8.8 (2.3) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Single stock: every eligible stock at each start month; ten stocks: 300 random equal-weight buy-and-hold portfolios per start month. P(halve), P($-70\%$): share of paths whose total wealth (stocks, cash, options) touches 50\% / 30\% of the initial value on a daily close, averaged over start months. $\Delta$CAGR: change in $\exp(E\log W_T/T)-1$ against the unhedged portfolio on the same start months, Newey--West SE (lag 12T) in parentheses; the unhedged row shows the level. Stops and exits are executed at the next open on which the stock trades and is not locked at the lower circuit, 0.2\% cost, proceeds in T-bills. Options are priced by Black--Scholes on trailing realised volatility with a volatility premium and skew (Section~\ref{sec:hedge-design}); no option price data are used. Panel B needs NSE surveillance circulars, available from 2013; its unhedged row is recomputed on the same start months.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
