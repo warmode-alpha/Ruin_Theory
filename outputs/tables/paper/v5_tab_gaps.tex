@@ -2,6 +2,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{threeparttable}
 \caption{Execution of a 30\% trailing stop: fill price relative to the stop level.}
 \label{tab:gaps}
@@ -20,4 +21,5 @@ All & 98,586 & 0.985 & 0.886 & 0.739 & 6.1 & 1.7 & 1.2 & 8.3 \\
 \item Single stocks, one-year windows from every monthly start date. The stop is observed at a close; the sale is at the open of the next day on which the stock trades and is not locked at its lower circuit. Fill / stop below one is gap loss. Circuit-delayed: share of fills not on the next trading day; days delayed: mean delay in trading days for those. Size class by point-in-time NSE market-cap rank.
 \end{tablenotes}
 \end{threeparttable}
+\end{adjustbox}
 \end{table}

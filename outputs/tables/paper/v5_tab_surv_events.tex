@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Does surveillance entry cause the collapse or flag it? Event study of fresh entries into NSE surveillance measures (\%).}
+\label{tab:survevents}
+\begin{tabular}{lrrr}
+\toprule
+ & All fresh entries & ASM (short or long term) & Trade-for-trade \\
+\midrule
+Events & 1172 & 1019 & 151 \\
+Return, year before & 33.8 & 37.7 & 17.3 \\
+Return, 3 months before & 25.5 & 26.5 & 13.2 \\
+Loss before entry (share) & 44 & 44 & 44 \\
+Halve in year after & 9.4 & 7.5 & 22.5 \\
+Matched stock halves & 5.4 & 4.3 & 12.6 \\
+Difference & 4.0 (1.2) & 3.1 (1.3) & 9.9 (2.9) \\
+Abnormal return, year after: median & 2.2 & 3.9 & -7.7 \\
+mean (SE) & 6.5 (4.1) & 10.8 (4.1) & -23.3 (14.8) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Fresh entry: a liquid, eligible stock enters ASM, GSM or trade-for-trade (T2T) with no measure in force in the previous 252 trading days; circulars from January 2013. Returns are medians of total returns relative to the entry-date close. Loss before entry: pooled share of the log peak-to-trough loss (peak in the year before entry, trough before day +252) already taken at entry. Matched stock: same entry date and market-cap tercile, nearest prior-year return, not under any measure from day $-252$ to $+252$. Difference: flagged minus matched probability of a 50\% fall within a year after entry; standard error from a bootstrap over entry months. Abnormal return: flagged minus matched one-year return. GSM has only two liquid fresh entries and is included in All.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}

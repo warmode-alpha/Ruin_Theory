@@ -197,6 +197,8 @@ def make_all():
            tab_hedges(cfg, 1, "v5_tab_hedges_1y", "tab:hedges1y", main=False),
            tab_hedges(cfg, 10, "v5_tab_hedges_10y", "tab:hedges10y", main=False),
            tab_gaps(cfg)]
+    from .latex import fit
+    fit("v5_tab_gaps")
     out += fig_frontier(cfg)
     print("\n".join(out))
 

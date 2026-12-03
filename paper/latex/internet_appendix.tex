@@ -6,6 +6,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{threeparttable}
+\usepackage{adjustbox}
 \usepackage{setspace}
 \usepackage[section]{placeins}
 \usepackage[authoryear,round]{natbib}
@@ -99,6 +100,20 @@ The stop sweep varies one parameter. Here a Gaussian-process Bayesian optimiser 
 The optimiser always sends stop proceeds to the index, and for a single stock it almost always picks a very tight stop (5--7\% in five of six folds). Everything else is unstable across folds: the chosen bucket ranges from 0\% to 50\%, the ten-stock stop from 6\% to 39\%, and the brake is on in some folds and off in others. This instability is the signature of fitting noise. Out of sample the optimised rule does not beat the simple rules: for a single stock it adds 4.6 points a year over holding (standard error 3.7), against 6.5 for a 10\% trailing stop into the Nifty; for ten stocks it costs 2.5 points, against 1.0 for a 35\% trailing stop into the Nifty, and it does not even beat that rule in sample on the full sample. The higher out-of-sample than training returns reflect the calmer test periods after 2012, not skill. A practitioner should therefore fix a simple rule from the sweep rather than optimise a multi-parameter one on two decades of one market.
 
 \input{\tabdir/v5_tab_bayes_opt.tex}
+\FloatBarrier
+
+\section{Stop rules with re-entry, volatility scaling and replacement}\label{app:stoprules}
+Full grid behind main-text Table~\ref{M-tab:stoprules}: trailing stops of 10\%, 20\% and 35\% into the Nifty~50 TRI with no re-entry, re-entry at the pre-stop peak or above the 50-day moving average; volatility-scaled stops at 0.5 to 2 times trailing volatility; and replacement of a stopped stock by a random, lowest-volatility or highest-momentum eligible stock. Four return measures are reported side by side: the arithmetic mean favours holding because a few multibaggers dominate it, while the median, geometric and certainty-equivalent returns favour stops for a single stock. For a single stock, rules that replace by lowest volatility or highest momentum send every stopped position on a date into the same stock and are not robust. No tax.
+
+\input{\tabdir/v5_tab_stop_rules_5y.tex}
+\input{\tabdir/v5_tab_stop_rules_10y.tex}
+\FloatBarrier
+
+\section{When does ruin happen, and has it changed?}\label{app:timing}
+Table~\ref{tab:cluster} supports main-text Section~\ref{M-sec:cluster} and Table~\ref{tab:regime} supports Section~\ref{M-sec:regime}.
+
+\input{\tabdir/v5_tab_cluster.tex}
+\input{\tabdir/v5_tab_regime.tex}
 \FloatBarrier
 
 \section{Robustness checks}\label{app:robust}

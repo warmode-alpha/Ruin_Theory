@@ -39,11 +39,13 @@ import pandas as pd
 from ..config import PROJECT_ROOT, load_config
 from ..empirical import newey_west_se
 from . import hedges as Hm
+from .latex import fit
 
 log = logging.getLogger(__name__)
 G = Hm.G
 COST = 0.002
 N_DRAWS = 100
+POST = pd.Timestamp("2010-01-01")
 
 
 def variants():
@@ -251,17 +253,62 @@ def step_tables():
         for n in (1, 10):
             for _, q in r[(r["T"] == T) & (r["n"] == n)].iterrows():
                 rows[("1 stock" if n == 1 else "10 stocks", q["variant"])] = {
-                    "Mean CAGR": pf(q["cagr_mean"]), "Median CAGR": pf(q["cagr_median"]),
-                    "Geometric CAGR": pf(q["cagr_geo"]), "CE(2) CAGR": pf(q["cagr_ce2"]),
+                    "Mean": pf(q["cagr_mean"]), "Median": pf(q["cagr_median"]),
+                    "Geometric": pf(q["cagr_geo"]), "CE(2)": pf(q["cagr_ce2"]),
                     "P(halve)": pf(q["p50"]), "Trades/yr": f"{q['trades_per_year']:.1f}"}
         df = pd.DataFrame(rows).T
         df.index.names = ["Portfolio", "Rule"]
         write(df, cfg, f"v5_tab_stop_rules_{T}y", f"Stop rules with re-entry, volatility scaling and replacement, "
-              f"{T}-year windows: four return measures (\\%, a year) and P(halve) (\\%).", f"tab:stoprules{T}y",
-              "See src/ruin/v5/stop_rules.py for the rules. Mean CAGR $=(E W_T)^{1/T}-1$; median CAGR from the median "
+              f"{T}-year windows: four return measures, as annual growth rates (\\%), and P(halve) (\\%).", f"tab:stoprules{T}y",
+              "Rules as in main-text Table~\\ref{M-tab:stoprules}, plus volatility stops at 0.5, 1.5 and 2 times trailing volatility, and re-entry for each. Mean CAGR $=(E W_T)^{1/T}-1$; median CAGR from the median "
               "terminal wealth; geometric $=\\exp(E\\log W_T/T)-1$; CE(2): certainty equivalent at relative risk "
               "aversion 2. Trades/yr: stop exits plus re-entries per position per year. No tax; 0.2\\% cost per equity "
               "trade; next-open fills with circuit locks.")
+        fit(f"v5_tab_stop_rules_{T}y", size=r"\scriptsize")
+    r10 = aggregate(ps[ps["start_date"] >= POST])
+    r10.to_csv(tdir / "stop_rules_post2010.csv", index=False)
+    key = ["no stop", "trail 10% | Nifty, re-entry none", "trail 10% | Nifty, re-entry peak",
+           "trail 20% | Nifty, re-entry none", "trail 20% | Nifty, re-entry peak", "trail 20% | Nifty, re-entry ma50",
+           "trail 35% | Nifty, re-entry none", "trail 35% | Nifty, re-entry peak", "vol-stop 1x | Nifty, re-entry none",
+           "trail 20% | replace random", "trail 20% | replace lowvol", "trail 20% | replace mom",
+           "Nifty 50 bought at start"]
+    se = lambda q: "--" if q["variant"] == "no stop" else f"{q['d_geo'] * 100:.1f} ({q['d_geo_se'] * 100:.1f})"  # noqa: E731
+    rows = {}
+    for n in (1, 10):
+        for v in key:
+            row = {}
+            for T in (5, 10):
+                q = r[(r["T"] == T) & (r["n"] == n) & (r["variant"] == v)].iloc[0]
+                q2 = r10[(r10["T"] == T) & (r10["n"] == n) & (r10["variant"] == v)].iloc[0]
+                row[f"{T}y diff (SE)"] = se(q)
+                row[f"{T}y P(halve)"] = pf(q["p50"])
+            for T in (5, 10):
+                q2 = r10[(r10["T"] == T) & (r10["n"] == n) & (r10["variant"] == v)].iloc[0]
+                row[f"From 2010: {T}y diff (SE)"] = se(q2)
+            lab = (v.replace("Nifty 50 bought at start", "Nifty 50 at start").replace(" | Nifty, re-entry none", "")
+                   .replace(" | Nifty, re-entry ", ", re-entry ").replace(" | replace ", ", replace ")
+                   .replace(", Nifty", ""))
+            rows[("1 stock" if n == 1 else "10 stocks", lab)] = row
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Portfolio", "Rule"]
+    write(df, cfg, "v5_tab_stop_rules_key", "Re-entry, volatility-scaled stops and replacement: change in expected "
+          "geometric return relative to holding (percentage points a year) and P(halve) (\\%).", "tab:stoprules",
+          "Holding (no stop) earns an expected geometric return of " + ", ".join(
+              f"{pf(r[(r['T'] == T) & (r['n'] == n) & (r['variant'] == 'no stop')]['cagr_geo'].iloc[0])}\\%"
+              f" ({n} stock{'s' if n > 1 else ''}, {T}y)" for n in (1, 10) for T in (5, 10)) + ". "
+          "Trail $k$: trailing stop $k$ below the running peak, proceeds to the Nifty 50 TRI unless a replacement "
+          "rule is named. From 2010: start dates from January 2010 only. Re-entry peak: buy the "
+          "stock back at the next open after it closes at or above its pre-stop peak; ma50: after it closes above "
+          "its 50-day moving average. Vol-stop 1x: stop distance equal to the stock's trailing annualised volatility. "
+          "Replace: buy another eligible stock not held (random, lowest trailing volatility, or highest 12--1 month "
+          "return) instead of the index; for one stock the lowest-volatility and momentum rules send every position "
+          "stopped on a date into the same stock and are not robust. Diff: expected geometric return minus that of holding on the same start "
+          "dates, Newey--West standard error with $12T$ lags. No tax; 0.2\\% cost per equity trade; next-open fills "
+          "with circuit locks. Full grid in Internet Appendix Tables~\\ref{tab:stoprules5y} and~\\ref{tab:stoprules10y}.")
+    fit("v5_tab_stop_rules_key", size=r"\footnotesize",
+        header=r"\multicolumn{2}{l}{} & \multicolumn{2}{c}{5 years} & \multicolumn{2}{c}{10 years} & "
+               r"\multicolumn{2}{c}{From 2010: diff (SE)} \\" + "\n" + r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}"
+               + "\n" + r"Portfolio & Rule & Diff (SE) & P(halve) & Diff (SE) & P(halve) & 5 years & 10 years \\")
     with pd.option_context("display.width", 250, "display.max_rows", 200):
         print(r.round(3).to_string(index=False))
 

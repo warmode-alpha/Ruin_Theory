@@ -1,13 +1,14 @@
 \begin{table}[!htbp]
 \centering
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{threeparttable}
-\caption{Stop rules with re-entry, volatility scaling and replacement, 10-year windows: four return measures (\%, a year) and P(halve) (\%).}
+\caption{Stop rules with re-entry, volatility scaling and replacement, 10-year windows: four return measures, as annual growth rates (\%), and P(halve) (\%).}
 \label{tab:stoprules10y}
 \begin{tabular}{llrrrrrr}
 \toprule
-Portfolio & Rule & Mean CAGR & Median CAGR & Geometric CAGR & CE(2) CAGR & P(halve) & Trades/yr \\
+Portfolio & Rule & Mean & Median & Geometric & CE(2) & P(halve) & Trades/yr \\
 \midrule
 1 stock & no stop & 15.1 & 6.8 & 1.9 & -17.2 & 56.5 & 0.0 \\
  & trail 10\% | Nifty, re-entry ma50 & 14.4 & 6.8 & 6.2 & -2.9 & 41.2 & 9.4 \\
@@ -69,7 +70,8 @@ Portfolio & Rule & Mean CAGR & Median CAGR & Geometric CAGR & CE(2) CAGR & P(hal
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item See src/ruin/v5/stop_rules.py for the rules. Mean CAGR $=(E W_T)^{1/T}-1$; median CAGR from the median terminal wealth; geometric $=\exp(E\log W_T/T)-1$; CE(2): certainty equivalent at relative risk aversion 2. Trades/yr: stop exits plus re-entries per position per year. No tax; 0.2\% cost per equity trade; next-open fills with circuit locks.
+\item Rules as in main-text Table~\ref{M-tab:stoprules}, plus volatility stops at 0.5, 1.5 and 2 times trailing volatility, and re-entry for each. Mean CAGR $=(E W_T)^{1/T}-1$; median CAGR from the median terminal wealth; geometric $=\exp(E\log W_T/T)-1$; CE(2): certainty equivalent at relative risk aversion 2. Trades/yr: stop exits plus re-entries per position per year. No tax; 0.2\% cost per equity trade; next-open fills with circuit locks.
 \end{tablenotes}
 \end{threeparttable}
+\end{adjustbox}
 \end{table}

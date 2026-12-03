@@ -13,7 +13,7 @@
   regime     Has ruin changed? P(halve) for start months before 2015 against 2015 onward, raw and market-adjusted
              (the stock's wealth relative to the Nifty 50 TRI halves), with Newey-West standard errors.
 
-Usage: python -m ruin.v5.ruin_structure [run|surv|tables]
+Usage: python -m ruin.v5.ruin_structure [run|surv|tables|paper]
 """
 from __future__ import annotations
 
@@ -232,6 +232,18 @@ def _nw_diff(y, post, lag):
     return d, newey_west_se(u, lag)
 
 
+def _cluster_boot_se(x, cluster, B=4000, seed=20261203):
+    """Bootstrap SE of a mean, resampling clusters (entry months) to allow for events that bunch in time."""
+    if len(x) < 5:
+        return np.nan
+    rng = np.random.default_rng(seed)
+    cl = pd.Series(x).groupby(cluster)
+    sums, cnts = cl.sum().to_numpy(), cl.size().to_numpy()
+    k = len(sums)
+    idx = rng.integers(0, k, size=(B, k))
+    return float((sums[idx].sum(1) / cnts[idx].sum(1)).std())
+
+
 def step_tables():
     cfg = load_config()
     proc = cfg.data.processed_dir
@@ -271,7 +283,10 @@ def step_tables():
 
     # ---- 3. surveillance ---------------------------------------------------------------------------
     sv = []
+    ev = ev[ev["ctrl_post_252"].notna()].reset_index(drop=True)   # events with a matched control
     for meas, e in [("all", ev)] + list(ev.groupby(ev["measure"].str.replace("_LT", "").str.replace("_ST", ""))):
+        dh = (e["ret_post_252"] <= -0.5).astype(float) - (e["ctrl_post_252"] <= -0.5).astype(float)
+        dse = _cluster_boot_se(dh.to_numpy(), e["entry"].dt.to_period("M").to_numpy())
         ab = {h: e[f"ret_post_{h}"] - e[f"ctrl_post_{h}"] for h in (5, 21, 126, 252)}
         sv.append({"measure": meas, "events": len(e), "median_ret_pre_252": e["ret_pre_252"].median(),
                    "median_ret_pre_63": e["ret_pre_63"].median(), "median_ret_post_252": e["ret_post_252"].median(),
@@ -282,6 +297,7 @@ def step_tables():
                    **{f"se_abn_{h}": ab[h].std() / np.sqrt(ab[h].notna().sum()) for h in ab},
                    "share_halve_after_entry": float((e["ret_post_252"] <= -0.5).mean()),
                    "ctrl_share_halve_after": float((e["ctrl_post_252"] <= -0.5).mean()),
+                   "diff_halve_after": dh.mean(), "diff_halve_after_se": dse,
                    "share_exited_within_1y": e["exited_within_252"].mean()})
     out["surv"] = pd.DataFrame(sv)
     pc = [c for c in ev.columns if c.startswith("path_")]
@@ -330,7 +346,118 @@ def step_tables():
             print(v.round(3).T.to_string() if k in ("cluster", "surv", "saturation", "corr") else v.round(3).to_string(index=False))
 
 
+def step_paper():
+    """LaTeX tables and the surveillance figure for the paper (main text: surveillance events, ruin floor;
+    Internet Appendix: clustering, regimes)."""
+    from ..plots import CAT, DOUBLE, GRID, INK2, plt, save, style
+    from ..tables import write
+    cfg = load_config()
+    tdir = PROJECT_ROOT / cfg.outputs["tables_dir"] / "v5"
+    sv = pd.read_csv(tdir / "ruin_structure_surv.csv").set_index("measure")
+    sat = pd.read_csv(tdir / "ruin_structure_saturation.csv").set_index("T")
+    corr = pd.read_csv(tdir / "ruin_structure_corr.csv").iloc[0]
+    cl = pd.read_csv(tdir / "ruin_structure_cluster.csv")
+    rg = pd.read_csv(tdir / "ruin_structure_regime.csv")
+    pf = lambda x, d=1: "--" if pd.isna(x) else f"{x * 100:.{d}f}"          # noqa: E731
+
+    # surveillance event study
+    rows = {}
+    for m, lab in (("all", "All fresh entries"), ("ASM", "ASM (short or long term)"), ("T2T", "Trade-for-trade")):
+        q = sv.loc[m]
+        rows[lab] = {"Events": f"{int(q['events'])}",
+                     "Return, year before": pf(q["median_ret_pre_252"]),
+                     "Return, 3 months before": pf(q["median_ret_pre_63"]),
+                     "Loss before entry (share)": pf(q["share_loss_pre_pooled"], 0),
+                     "Halve in year after": pf(q["share_halve_after_entry"]),
+                     "Matched stock halves": pf(q["ctrl_share_halve_after"]),
+                     "Difference": f"{q['diff_halve_after'] * 100:.1f} ({q['diff_halve_after_se'] * 100:.1f})",
+                     "Abnormal return, year after: median": pf(q["median_abn_252"]),
+                     "mean (SE)": f"{q['mean_abn_252'] * 100:.1f} ({q['se_abn_252'] * 100:.1f})"}
+    df = pd.DataFrame(rows).T
+    df.index.name = "Measure"
+    write(df.T, cfg, "v5_tab_surv_events", "Does surveillance entry cause the collapse or flag it? Event study of "
+          "fresh entries into NSE surveillance measures (\\%).", "tab:survevents",
+          "Fresh entry: a liquid, eligible stock enters ASM, GSM or trade-for-trade (T2T) with no measure in force in "
+          "the previous 252 trading days; circulars from January 2013. Returns are medians of total returns relative "
+          "to the entry-date close. Loss before entry: pooled share of the log peak-to-trough loss (peak in the year "
+          "before entry, trough before day +252) already taken at entry. Matched stock: same entry date and "
+          "market-cap tercile, nearest prior-year return, not under any measure from day $-252$ to $+252$. "
+          "Difference: flagged minus matched probability of a 50\\% fall within a year after entry; standard error "
+          "from a bootstrap over entry months. Abnormal return: flagged minus matched one-year return. GSM has only "
+          "two liquid fresh entries and is included in All.")
+    # ruin floor
+    rows = {}
+    for n in (1, 2, 3, 5, 10, 15, 20, 30, 50):
+        rows[f"{n} stock{'s' if n > 1 else ''}"] = {f"{T} year{'s' if T > 1 else ''}": pf(sat.loc[T, f"n{n}"]) for T in (1, 5, 10)}
+    rows["All eligible stocks, equal weight"] = {f"{T} year{'s' if T > 1 else ''}": pf(sat.loc[T, "ew_all"]) for T in (1, 5, 10)}
+    rows["Nifty 50 TRI"] = {f"{T} year{'s' if T > 1 else ''}": pf(sat.loc[T, "nifty"]) for T in (1, 5, 10)}
+    rows["Stocks to come within 1 point of 50 stocks"] = {f"{T} year{'s' if T > 1 else ''}": f"{int(sat.loc[T, 'n_within_1pp_of_n50'])}" for T in (1, 5, 10)}
+    df = pd.DataFrame(rows).T
+    df.index.name = "Portfolio"
+    write(df, cfg, "v5_tab_floor", "The ruin floor: probability that an equal-weight portfolio halves within the "
+          "horizon, by number of stocks (\\%).", "tab:floor",
+          f"Nested random equal-weight buy-and-hold portfolios (300 per start month; the $n$-stock portfolio holds the "
+          f"first $n$ of 50 random eligible stocks), averaged over monthly start dates; {int(sat.loc[1, 'starts'])}, "
+          f"{int(sat.loc[5, 'starts'])} and {int(sat.loc[10, 'starts'])} start months at one, five and ten years. "
+          f"Average pairwise correlation of daily returns among eligible stocks: {corr['avg_corr_calm']:.2f} in "
+          f"{int(corr['quarters_calm'])} calm quarters and {corr['avg_corr_crash']:.2f} in {int(corr['quarters_crash'])} "
+          f"quarters with the Nifty 50 at least 20\\% below its one-year high.")
+    # clustering (IA)
+    rows = {}
+    for _, q in cl.iterrows():
+        k = (f"{int(q['T'])} year{'s' if q['T'] > 1 else ''}", "1 stock" if q["n"] == 1 else "10 stocks")
+        rows[k] = {"P(halve)": pf(q["mean_p50"]), "Range": f"{pf(q['min_p50'], 0)}--{pf(q['max_p50'], 0)}",
+                   "Worst 10% starts": pf(q["share_halvings_worst10pct_starts"], 0),
+                   "Worst 10% quarters": pf(q["share_hits_in_top10pct_quarters"], 0),
+                   "R2": f"{q['r2_on_nifty_maxdd']:.2f}",
+                   "Nifty down 20%+": pf(q["share_hits_nifty_down20"], 0),
+                   "Market share": pf(q["median_mkt_share_of_loss"], 0)}
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Horizon", "Portfolio"]
+    write(df, cfg, "v5_tab_cluster", "Does ruin cluster in time? (\\%)", "tab:cluster",
+          "P(halve): mean over monthly start dates; Range: across start dates. Worst 10\\% starts: share of all halvings contributed by "
+          "the 10\\% of start months with the highest P(halve). Hit dates: calendar quarter of the first passage "
+          "(each stock counted once per date); Worst 10\\% quarters: share in the 10\\% of quarters with most hits. "
+          "R2: start-month P(halve) regressed on the Nifty 50 maximum drawdown over the window. Nifty down 20\\%+: "
+          "share of halvings at which the Nifty is at least 20\\% below its running peak since purchase. "
+          "Market share: median over halvings of beta (252 days before "
+          "purchase; 1 for portfolios) times the Nifty log return to the hit date, over the log loss at the hit. "
+          "Most frequent hit quarters, one stock, five years: " + cl.loc[(cl["T"] == 5) & (cl["n"] == 1), "top_quarters"].iloc[0]
+          + "; ten stocks: " + cl.loc[(cl["T"] == 5) & (cl["n"] == 10), "top_quarters"].iloc[0] + ".")
+    # regimes (IA)
+    rows = {}
+    for _, q in rg.iterrows():
+        rows[(f"{int(q['T'])} year{'s' if q['T'] > 1 else ''}", q["series"])] = {
+            "Before 2015": pf(q["pre"]), "2015 on": pf(q["post"]), "Diff. (SE)": f"{q['diff'] * 100:.1f} ({q['se'] * 100:.1f})",
+            "Before, ex 2007-09": pf(q["pre_ex_gfc"]), "After, ex 2019-20": pf(q["post_ex_covid"])}
+    df = pd.DataFrame(rows).T
+    df.index.names = ["Horizon", "Portfolio"]
+    write(df, cfg, "v5_tab_regime", "Has ruin changed since 2015? Probability of halving by start date (\\%).",
+          "tab:regime", f"Start months before January 2015 ({int(rg['pre_starts'].iloc[0])}) against January 2015 on "
+          "(the post sample shortens with the horizon). 1 stock vs Nifty: the stock's wealth relative to the Nifty 50 "
+          "TRI halves. Newey--West standard errors with $12T$ lags. Ex 2007--09: start months from January 2007 to "
+          "March 2009 removed; ex 2019--20: start months from January 2019 to March 2020 removed.")
+    from .latex import fit
+    for nm in ("v5_tab_regime", "v5_tab_cluster", "v5_tab_surv_events", "v5_tab_floor"):
+        fit(nm)
+    # figure: median price path around entry
+    ev = pd.read_parquet(cfg.data.processed_dir / "v5_surv_events.parquet")
+    ev = ev[ev["ctrl_post_252"].notna()]
+    pc = [c for c in ev.columns if c.startswith("path_")]
+    days = np.array([int(c[5:]) for c in pc])
+    style()
+    fig, ax = plt.subplots(figsize=(DOUBLE * 0.62, 3.0))
+    for i, (lab, e) in enumerate((("ASM", ev[ev["measure"].str.startswith("ASM")]), ("Trade-for-trade", ev[ev["measure"] == "T2T"]))):
+        ax.plot(days, ev.loc[e.index, pc].median().to_numpy(), color=CAT[i], lw=1.6, label=f"{lab} (n = {len(e)})")
+    ax.axvline(0, color=GRID, lw=0.8)
+    ax.axhline(1, color=GRID, lw=0.8)
+    ax.set_xlabel("Trading days relative to entry")
+    ax.set_ylabel("Median price / price at entry")
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+    save(fig, cfg, "fig_v5_surv_path")
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    for st in sys.argv[1:] or ["run", "surv", "tables"]:
-        {"run": step_run, "surv": step_surv, "tables": step_tables}[st]()
+    for st in sys.argv[1:] or ["run", "surv", "tables", "paper"]:
+        {"run": step_run, "surv": step_surv, "tables": step_tables, "paper": step_paper}[st]()

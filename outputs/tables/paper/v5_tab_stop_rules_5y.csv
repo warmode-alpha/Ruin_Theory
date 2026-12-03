@@ -1,4 +1,4 @@
-Portfolio,Rule,Mean CAGR,Median CAGR,Geometric CAGR,CE(2) CAGR,P(halve),Trades/yr
+Portfolio,Rule,Mean,Median,Geometric,CE(2),P(halve),Trades/yr
 1 stock,no stop,16.9,6.5,2.3,-16.3,47.7,0.0
 1 stock,"trail 10% | Nifty, re-entry ma50",14.7,7.1,6.7,-0.2,31.2,9.5
 1 stock,"trail 10% | Nifty, re-entry none",12.9,11.5,12.1,12.4,3.8,0.1

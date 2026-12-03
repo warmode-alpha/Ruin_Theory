@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Does ruin cluster in time? (\%)}
+\label{tab:cluster}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Horizon & Portfolio & P(halve) & Range & Worst 10\% starts & Worst 10\% quarters & R2 & Nifty down 20\%+ & Market share \\
+\midrule
+1 year & 1 stock & 15.9 & 0--91 & 39 & 47 & 0.73 & 34 & 9 \\
+ & 10 stocks & 5.3 & 0--99 & 97 & 93 & 0.58 & 97 & 68 \\
+\addlinespace
+5 years & 1 stock & 47.5 & 2--93 & 17 & 56 & 0.62 & 37 & -3 \\
+ & 10 stocks & 22.7 & 0--100 & 39 & 93 & 0.62 & 84 & 41 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item P(halve): mean over monthly start dates; Range: across start dates. Worst 10\% starts: share of all halvings contributed by the 10\% of start months with the highest P(halve). Hit dates: calendar quarter of the first passage (each stock counted once per date); Worst 10\% quarters: share in the 10\% of quarters with most hits. R2: start-month P(halve) regressed on the Nifty 50 maximum drawdown over the window. Nifty down 20\%+: share of halvings at which the Nifty is at least 20\% below its running peak since purchase. Market share: median over halvings of beta (252 days before purchase; 1 for portfolios) times the Nifty log return to the hit date, over the log loss at the hit. Most frequent hit quarters, one stock, five years: 2020Q1 (12%), 2008Q4 (11%), 2019Q3 (7%), 2011Q4 (6%), 2013Q3 (4%); ten stocks: 2020Q1 (22%), 2008Q4 (18%), 2013Q3 (12%), 2009Q1 (11%), 2019Q3 (10%).
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}

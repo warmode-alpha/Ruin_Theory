@@ -234,6 +234,8 @@ def step_tables():
           "before the cut-off and tested on start dates in the following two years; train CAGR is the in-sample value "
           "on each fold's training set, weighted by test size. OOS vs unhedged: difference in expected geometric "
           "return on the pooled test start dates, Newey--West SE (lag 36). Benchmarks are fixed in advance.")
+    from .latex import fit
+    fit("v5_tab_bayes_opt")
     ch = f[f["rule"] == "bo"][["fold", "n", "params", "train_g", "train_p50", "test_g", "test_p50"]]
     ch.to_csv(tdir / "bayes_opt_chosen.csv", index=False)
     with pd.option_context("display.width", 250, "display.max_colwidth", 200):

@@ -2,6 +2,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
 \begin{threeparttable}
 \caption{Bayesian optimisation of a combined protection rule for 3-year return with P(halve) $\le$ 10\%: in-sample and walk-forward out-of-sample results.}
 \label{tab:bayesopt}
@@ -26,4 +27,5 @@ Portfolio & Rule & IS CAGR & IS P(halve) & WF train CAGR & OOS CAGR & OOS P(halv
 \item The rule jointly chooses stop type and level, where stop proceeds go (T-bills or Nifty 50), a portfolio brake (trigger and share sold) and a ring-fenced T-bill bucket; objective = expected geometric return $\exp(E\log W_T/T)-1$ minus 5 $\times$ any excess of P(halve) over 10\%; Gaussian-process optimiser with expected improvement, 60 evaluations. IS: in sample, optimised and evaluated on all start dates. WF: walk-forward; OOS: out of sample. Walk-forward: for each cut-off year 2012, 2014, ..., 2022, tuned on start dates whose 3-year window ends before the cut-off and tested on start dates in the following two years; train CAGR is the in-sample value on each fold's training set, weighted by test size. OOS vs unhedged: difference in expected geometric return on the pooled test start dates, Newey--West SE (lag 36). Benchmarks are fixed in advance.
 \end{tablenotes}
 \end{threeparttable}
+\end{adjustbox}
 \end{table}
