@@ -1,0 +1,15 @@
+Portfolio,Rule,1y diff (SE),1y P(halve),3y diff (SE),3y P(halve),5y diff (SE),5y P(halve)
+1 stock,hold,--,11.6,--,29.6,--,43.1
+1 stock,exit on any measure,1.3 (1.0),9.8,1.4 (1.3),25.4,1.2 (1.2),37.4
+1 stock,exit on T2T/GSM,0.7 (0.3),11.2,1.3 (0.7),28.1,1.4 (0.6),40.8
+1 stock,ASM: halve,0.9 (0.5),10.4,1.2 (0.4),27.3,1.2 (0.2),40.3
+1 stock,ASM: 15% trailing stop,0.7 (0.7),10.3,0.6 (0.7),26.8,0.1 (0.6),39.7
+1 stock,ASM: halve; T2T/GSM: exit,1.4 (0.6),10.1,2.0 (0.8),26.2,2.0 (0.8),38.5
+1 stock,ASM: 15% trail; T2T/GSM: exit,1.1 (0.8),10.0,1.4 (1.2),25.8,1.1 (1.1),38.1
+10 stocks,hold,--,1.1,--,12.7,--,19.7
+10 stocks,exit on any measure,-0.9 (1.1),0.6,-2.2 (1.7),8.2,-2.7 (1.4),11.9
+10 stocks,exit on T2T/GSM,0.2 (0.2),1.0,-0.0 (0.4),11.3,-0.3 (0.4),16.4
+10 stocks,ASM: halve,-0.5 (0.5),0.9,-1.0 (0.7),10.9,-1.2 (0.5),16.6
+10 stocks,ASM: 15% trailing stop,-0.8 (0.8),0.8,-2.1 (1.2),9.5,-2.8 (1.1),14.3
+10 stocks,ASM: halve; T2T/GSM: exit,-0.3 (0.7),0.9,-0.9 (1.0),9.8,-1.3 (0.9),14.1
+10 stocks,ASM: 15% trail; T2T/GSM: exit,-0.6 (0.9),0.7,-2.0 (1.5),8.8,-2.6 (1.3),12.6

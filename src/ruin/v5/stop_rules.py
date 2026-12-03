@@ -111,6 +111,8 @@ def simulate(i0, H, cur0, group, v, rng, checkpoints):
     peak = PF[i0, cur].copy()
     level = _level(v["stop"], cur, i0) if v["stop"] else np.full(S, np.inf)
     exit_peak = np.full(S, np.inf)
+    trough = np.full(S, np.inf)
+    re_k = v.get("re_k", 1.0)
     pend_sell = np.zeros(S, bool)
     pend_buy = np.zeros(S, bool)
     trades = np.zeros(S)
@@ -130,6 +132,7 @@ def simulate(i0, H, cur0, group, v, rng, checkpoints):
                 inpos[idx] = False
                 out_units[idx] = proceeds / I[d]
                 exit_peak[idx] = peak[idx]
+                trough[idx] = PF[d, cur[idx]]
             else:
                 cand = _candidates(d, v["replace"], rng, cache)
                 for p, pr in zip(idx, proceeds):
@@ -163,7 +166,10 @@ def simulate(i0, H, cur0, group, v, rng, checkpoints):
         if v["reentry"] != "none":
             out = ~inpos & ~pend_buy
             if v["reentry"] == "peak":
-                pend_buy |= out & (px >= exit_peak)
+                pend_buy |= out & (px >= re_k * exit_peak)
+            elif v["reentry"] == "trough":                      # rebound of re_k from the low since the exit
+                trough = np.where(out, np.minimum(trough, px), trough)
+                pend_buy |= out & (px >= (1 + re_k) * trough)
             else:
                 pend_buy |= out & (px > MA[d, cur])
     return vals, trades

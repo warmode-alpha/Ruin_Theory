@@ -1,0 +1,7 @@
+T,rule,test_starts,cagr_geo,p50,d_geo,d_geo_se,picks
+3,no stop,141,0.17317956585774819,0.10659574468085106,0.0,0.0,2012: trail 15% | rebound 20%; 2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95; 2022: trail 20% | peak x0.95
+3,trail 20% | peak x1.00,141,0.1770995990077302,7.092198581560284e-05,0.0033358052469917984,0.024090128116875255,2012: trail 15% | rebound 20%; 2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95; 2022: trail 20% | peak x0.95
+3,walk-forward pick,141,0.15989908906588357,0.035106382978723406,-0.011384631378421868,0.013285211210730721,2012: trail 15% | rebound 20%; 2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95; 2022: trail 20% | peak x0.95
+5,no stop,93,0.16158009329039213,0.19053763440860214,0.0,0.0,2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95
+5,trail 20% | peak x1.00,93,0.16679819744135949,0.00010752688172043011,0.004482186513858001,0.02215001122628022,2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95
+5,walk-forward pick,93,0.14900409886147292,0.056989247311827966,-0.010885661433022584,0.01095034671812169,2014: trail 15% | rebound 20%; 2016: trail 15% | rebound 20%; 2018: trail 15% | rebound 20%; 2020: trail 20% | peak x0.95

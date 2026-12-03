@@ -1,0 +1,35 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Acting on surveillance entry while holding: change in expected geometric return relative to holding (percentage points a year) and P(halve) (\%), start dates from 2014.}
+\label{tab:asmrules}
+\begin{tabular}{llrrrrrr}
+\toprule
+Portfolio & Rule & 1y diff (SE) & 1y P(halve) & 3y diff (SE) & 3y P(halve) & 5y diff (SE) & 5y P(halve) \\
+\midrule
+1 stock & hold & -- & 11.6 & -- & 29.6 & -- & 43.1 \\
+ & exit on any measure & 1.3 (1.0) & 9.8 & 1.4 (1.3) & 25.4 & 1.2 (1.2) & 37.4 \\
+ & exit on T2T/GSM & 0.7 (0.3) & 11.2 & 1.3 (0.7) & 28.1 & 1.4 (0.6) & 40.8 \\
+ & ASM: halve & 0.9 (0.5) & 10.4 & 1.2 (0.4) & 27.3 & 1.2 (0.2) & 40.3 \\
+ & ASM: 15\% trailing stop & 0.7 (0.7) & 10.3 & 0.6 (0.7) & 26.8 & 0.1 (0.6) & 39.7 \\
+ & ASM: halve; T2T/GSM: exit & 1.4 (0.6) & 10.1 & 2.0 (0.8) & 26.2 & 2.0 (0.8) & 38.5 \\
+ & ASM: 15\% trail; T2T/GSM: exit & 1.1 (0.8) & 10.0 & 1.4 (1.2) & 25.8 & 1.1 (1.1) & 38.1 \\
+\addlinespace
+10 stocks & hold & -- & 1.1 & -- & 12.7 & -- & 19.7 \\
+ & exit on any measure & -0.9 (1.1) & 0.6 & -2.2 (1.7) & 8.2 & -2.7 (1.4) & 11.9 \\
+ & exit on T2T/GSM & 0.2 (0.2) & 1.0 & -0.0 (0.4) & 11.3 & -0.3 (0.4) & 16.4 \\
+ & ASM: halve & -0.5 (0.5) & 0.9 & -1.0 (0.7) & 10.9 & -1.2 (0.5) & 16.6 \\
+ & ASM: 15\% trailing stop & -0.8 (0.8) & 0.8 & -2.1 (1.2) & 9.5 & -2.8 (1.1) & 14.3 \\
+ & ASM: halve; T2T/GSM: exit & -0.3 (0.7) & 0.9 & -0.9 (1.0) & 9.8 & -1.3 (0.9) & 14.1 \\
+ & ASM: 15\% trail; T2T/GSM: exit & -0.6 (0.9) & 0.7 & -2.0 (1.5) & 8.8 & -2.6 (1.3) & 12.6 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Start months from January 2014 (141, 117 and 93 at one, three and five years). Holding earns 5.8\% (1 stock, 1y), 6.6\% (1 stock, 3y), 6.0\% (1 stock, 5y), 15.5\% (10 stocks, 1y), 17.1\% (10 stocks, 3y), 16.2\% (10 stocks, 5y). A measure applies on its effective date; the signal is taken at that close and executed at the next tradable open; proceeds go to the Nifty 50 TRI and are not reinvested in the stock. Halve: sell half the position at the first ASM entry while held. 15\% trailing stop: from the first ASM entry, sell the whole position if it closes 15\% below its highest close since entry. T2T/GSM: entry into trade-for-trade settlement or GSM. Newey--West standard errors with $12T$ lags. No purchase screen; 0.2\% cost per trade.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
