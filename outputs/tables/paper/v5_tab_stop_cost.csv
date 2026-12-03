@@ -1,0 +1,13 @@
+Portfolio,Stop,1y mean,1y median,1y geometric,5y mean,5y median,5y geometric,10y mean,10y median,10y geometric
+1 stock,trail 10% to T-bills,-10.2,+0.0,+5.1,-9.8,-0.5,+4.2,-8.2,-0.4,+4.6
+1 stock,trail 20% to T-bills,-5.2,-1.7,+5.7,-8.7,-1.1,+4.2,-7.8,-0.8,+4.5
+1 stock,trail 35% to T-bills,-2.0,-2.7,+3.7,-6.5,-2.9,+3.7,-6.5,-1.8,+4.3
+1 stock,trail 10% to Nifty,-4.1,+4.4,+8.8,-4.0,+5.0,+9.2,-2.5,+5.1,+9.6
+1 stock,trail 20% to Nifty,-1.3,+1.3,+8.1,-3.4,+4.2,+9.0,-2.2,+4.8,+9.5
+1 stock,trail 35% to Nifty,-0.2,-1.2,+5.1,-2.5,+2.2,+7.9,-1.6,+3.6,+9.0
+10 stocks,trail 10% to T-bills,-10.3,-3.1,-2.8,-9.8,-6.4,-5.9,-8.3,-6.5,-5.9
+10 stocks,trail 20% to T-bills,-5.2,-0.4,+0.0,-8.7,-5.9,-5.3,-7.8,-6.3,-5.7
+10 stocks,trail 35% to T-bills,-2.0,+0.2,+0.5,-6.5,-5.3,-4.3,-6.6,-5.8,-4.9
+10 stocks,trail 10% to Nifty,-4.1,+0.9,+0.8,-4.0,-1.0,-0.9,-2.5,-0.9,-0.9
+10 stocks,trail 20% to Nifty,-1.3,+1.9,+2.0,-3.4,-0.8,-0.6,-2.3,-0.8,-0.7
+10 stocks,trail 35% to Nifty,-0.2,+1.3,+1.5,-2.5,-0.9,-0.4,-1.7,-0.8,-0.5

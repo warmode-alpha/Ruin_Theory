@@ -1,0 +1,41 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Walk-forward test of placing stops by characteristic: ten-stock portfolios, three-year windows (\% a year; P(halve) in \%).}
+\label{tab:stopwherewf}
+\begin{tabular}{llrrrr}
+\toprule
+Rule & Where the stop is placed & Stocks with a stop & Geometric return & Diff. vs no stops (SE) & P(halve) \\
+\midrule
+20\% stop & by market & 77 & 15.8 & -1.3 (2.7) & 6.8 \\
+ & by momentum & 56 & 16.5 & -0.7 (1.8) & 3.3 \\
+ & by rs\_index & 56 & 16.5 & -0.7 (1.8) & 3.2 \\
+ & by rs\_sector & 67 & 15.5 & -1.6 (2.2) & 3.2 \\
+ & by sector & 56 & 16.6 & -0.6 (2.2) & 1.4 \\
+ & by size & 72 & 16.1 & -1.0 (2.7) & 1.2 \\
+ & by trend & 73 & 16.8 & -0.4 (2.3) & 1.7 \\
+ & by volatility & 55 & 17.3 & -0.0 (2.1) & 2.0 \\
+ & no stops & 0 & 17.3 & -- & 10.9 \\
+ & stop on every stock & 100 & 15.1 & -1.8 (3.0) & 0.0 \\
+\addlinespace
+20\% stop, buy back & by market & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by momentum & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by rs\_index & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by rs\_sector & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by sector & 64 & 17.8 & +0.5 (1.9) & 1.4 \\
+ & by size & 96 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by trend & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+ & by volatility & 83 & 18.1 & +0.7 (2.3) & 0.3 \\
+ & no stops & 0 & 17.3 & -- & 10.9 \\
+ & stop on every stock & 100 & 17.7 & +0.4 (2.4) & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item At each cut-off year 2012, 2014, ..., 2022 and for each characteristic, the stop is kept only for stocks in segments where it raised mean three-year terminal wealth on start dates whose window ended before the cut-off; portfolios formed in the next two years apply it to their members in those segments. 100 random ten-stock portfolios per start date; Newey--West SE with 36 lags.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
