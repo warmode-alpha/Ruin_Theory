@@ -146,6 +146,7 @@ def build(market):
         ok = (listed >= 126) & (tr >= 0.95 * listed) & (medv >= thr[i0]) & np.isfinite(Pv[i0]) & TR[i0]
         elig[s] = np.where(ok)[0]
     np.savez_compressed(PROC / f"{market}.npz", P=Pv.astype(np.float64), I=I.to_numpy(float),
+                        V=np.where(TR, Vusd, np.nan).astype(np.float32),
                         cal=cal.values.astype("datetime64[ns]"), cols=np.array(P.columns, dtype=str))
     pd.DataFrame([(s, j) for s, js in elig.items() for j in js], columns=["start", "j"]).to_parquet(
         PROC / f"{market}_elig.parquet")
@@ -158,6 +159,7 @@ def load(market):
     G["P"] = z["P"]
     G["I"] = pd.Series(z["I"]).ffill().to_numpy()
     G["cal"] = pd.DatetimeIndex(z["cal"])
+    G["V"] = z["V"] if "V" in z.files else None
     e = pd.read_parquet(PROC / f"{market}_elig.parquet")
     G["elig"] = {s: g["j"].to_numpy() for s, g in e.groupby("start")}
     q = pd.Series(G["I"], index=G["cal"]).resample("QE").last()
@@ -356,6 +358,197 @@ def step_tables(markets):
     return s
 
 
+# ---------------------------------------------------------------------------
+# floor: why is India's floor higher?  Shapley decomposition of the 5-year halving rate of the
+# broad equal-weight portfolio into drift, average stock volatility, average correlation and shape
+# ---------------------------------------------------------------------------
+FLOOR_FACTORS = ("drift", "stock_vol", "corr", "shape")
+
+
+def _ew_series():
+    """Daily log return of the equal-weight portfolio of eligible stocks, bought at each month start and held
+    to the next (buy-and-hold within the month), plus the average single-stock daily volatility."""
+    P, cal = G["P"], G["cal"]
+    starts = sorted(G["elig"])
+    idx = [cal.get_loc(x) for x in starts]
+    lr, svol = [], []
+    for a, b, s in zip(idx[:-1], idx[1:], starts[:-1]):
+        js = G["elig"][s]
+        seg = P[a:b + 1, js]
+        ok = np.isfinite(seg).all(0)
+        if ok.sum() < 30:
+            continue
+        W = seg[:, ok] / seg[0, ok]
+        v = W.mean(1)
+        lr.append(pd.Series(np.diff(np.log(v)), index=cal[a + 1:b + 1]))
+        d = np.diff(np.log(seg[:, ok]), axis=0)
+        svol.append(np.std(d, axis=0).mean() * np.sqrt(len(d)))      # sum of daily variance over the month
+    l = pd.concat(lr)
+    l = l[~l.index.duplicated()]
+    return l, np.sqrt(np.mean(np.square(svol)) / 21)               # average stock daily vol
+
+
+def _halve5(l, step=21):
+    c = np.concatenate([[0.0], np.cumsum(l)])
+    H = 252 * 5
+    out = []
+    for i in range(0, len(c) - H, step):
+        out.append((c[i:i + H + 1] - c[i]).min() <= np.log(0.5))
+    return float(np.mean(out))
+
+
+def floor_inputs(mkt):
+    load(mkt)
+    l, sv = _ew_series()
+    mu, sp = l.mean(), l.std()
+    rho = min(1.0, (sp / sv) ** 2)
+    z = ((l - mu) / sp).to_numpy()
+    y = np.add.reduceat(l.to_numpy(), np.arange(0, len(l), 252))[:-1]
+    vr = y.var() / (252 * l.var())
+    return {"market": mkt, "mu": mu, "sp": sp, "sv": sv, "rho": rho, "z": z, "vr1y": vr, "p_actual": _halve5(l.to_numpy())}
+
+
+def _synth(f, base, other, use_base):
+    g = lambda k: base[k] if k in use_base else other[k]            # noqa: E731
+    sig = g("sv") * np.sqrt(g("rho"))
+    return g("mu") + sig * g("z")
+
+
+def step_floor(markets):
+    from itertools import combinations
+    from math import factorial
+    keys = {"drift": "mu", "stock_vol": "sv", "corr": "rho", "shape": "z"}
+    inp = {m: floor_inputs(m) for m in markets}
+    ind = inp["india"]
+    rows = []
+    for m, o in inp.items():
+        # v(S): factors in S take India's value, the rest the market's own; total gap = v(all) - v(none)
+        def v(S):
+            use = {keys[k] for k in S}
+            return _halve5(_synth(None, ind, o, use))
+        n = len(FLOOR_FACTORS)
+        cache = {}
+        for r in range(n + 1):
+            for S in combinations(FLOOR_FACTORS, r):
+                cache[frozenset(S)] = v(S)
+        phi = {}
+        for k in FLOOR_FACTORS:
+            rest = [x for x in FLOOR_FACTORS if x != k]
+            tot = 0.0
+            for r in range(n):
+                for S in combinations(rest, r):
+                    w = factorial(r) * factorial(n - r - 1) / factorial(n)
+                    tot += w * (cache[frozenset(S) | {k}] - cache[frozenset(S)])
+            phi[k] = tot
+        rng = np.random.default_rng(20261204)
+        lo = o["mu"] + o["sp"] * o["z"]
+        p_iid = float(np.mean([_halve5(rng.permutation(lo)) for _ in range(20)]))
+        rows.append({"market": m, "p_actual": o["p_actual"], "p_iid": p_iid, "p_model_own": cache[frozenset()],
+                     "p_model_india": cache[frozenset(FLOOR_FACTORS)],
+                     "drift_ann": o["mu"] * 252, "port_vol_ann": o["sp"] * np.sqrt(252),
+                     "stock_vol_ann": o["sv"] * np.sqrt(252), "implied_corr": o["rho"], "vr1y": o["vr1y"],
+                     **{f"phi_{k}": phi[k] for k in FLOOR_FACTORS}})
+    out = pd.DataFrame(rows)
+    # composition and period checks on the 30-stock floor
+    comp = []
+    for m in markets:
+        load(m)
+        comp.append({"market": m, **_floor_variants()})
+    out = out.merge(pd.DataFrame(comp), on="market")
+    out.to_csv(TDIR / "xmarket_floor.csv", index=False)
+    step_floor_latex()
+    with pd.option_context("display.width", 250, "display.max_columns", 40, "display.float_format", "{:.3f}".format):
+        print(out.set_index("market").T)
+
+
+def _floor_variants(n=30, draws=200):
+    """30-stock 5-year halving: all eligible; the 100 most traded eligible stocks; the lower half by trailing
+    volatility; start months outside 2007-01..2009-03."""
+    P, cal = G["P"], G["cal"]
+    res = {"all": [], "top100": [], "lowvol": [], "exgfc": []}
+    rng = np.random.default_rng(7)
+    for s, js in G["elig"].items():
+        i0 = cal.get_loc(s)
+        if i0 + 1260 > len(cal) - 1 or len(js) < 60:
+            continue
+        seg = P[i0:i0 + 1261, js]
+        ok = np.isfinite(seg).all(0)
+        js2, W = js[ok], seg[:, ok] / seg[0, ok]
+        pre = P[i0 - 252:i0 + 1, js2]
+        lr = np.diff(np.log(pre), axis=0)
+        vol = np.nanstd(lr, axis=0)
+        V = G.get("V")
+        liq = V[i0 - 252:i0, js2] if V is not None else None
+        def p(cols):
+            if len(cols) < n:
+                return np.nan
+            pk = np.stack([rng.choice(cols, n, replace=False) for _ in range(draws)])
+            return float((W[:, pk].mean(2).min(0) <= 0.5).mean())
+        allc = np.arange(len(js2))
+        res["all"].append(p(allc))
+        if liq is not None:
+            med = np.nanmedian(liq, axis=0)
+            res["top100"].append(p(np.argsort(-np.nan_to_num(med, nan=-1))[:100]))
+        res["lowvol"].append(p(np.where(vol <= np.nanmedian(vol))[0]))
+        if not (pd.Timestamp("2007-01-01") <= s <= pd.Timestamp("2009-03-31")):
+            res["exgfc"].append(res["all"][-1])
+    return {f"floor30_{k}": float(np.nanmean(v)) if v else np.nan for k, v in res.items()}
+
+
+def step_floor_latex():
+    from ..v5.latex import fit
+    f = pd.read_csv(TDIR / "xmarket_floor.csv").set_index("market")
+    f = f.loc[[m for m in ALL if m in f.index]]
+    pc = lambda v: "--" if pd.isna(v) else f"{100 * v:.1f}"                  # noqa: E731
+    sg = lambda v: "--" if pd.isna(v) else f"{100 * v:+.1f}"                 # noqa: E731
+    rows = [
+        ("\\multicolumn{%d}{l}{\\emph{30-stock floor, P(halve within 5 years), \\%%}}" % (len(f) + 1), None),
+        ("All eligible stocks", lambda r: pc(r.floor30_all)),
+        ("100 most traded stocks", lambda r: pc(r.floor30_top100)),
+        ("Less volatile half", lambda r: pc(r.floor30_lowvol)),
+        ("Start months ex 2007--09", lambda r: pc(r.floor30_exgfc)),
+        ("\\multicolumn{%d}{l}{\\emph{Equal-weight market portfolio (bought monthly), annualised}}" % (len(f) + 1), None),
+        ("Mean log return (\\%)", lambda r: pc(r.drift_ann)),
+        ("Average single-stock volatility (\\%)", lambda r: pc(r.stock_vol_ann)),
+        ("Implied average correlation", lambda r: f"{r.implied_corr:.2f}"),
+        ("Portfolio volatility (\\%)", lambda r: pc(r.port_vol_ann)),
+        ("One-year variance ratio", lambda r: f"{r.vr1y:.2f}"),
+        ("P(halve within 5 years), actual (\\%)", lambda r: pc(r.p_actual)),
+        ("P(halve), same returns reshuffled (\\%)", lambda r: pc(r.p_iid)),
+        ("\\multicolumn{%d}{l}{\\emph{Contribution to India's higher P(halve), percentage points (Shapley)}}" % (len(f) + 1), None),
+        ("Drift", lambda r: sg(r.phi_drift)),
+        ("Single-stock volatility", lambda r: sg(r.phi_stock_vol)),
+        ("Correlation", lambda r: sg(r.phi_corr)),
+        ("Sequence of returns", lambda r: sg(r.phi_shape)),
+        ("Total gap", lambda r: sg(r.p_model_india - r.p_model_own)),
+    ]
+    head = " & ".join([""] + [LABEL[m] for m in f.index]) + " \\\\"
+    body = []
+    for lab, fn in rows:
+        if fn is None:
+            body.append(("\\addlinespace\n" if body else "") + lab + " \\\\")
+        elif lab in ("Drift", "Single-stock volatility", "Correlation", "Sequence of returns", "Total gap"):
+            body.append(" & ".join([lab] + ["--" if m == "india" else fn(r) for m, r in zip(f.index, f.itertuples())]) + " \\\\")
+        else:
+            body.append(" & ".join([lab] + [fn(r) for r in f.itertuples()]) + " \\\\")
+    note = ("Top panel: nested random 30-stock equal-weight buy-and-hold portfolios as in Table~\\ref{tab:xmarket}, drawn from all "
+            "eligible stocks, from the 100 with the highest median traded value over the previous year, or from the half with "
+            "the lower trailing one-year volatility (200 draws per start, so the first row differs slightly from "
+            "Table~\\ref{tab:xmarket}). Lower panels: the equal-weight portfolio of all eligible stocks, bought at "
+            "each month start and held for the month; its daily log return is written as drift $+$ (average stock volatility "
+            "$\\times\\sqrt{\\text{implied correlation}}$) $\\times$ standardised sequence. Reshuffled: the same daily returns in "
+            "random order (20 permutations), which removes serial dependence and crash clustering. Shapley: each factor in turn "
+            "is set to India's value, averaging over the order; the four contributions add up to the total gap between India "
+            "and the market in the five-year halving rate of this portfolio.")
+    tex = ["\\begin{table}[!htbp]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}", "\\begin{threeparttable}",
+           "\\caption{Why is India's ruin floor higher? Composition, period and a decomposition of the market portfolio.}",
+           "\\label{tab:floorwhy}", "\\begin{tabular}{l" + "r" * len(f) + "}", "\\toprule", head, "\\midrule", *body,
+           "\\bottomrule", "\\end{tabular}", "\\begin{tablenotes}\\footnotesize", "\\item " + note,
+           "\\end{tablenotes}", "\\end{threeparttable}", "\\end{table}"]
+    (PROJECT_ROOT / load_config().outputs["tables_dir"] / "paper" / "v6_tab_floor_why.tex").write_text("\n".join(tex) + "\n")
+    fit("v6_tab_floor_why", size="\\footnotesize")
+
+
 LABEL = {"india": "India", "india_survivors": "India, survivors", "brazil": "Brazil", "korea": "Korea",
          "taiwan": "Taiwan", "indonesia": "Indonesia", "south_africa": "S.~Africa", "us": "US"}
 INDEX_NAME = {"india": "Nifty 50 TRI", "brazil": "Ibovespa (TR)", "korea": "KOSPI", "taiwan": "TAIEX",
@@ -449,6 +642,7 @@ def step_text():
         "N10Q_RANGE": rng("share_n10_hits_top10pct_quarters", p0), "N10Q_IN": p0(i.share_n10_hits_top10pct_quarters),
         "N1DD_RANGE": rng("share_n1_hits_idx_down20", p0), "N1DD_IN": p0(i.share_n1_hits_idx_down20),
         "N1DD_INS": p0(j.share_n1_hits_idx_down20),
+        "N1DD_US": p0(s.loc["us", "share_n1_hits_idx_down20"]) if "us" in s.index else "--",
         "STOP_LIST": "; ".join(f"{nm[m]} {p(s.loc[m, 'bh10_p50'])}\\% to {p(s.loc[m, 'stop10_p50'])}\\%" for m in mk)
                      + f" (India {p(i.bh10_p50)}\\% to {p(i.stop10_p50)}\\%)",
         "IDX_BR": p(s.loc["brazil", "p50_5y_index"]), "IDX_TW": p(s.loc["taiwan", "p50_5y_index"]),
@@ -456,7 +650,8 @@ def step_text():
                               for m in mk),
         "GEO_IN": sp(i.stop_minus_bh_geo), "GEO_INS": sp(j.stop_minus_bh_geo),
     }
-    for m, k in (("brazil", "BR"), ("taiwan", "TW"), ("korea", "KR"), ("indonesia", "ID"), ("south_africa", "ZA")):
+    for m, k in (("brazil", "BR"), ("taiwan", "TW"), ("korea", "KR"), ("indonesia", "ID"), ("south_africa", "ZA"),
+                 ("us", "US")):
         rep[f"D_{k}"], rep[f"SE_{k}"] = sp(s.loc[m, "diff_n1"]), f"{100 * s.loc[m, 'diff_n1_se']:.1f}"
     if "us" in s.index:
         u = s.loc["us"]
@@ -465,6 +660,24 @@ def step_text():
                               f"{p(u.p50_5y_n30)}\\% for thirty, against {p(u.p50_5y_index)}\\% for the S\\&P~500")
     else:
         rep["US_SENTENCE"] = "no developed-market benchmark (US prices could not be downloaded in time)"
+    fl = pd.read_csv(TDIR / "xmarket_floor.csv").set_index("market")
+    ff = [m for m in foreign if m in fl.index]
+    fi = fl.loc["india"]
+    frng = lambda col, f=p: f"{f(fl.loc[ff, col].min())}--{f(fl.loc[ff, col].max())}"     # noqa: E731
+    phi3 = fl.loc[ff, ["phi_drift", "phi_stock_vol", "phi_corr"]].sum(axis=1)
+    rep.update({
+        "TOP100_IN": p(fi.floor30_top100), "TOP100_US": p(fl.loc["us", "floor30_top100"]), "TOP100_RANGE": frng("floor30_top100") + "\\%",
+        "EXGFC_IN": p(fi.floor30_exgfc), "EXGFC_RANGE": frng("floor30_exgfc") + "\\%",
+        "DRIFT_IN": p(fi.drift_ann), "DRIFT_RANGE": frng("drift_ann"),
+        "SVOL_IN": f"{100 * fi.stock_vol_ann:.0f}", "SVOL_RANGE": frng("stock_vol_ann", lambda v: f"{100 * v:.0f}"),
+        "CORR_IN": f"{fi.implied_corr:.2f}", "CORR_RANGE": frng("implied_corr", lambda v: f"{v:.2f}"),
+        "PHI3_MIN": sp(phi3.min()), "PHI3_MAX": sp(phi3.max()),
+        "SHAPE_RANGE": frng("phi_shape", sp).replace("--", " to "),
+        "PACT_IN": p(fi.p_actual), "IID_IN": p(fi.p_iid), "IID_RANGE": frng("p_iid"),
+        "VR_IN": f"{fi.vr1y:.2f}", "VR_ID": f"{fl.loc['indonesia', 'vr1y']:.2f}",
+        "VR_MR": "--".join(f"{v:.2f}" for v in (fl.loc[["brazil", "korea", "taiwan"], "vr1y"].min(),
+                                                 fl.loc[["brazil", "korea", "taiwan"], "vr1y"].max())),
+    })
     t = (PROJECT_ROOT / "paper" / "templates" / "sec_xmarket.tex.in").read_text()
     for k, v in rep.items():
         t = t.replace(f"__{k}__", v)
@@ -473,8 +686,8 @@ def step_text():
 
 
 if __name__ == "__main__":
-    steps = [a for a in sys.argv[1:] if a in ("build", "run", "tables", "latex", "text")] or ["build", "run", "tables", "latex", "text"]
+    steps = [a for a in sys.argv[1:] if a in ("build", "run", "tables", "latex", "text", "floor")] or ["build", "run", "tables", "latex", "text"]
     mk = [a for a in sys.argv[1:] if a in ALL] or ALL
     for st in steps:
         {"build": lambda m: [build(x) for x in m], "run": step_run, "tables": step_tables,
-         "latex": lambda m: step_latex(), "text": lambda m: step_text()}[st](mk)
+         "latex": lambda m: step_latex(), "text": lambda m: step_text(), "floor": step_floor}[st](mk)

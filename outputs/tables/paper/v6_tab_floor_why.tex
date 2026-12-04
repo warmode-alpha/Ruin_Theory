@@ -1,0 +1,41 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Why is India's ruin floor higher? Composition, period and a decomposition of the market portfolio.}
+\label{tab:floorwhy}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & India & Brazil & Korea & Taiwan & Indonesia & S.~Africa & US \\
+\midrule
+\multicolumn{8}{l}{\emph{30-stock floor, P(halve within 5 years), \%}} \\
+All eligible stocks & 18.7 & 6.4 & 9.6 & 6.3 & 6.5 & 3.0 & 9.9 \\
+100 most traded stocks & 8.3 & 6.4 & 6.4 & 11.0 & 7.5 & 3.1 & 9.8 \\
+Less volatile half & 7.8 & 2.4 & 4.1 & 3.7 & 0.9 & 7.1 & 5.6 \\
+Start months ex 2007--09 & 10.5 & 0.6 & 4.8 & 0.1 & 6.5 & 3.4 & 2.5 \\
+\addlinespace
+\multicolumn{8}{l}{\emph{Equal-weight market portfolio (bought monthly), annualised}} \\
+Mean log return (\%) & 11.6 & 9.4 & 12.8 & 10.9 & 8.3 & 13.5 & 11.7 \\
+Average single-stock volatility (\%) & 40.8 & 38.3 & 41.3 & 33.8 & 42.1 & 34.6 & 43.9 \\
+Implied average correlation & 0.30 & 0.32 & 0.30 & 0.35 & 0.28 & 0.54 & 0.28 \\
+Portfolio volatility (\%) & 22.5 & 21.6 & 22.5 & 19.8 & 22.4 & 25.4 & 23.3 \\
+One-year variance ratio & 1.24 & 0.75 & 0.76 & 0.67 & 2.06 & 1.11 & 0.63 \\
+P(halve within 5 years), actual (\%) & 22.7 & 7.7 & 6.8 & 6.9 & 8.8 & 3.1 & 9.7 \\
+P(halve), same returns reshuffled (\%) & 2.2 & 0.7 & 2.1 & 0.1 & 1.7 & 0.0 & 0.2 \\
+\addlinespace
+\multicolumn{8}{l}{\emph{Contribution to India's higher P(halve), percentage points (Shapley)}} \\
+Drift & -- & -2.0 & +0.4 & -0.6 & -4.7 & +5.0 & +0.3 \\
+Single-stock volatility & -- & +2.1 & -0.3 & +9.2 & -1.9 & +13.4 & -5.1 \\
+Correlation & -- & -1.4 & +0.2 & -4.0 & +1.6 & -19.6 & +2.4 \\
+Sequence of returns & -- & +16.4 & +15.7 & +11.2 & +18.9 & +20.8 & +15.5 \\
+Total gap & -- & +15.0 & +15.9 & +15.8 & +13.9 & +19.6 & +13.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Top panel: nested random 30-stock equal-weight buy-and-hold portfolios as in Table~\ref{tab:xmarket}, drawn from all eligible stocks, from the 100 with the highest median traded value over the previous year, or from the half with the lower trailing one-year volatility (200 draws per start, so the first row differs slightly from Table~\ref{tab:xmarket}). Lower panels: the equal-weight portfolio of all eligible stocks, bought at each month start and held for the month; its daily log return is written as drift $+$ (average stock volatility $\times\sqrt{\text{implied correlation}}$) $\times$ standardised sequence. Reshuffled: the same daily returns in random order (20 permutations), which removes serial dependence and crash clustering. Shapley: each factor in turn is set to India's value, averaging over the order; the four contributions add up to the total gap between India and the market in the five-year halving rate of this portfolio.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}

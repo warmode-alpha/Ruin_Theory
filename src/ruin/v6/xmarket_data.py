@@ -112,7 +112,8 @@ def step_prices(markets):
     for m in markets:
         if (RAW / f"{m}_index.parquet").exists():
             continue
-        u = pd.read_csv(RAW / f"{m}_universe.csv")
+        u = pd.read_csv(RAW / f"{m}_universe.csv", dtype={"symbol": str}, keep_default_na=False)
+        u = u[u["symbol"] != ""]
         c, v = download(u["symbol"].tolist())
         c.to_parquet(RAW / f"{m}_close.parquet")
         v.to_parquet(RAW / f"{m}_volume.parquet")
