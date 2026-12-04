@@ -1,0 +1,48 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Do the India findings hold elsewhere? The same ruin statistics in six markets.}
+\label{tab:xmarket}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & India & India, survivors & Brazil & Korea & Taiwan & Indonesia & S.~Africa \\
+\midrule
+\multicolumn{8}{l}{\emph{Sample}} \\
+Eligible stocks per start (median) & 635 & 516 & 107 & 473 & 570 & 103 & 113 \\
+Five-year start months & 181 & 181 & 175 & 195 & 194 & 161 & 195 \\
+\addlinespace
+\multicolumn{8}{l}{\emph{(a) Ruin floor: P(halve within 5 years), \%}} \\
+1 stock & 47.9 & 44.0 & 40.0 & 40.0 & 26.8 & 51.3 & 36.3 \\
+10 stocks & 22.8 & 20.1 & 11.8 & 14.1 & 6.9 & 15.9 & 8.4 \\
+30 stocks & 18.6 & 17.1 & 8.7 & 9.7 & 6.2 & 10.1 & 2.9 \\
+All eligible, equal weight & 16.6 & 16.0 & 8.6 & 7.2 & 5.7 & 5.0 & 0.0 \\
+Market index & 2.8 & 2.8 & 5.7 & 2.1 & 6.2 & 4.3 & 0.0 \\
+Avg.\ pairwise corr., calm / crash quarters & 0.22 / 0.37 & 0.22 / 0.37 & 0.19 / 0.27 & 0.18 / 0.29 & 0.24 / 0.41 & 0.18 / 0.29 & 0.13 / 0.18 \\
+\addlinespace
+\multicolumn{8}{l}{\emph{(b) Source of ruin: share of 5-year halvings, \%}} \\
+1 stock: index $\geq$20\% below peak at hit & 37 & 38 & 58 & 65 & 60 & 34 & 32 \\
+10 stocks: hit in worst 10\% of quarters & 88 & 92 & 93 & 98 & 100 & 88 & 99 \\
+10 stocks: index $\geq$20\% below peak at hit & 84 & 89 & 98 & 100 & 100 & 95 & 91 \\
+\addlinespace
+\multicolumn{8}{l}{\emph{(c) 20\% trailing stop, buy back at old peak; 10 stocks, 5 years}} \\
+P(halve), buy and hold (\%) & 23.0 & 20.0 & 11.6 & 14.0 & 6.9 & 15.3 & 8.3 \\
+P(halve), with rule (\%) & 3.5 & 3.6 & 6.5 & 2.7 & 5.3 & 2.8 & 0.3 \\
+Geometric return, rule minus hold (pp, SE) & +1.7 (1.4) & -0.1 (1.2) & +0.3 (0.8) & -1.8 (1.2) & -1.1 (0.7) & +2.1 (0.7) & +1.9 (0.8) \\
+\addlinespace
+\multicolumn{8}{l}{\emph{(d) Has ruin fallen? P(halve within 5 years), \%, starts before 2015 / from 2015}} \\
+1 stock & 50.2 / 45.1 & 44.3 / 43.5 & 50.3 / 28.6 & 33.7 / 48.8 & 33.5 / 17.4 & 45.1 / 57.6 & 26.3 / 49.8 \\
+1 stock, ex 2007--09 / ex 2019--20 & 43.2 / 44.8 & 36.4 / 43.1 & 47.1 / 26.7 & 26.5 / 49.1 & 26.4 / 18.4 & 42.4 / 55.6 & 23.1 / 49.6 \\
+10 stocks & 22.6 / 23.1 & 20.0 / 20.3 & 21.6 / 0.8 & 10.1 / 19.5 & 11.9 / 0.0 & 9.6 / 22.3 & 0.8 / 18.6 \\
+10 stocks, ex 2007--09 / ex 2019--20 & 7.9 / 25.0 & 5.0 / 22.1 & 9.7 / 0.5 & 0.8 / 21.0 & 1.1 / 0.0 & 1.2 / 20.4 & 0.0 / 20.2 \\
+Change, 1 stock (pp, NW SE) & -5.1 (11.9) & -0.9 (12.3) & -21.7 (4.3) & +15.2 (8.7) & -16.0 (7.5) & +12.5 (3.5) & +23.5 (7.9) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item India: CMIE Prowess, every NSE firm including the 660 that exited (delisting returns as in Section~\ref{sec:data}). India, survivors: the same data restricted to the firms still listed in September 2026, with no exits, which is what a free source such as Yahoo Finance gives. Other markets: Yahoo Finance adjusted closes of the common stocks listed on the main exchange in December 2026 (US: a random 2,000 of 5,512 NYSE and Nasdaq listings; Brazil: one share class per firm), so they are survivorship-biased like the India survivors column. Identical engine for every column: monthly starts from August 2005, eligibility on the previous 252 days (listed on at least 126, traded on at least 95\% of them, median traded value at least USD 100,000 in 2026 dollars), equal-weight buy-and-hold, 300 nested random portfolios per start; the stop rule uses 100 ten-stock portfolios, next-close fills, 0.2\% cost per trade and moves proceeds to the index. Crash quarters: index at least 20\% below its one-year high. SEs are Newey--West with 60 monthly lags. Indices: India Nifty 50 TRI; Brazil Ibovespa (TR); Korea KOSPI; Taiwan TAIEX; Indonesia JCI; S.~Africa JSE Top 40. KOSPI, TAIEX, JCI and the JSE Top 40 are price indices, which understate the index's return but not, in a crash, its drawdown.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
