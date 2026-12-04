@@ -28,10 +28,10 @@ MARKETS = {
     "korea": dict(ex=["KSC"], pat=r"^\d{5}0\.KS$", index="^KS11"),                         # KOSPI, price
     "taiwan": dict(ex=["TAI"], pat=r"^[1-9]\d{3}\.TW$", index="^TWII"),                    # TAIEX, price
     "indonesia": dict(ex=["JKT"], pat=r"^[A-Z]{4}\.JK$", index="^JKSE"),                   # JCI, price
-    "south_africa": dict(ex=["JNB"], pat=r"^[A-Z0-9]{2,5}\.JO$", index="^J203.JO"),        # JSE All Share
+    "south_africa": dict(ex=["JNB"], pat=r"^[A-Z0-9]{2,5}\.JO$", index="^J200.JO"),        # JSE Top 40, price
     "us": dict(ex=["NYQ", "NMS", "NGM", "NCM"], pat=r"^[A-Z]{1,5}$", index="^SP500TR"),     # S&P 500 TR
 }
-INDEX_FALLBACK = {"south_africa": ["^J203.JO", "^JN0U.JO", "STX40.JO"], "us": ["^SP500TR", "^GSPC"]}
+INDEX_FALLBACK = {"us": ["^SP500TR", "^GSPC"]}
 
 
 def universe(market: str) -> pd.DataFrame:

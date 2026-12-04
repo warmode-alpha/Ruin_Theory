@@ -359,7 +359,7 @@ def step_tables(markets):
 LABEL = {"india": "India", "india_survivors": "India, survivors", "brazil": "Brazil", "korea": "Korea",
          "taiwan": "Taiwan", "indonesia": "Indonesia", "south_africa": "S.~Africa", "us": "US"}
 INDEX_NAME = {"india": "Nifty 50 TRI", "brazil": "Ibovespa (TR)", "korea": "KOSPI", "taiwan": "TAIEX",
-              "indonesia": "JCI", "south_africa": "JSE All Share", "us": "S\\&P 500 TR"}
+              "indonesia": "JCI", "south_africa": "JSE Top 40", "us": "S\\&P 500 TR"}
 
 
 def step_latex():
@@ -414,9 +414,10 @@ def step_latex():
             "buy-and-hold, 300 nested random portfolios per start; the stop rule uses 100 ten-stock portfolios, next-close "
             "fills, 0.2\\% cost per trade and moves proceeds to the index. Crash quarters: index at least 20\\% below its "
             "one-year high. SEs are Newey--West with 60 monthly lags. Indices: " + idx + ". KOSPI, TAIEX, JCI and the JSE "
-            "All Share are price indices, which understate the index's return but not, in a crash, its drawdown.")
+            "Top 40 are price indices, which understate the index's return but not, in a crash, its drawdown.")
     tex = ["\\begin{table}[!htbp]", "\\centering", "\\small", "\\setlength{\\tabcolsep}{4pt}", "\\begin{threeparttable}",
-           "\\caption{Do the India findings hold elsewhere? The same ruin statistics in seven markets.}",
+           "\\caption{Do the India findings hold elsewhere? The same ruin statistics in %s markets.}"
+           % ["", "one", "two", "three", "four", "five", "six", "seven", "eight"][len([m for m in s.index if m != "india_survivors"])],
            "\\label{tab:xmarket}", "\\begin{tabular}{l" + "r" * len(s) + "}", "\\toprule", head, "\\midrule", *body,
            "\\bottomrule", "\\end{tabular}", "\\begin{tablenotes}\\footnotesize", "\\item " + note,
            "\\end{tablenotes}", "\\end{threeparttable}", "\\end{table}"]
@@ -425,9 +426,55 @@ def step_latex():
     fit("v6_tab_xmarket", size="\\footnotesize")
 
 
+def step_text():
+    """Fill paper/templates/sec_xmarket.tex.in with numbers from xmarket_summary.csv (no hand-typed numbers)."""
+    s = pd.read_csv(TDIR / "xmarket_summary.csv").set_index("market")
+    foreign = [m for m in MARKETS if m in s.index and m != "us"]
+    p = lambda v: f"{100 * v:.1f}"                                          # noqa: E731
+    p0 = lambda v: f"{100 * v:.0f}"                                         # noqa: E731
+    sp = lambda v: f"{100 * v:+.1f}".replace("+", "$+$").replace("-", "$-$")  # noqa: E731
+    rng = lambda col, f=p, unit="\\%": f"{f(s.loc[foreign, col].min())}--{f(s.loc[foreign, col].max())}{unit}"  # noqa: E731
+    i, j = s.loc["india"], s.loc["india_survivors"]
+    nm = {"brazil": "Brazil", "korea": "Korea", "taiwan": "Taiwan", "indonesia": "Indonesia",
+          "south_africa": "South Africa", "us": "the US"}
+    mk = [m for m in MARKETS if m in s.index]
+    rep = {
+        "G_N1": f"{100 * (i.p50_5y_n1 - j.p50_5y_n1):.1f}", "P_N1": p(i.p50_5y_n1), "P_N1S": p(j.p50_5y_n1),
+        "G_N10": f"{100 * (i.p50_5y_n10 - j.p50_5y_n10):.1f}", "G_N30": f"{100 * (i.p50_5y_n30 - j.p50_5y_n30):.1f}",
+        "D_N1S": sp(j.diff_n1), "D_N1": sp(i.diff_n1),
+        "FLOOR_RANGE": rng("p50_5y_n30"), "P_N30": p(i.p50_5y_n30), "P_N30S": p(j.p50_5y_n30),
+        "EW_RANGE": rng("p50_5y_ew_all"), "EW_IN": p(i.p50_5y_ew_all),
+        "CORR_CALM_RANGE": rng("corr_calm", lambda v: f"{v:.2f}", ""),
+        "CORR_CRASH_RANGE": rng("corr_crash", lambda v: f"{v:.2f}", ""),
+        "N10Q_RANGE": rng("share_n10_hits_top10pct_quarters", p0), "N10Q_IN": p0(i.share_n10_hits_top10pct_quarters),
+        "N1DD_RANGE": rng("share_n1_hits_idx_down20", p0), "N1DD_IN": p0(i.share_n1_hits_idx_down20),
+        "N1DD_INS": p0(j.share_n1_hits_idx_down20),
+        "STOP_LIST": "; ".join(f"{nm[m]} {p(s.loc[m, 'bh10_p50'])}\\% to {p(s.loc[m, 'stop10_p50'])}\\%" for m in mk)
+                     + f" (India {p(i.bh10_p50)}\\% to {p(i.stop10_p50)}\\%)",
+        "IDX_BR": p(s.loc["brazil", "p50_5y_index"]), "IDX_TW": p(s.loc["taiwan", "p50_5y_index"]),
+        "GEO_LIST": ", ".join(f"{nm[m]} {sp(s.loc[m, 'stop_minus_bh_geo'])} (SE {100 * s.loc[m, 'stop_minus_bh_geo_se']:.1f})"
+                              for m in mk),
+        "GEO_IN": sp(i.stop_minus_bh_geo), "GEO_INS": sp(j.stop_minus_bh_geo),
+    }
+    for m, k in (("brazil", "BR"), ("taiwan", "TW"), ("korea", "KR"), ("indonesia", "ID"), ("south_africa", "ZA")):
+        rep[f"D_{k}"], rep[f"SE_{k}"] = sp(s.loc[m, "diff_n1"]), f"{100 * s.loc[m, 'diff_n1_se']:.1f}"
+    if "us" in s.index:
+        u = s.loc["us"]
+        rep["US_SENTENCE"] = ("the US as a developed-market benchmark. In the US the same statistics give a five-year "
+                              f"halving probability of {p(u.p50_5y_n1)}\\% for one stock, {p(u.p50_5y_n10)}\\% for ten and "
+                              f"{p(u.p50_5y_n30)}\\% for thirty, against {p(u.p50_5y_index)}\\% for the S\\&P~500")
+    else:
+        rep["US_SENTENCE"] = "no developed-market benchmark (US prices could not be downloaded in time)"
+    t = (PROJECT_ROOT / "paper" / "templates" / "sec_xmarket.tex.in").read_text()
+    for k, v in rep.items():
+        t = t.replace(f"__{k}__", v)
+    assert "__" not in t.replace("\\_\\_", ""), [w for w in t.split() if "__" in w]
+    (PROJECT_ROOT / load_config().outputs["tables_dir"] / "paper" / "v6_sec_xmarket.tex").write_text(t)
+
+
 if __name__ == "__main__":
-    steps = [a for a in sys.argv[1:] if a in ("build", "run", "tables", "latex")] or ["build", "run", "tables", "latex"]
+    steps = [a for a in sys.argv[1:] if a in ("build", "run", "tables", "latex", "text")] or ["build", "run", "tables", "latex", "text"]
     mk = [a for a in sys.argv[1:] if a in ALL] or ALL
     for st in steps:
         {"build": lambda m: [build(x) for x in m], "run": step_run, "tables": step_tables,
-         "latex": lambda m: step_latex()}[st](mk)
+         "latex": lambda m: step_latex(), "text": lambda m: step_text()}[st](mk)
