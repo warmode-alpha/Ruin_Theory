@@ -1,0 +1,30 @@
+,,n = 1,n = 1,n = 1,n = 10,n = 10,n = 10
+,,P50,P70,dG,P50,P70,dG
+A,Unhedged buy-and-hold,47.7,28.7,2.3,22.7,2.4,13.4
+A,Trailing stop 30% (next open),0.7,0.3,+3.9 (3.4),0.0,0.0,-4.7 (2.7)
+A,"~~same, filled at trigger close",0.1,0.0,+4.1 (3.4),0.0,0.0,-4.5 (2.7)
+A,Trailing stop 20%,0.3,0.1,+4.2 (3.4),0.0,0.0,-5.3 (2.7)
+A,Stop 30% below cost,1.2,0.5,+2.6 (2.6),0.0,0.0,-3.3 (1.7)
+A,Brake: halve exposure at -20% from peak,4.1,0.1,+5.5 (1.9),0.1,0.0,-2.1 (1.1)
+A,Volatility target 20%,11.3,2.0,+4.9 (2.0),8.5,0.2,-1.7 (1.0)
+A,Quarter Kelly,0.2,0.1,+4.5 (3.2),0.0,0.0,-4.3 (2.2)
+A,T-bill bucket 20%,31.7,6.1,+4.2 (1.1),5.2,0.0,-0.7 (0.4)
+A,T-bill bucket 30%,18.6,0.0,+4.9 (1.4),0.6,0.0,-1.1 (0.7)
+A,"Nifty puts, 10% OTM, quarterly",44.3,25.9,-1.9 (0.5),12.9,0.7,-2.1 (0.5)
+A,"~~same, premiums x1.5",47.2,28.3,-4.2 (0.8),17.9,1.5,-4.4 (0.8)
+A,"Nifty collar (put 10%, call 10% OTM)",42.7,24.7,-1.5 (0.2),8.3,0.3,-1.6 (0.2)
+A,Single-stock puts 15% OTM (F&O names),45.0,26.2,-1.2 (0.1),18.5,1.1,-1.7 (0.2)
+A,Exit on Nifty 500 deletion,44.1,25.1,+0.8 (0.7),18.6,1.8,-0.4 (0.4)
+A,Trailing stop 30% + bucket 20%,0.4,0.0,+4.3 (3.4),0.0,0.0,-4.8 (2.7)
+A,Brake + Nifty puts,5.8,0.1,+3.0 (1.7),0.0,0.0,-4.7 (0.8)
+A,Reference: Nifty 50 TRI at start,2.8,0.0,+9.3 (2.3),--,--,--
+B,Unhedged buy-and-hold,43.1,24.5,6.0,19.5,1.4,16.2
+B,Surveillance screen at purchase,40.9,22.8,+0.8 (0.2),17.8,1.2,+0.1 (0.1)
+B,~~+ exit on surveillance entry,34.9,15.0,-1.8 (1.9),5.6,0.0,-4.7 (1.8)
+B,~~+ exit on Nifty 500 deletion,31.4,12.5,-1.5 (2.3),3.8,0.0,-5.1 (2.1)
+B,Screens + trailing stop 30%,0.3,0.1,-0.2 (4.6),0.0,0.0,-8.0 (3.8)
+B,Screens + stop + bucket 20%,0.2,0.0,+0.0 (4.6),0.0,0.0,-8.2 (3.8)
+B,Screens + brake + Nifty collar,2.3,0.0,-1.6 (4.0),0.0,0.0,-8.8 (3.0)
+B,Screens + volatility target,4.1,0.2,+0.3 (3.5),2.4,0.0,-6.1 (2.1)
+B,Screens + stop + collar + bucket 20%,0.2,0.0,-2.1 (5.0),0.0,0.0,-10.3 (4.1)
+B,Screens + single-stock puts + Nifty puts,27.1,9.8,-4.8 (2.7),0.8,0.0,-8.8 (2.3)

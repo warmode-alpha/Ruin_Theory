@@ -1,0 +1,40 @@
+Characteristic at purchase,Segment,Holding P(halve),Stop: wealth change (SE),P(halve) change,Buy back at peak,Relative to Nifty,Relative to sector
+All stocks,all,49,-30 (22),-42,-6,-31,-32
+Size,Large,29,-2 (6),-24,+3,-2,-6
+Size,Micro,66,-50 (39),-58,-18,-51,-49
+Size,Mid,39,-21 (14),-34,+3,-24,-24
+Size,Small,50,-30 (20),-44,-4,-29,-32
+Sector,Auto & transport equipment,44,-118 (46),-36,-68,-117,-122
+Sector,Banks,49,+15 (26),-44,+21,+15,+9
+Sector,Building materials,34,-53 (33),-24,-40,-52,-51
+Sector,Chemicals,35,-52 (17),-30,-26,-53,-51
+Sector,Construction & real estate,69,+17 (41),-61,+26,+17,+9
+Sector,Consumer goods,32,-54 (27),-26,-23,-54,-55
+Sector,"Energy, mining & power",46,-17 (60),-40,+1,-18,-23
+Sector,Food & agriculture,40,-29 (24),-34,-8,-36,-37
+Sector,IT,46,-89 (23),-36,-39,-91,-84
+Sector,Machinery & electronics,53,-101 (76),-44,-55,-102,-108
+Sector,Metals,61,-46 (65),-53,-16,-44,-51
+Sector,Other financials,50,-36 (29),-46,-9,-37,-37
+Sector,Other manufacturing,54,-24 (36),-47,+0,-25,-29
+Sector,Pharma,35,-83 (30),-27,-19,-85,-80
+Sector,Services,57,+31 (15),-49,+31,+30,+29
+Sector,Textiles,64,+20 (20),-56,+29,+12,+9
+Sector,Trading,42,-12 (13),-36,+10,-13,-6
+Sector,Transport & telecom,56,+40 (23),-50,+37,+37,+33
+Trend,above 200-day average,43,-30 (15),-35,-7,-31,-33
+Trend,below 200-day average,56,-24 (28),-51,-0,-25,-27
+12-1 momentum,high,44,-30 (15),-37,-3,-32,-33
+12-1 momentum,low,57,-29 (34),-51,-6,-30,-32
+12-1 momentum,middle,42,-34 (21),-37,-12,-34,-36
+"vs Nifty, 12m",middle,43,-33 (21),-37,-12,-33,-35
+"vs Nifty, 12m",strong vs Nifty,43,-30 (15),-37,-3,-32,-33
+"vs Nifty, 12m",weak vs Nifty,58,-29 (34),-52,-6,-30,-32
+"vs sector, 12m",middle,43,-32 (23),-37,-11,-32,-34
+"vs sector, 12m",strong vs sector,44,-30 (15),-38,-4,-32,-33
+"vs sector, 12m",weak vs sector,56,-31 (31),-50,-6,-32,-33
+Volatility,high,65,-20 (35),-58,+4,-21,-21
+Volatility,low,30,-34 (10),-24,-13,-35,-38
+Volatility,middle,50,-35 (24),-44,-9,-36,-38
+Market,Nifty above 200-day average,50,-29 (20),-43,-6,-28,-31
+Market,Nifty below 200-day average,45,-33 (21),-39,-5,-37,-37

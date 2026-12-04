@@ -1,0 +1,37 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{Has ruin changed since 2015? Probability of halving by start date (\%).}
+\label{tab:regime}
+\begin{tabular}{llrrrrr}
+\toprule
+Horizon & Portfolio & Before 2015 & 2015 on & Diff. (SE) & Before, ex 2007-09 & After, ex 2019-20 \\
+\midrule
+1 year & 1 stock & 21.4 & 11.7 & -9.7 (7.1) & 14.1 & 8.4 \\
+ & 1 stock, vs Nifty & 17.5 & 10.6 & -6.9 (4.1) & 14.2 & 9.2 \\
+ & 10 stocks & 10.7 & 1.1 & -9.6 (7.8) & 0.4 & 0.1 \\
+ & all-stock EW & 10.0 & 0.0 & -10.0 (7.7) & 0.0 & 0.0 \\
+ & Nifty 50 & 5.0 & 0.0 & -5.0 (4.2) & 0.0 & 0.0 \\
+\addlinespace
+3 years & 1 stock & 44.1 & 30.7 & -13.4 (12.3) & 36.6 & 28.1 \\
+ & 1 stock, vs Nifty & 43.2 & 34.1 & -9.1 (9.0) & 41.0 & 34.6 \\
+ & 10 stocks & 21.9 & 14.1 & -7.8 (15.0) & 6.8 & 14.2 \\
+ & all-stock EW & 19.0 & 9.5 & -9.5 (15.3) & 1.4 & 11.1 \\
+ & Nifty 50 & 5.0 & 0.0 & -5.0 (4.0) & 0.0 & 0.0 \\
+\addlinespace
+5 years & 1 stock & 50.0 & 44.5 & -5.5 (11.9) & 43.0 & 44.1 \\
+ & 1 stock, vs Nifty & 53.9 & 49.4 & -4.5 (9.4) & 51.6 & 52.4 \\
+ & 10 stocks & 23.0 & 22.4 & -0.6 (14.1) & 8.2 & 24.1 \\
+ & all-stock EW & 19.0 & 12.3 & -6.7 (14.0) & 1.4 & 15.2 \\
+ & Nifty 50 & 5.0 & 0.0 & -5.0 (3.7) & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Start months before January 2015 (100) against January 2015 on (the post sample shortens with the horizon). 1 stock vs Nifty: the stock's wealth relative to the Nifty 50 TRI halves. Newey--West standard errors with $12T$ lags. Ex 2007--09: start months from January 2007 to March 2009 removed; ex 2019--20: start months from January 2019 to March 2020 removed.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}

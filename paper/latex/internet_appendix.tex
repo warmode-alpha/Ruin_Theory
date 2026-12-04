@@ -6,6 +6,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{threeparttable}
+\usepackage{adjustbox}
 \usepackage{setspace}
 \usepackage[section]{placeins}
 \usepackage[authoryear,round]{natbib}
@@ -68,6 +69,57 @@ Three results hold. First, every rule removes 90\% losses: this is mechanical, b
 
 The 30\% trailing stop triggers on 98\% of ten-year paths, so in practice it converts the stock into the index after its first 30\% decline. Its outcome is therefore close to the index minus the loss incurred before conversion, which explains why it ranks second. Against holding the stock the rule raises median ten-year wealth from 2.11 to 2.89, but the relevant benchmark for an investor who is willing to sell into the index is to buy the index in the first place. Exit rules are a tool for an investor who is already concentrated---for example because of promoter, employee or inherited holdings---and cannot diversify at the outset; for that investor they remove the wipe-out tail at a cost in expected wealth.
 
+
+\section{Hedging levers at one and ten years}\label{app:hedges}
+Tables~\ref{tab:hedges1y} and~\ref{tab:hedges10y} repeat Table~\ref{M-tab:hedges} of the main text at one and ten years. At one year a single stock halves with probability 16.1\% unhedged and ten-stock portfolios with 5.3\%, almost all of it in 2008 start dates; the ranking of levers is the same. At ten years only about two independent windows are available, and Panel~B (from 2014) has 31 start months. Full results for every horizon, portfolio size (1, 5, 10) and lever, with per-start diagnostics, are in \texttt{outputs/tables/v5/}.
+
+\input{\tabdir/v5_tab_hedges_1y.tex}
+\input{\tabdir/v5_tab_hedges_10y.tex}
+\FloatBarrier
+
+\section{Which stop-loss level maximises return?}\label{app:stopsweep}
+Tables~\ref{tab:stopsweep5y} and~\ref{tab:stopsweep10y} and Fig.~\ref{fig:stopsweep} sweep trailing stops from 10\% to 50\% below the running peak and fixed stops from 10\% to 50\% below cost. Execution is as in main-text Section~\ref{M-sec:hedge-design}: next tradable open, circuit locks respected, 0.2\% cost, no re-entry into the same stock. Two assumptions for the proceeds bracket what an investor would do: hold them in T-bills, or reinvest them at once in the Nifty~50 TRI.
+
+\emph{Single stock: the tighter the stop, the higher the return.} Over five years expected geometric return rises from 2.3\% a year without a stop to 12.1\% with a 10\% trailing stop and proceeds in the Nifty, and to 6.6--6.7\% with proceeds in T-bills (10--20\% trailing). The 10\% stop triggers on 99.8\% of five-year paths, so the ``best stop'' is in effect a rule to swap the stock for the index within weeks; it earns about what buying the index at the start earns (12.2\%, main-text Table~\ref{M-tab:hedges}), with a 3.8\% probability of halving that comes from the index itself. Looser stops leave more single-stock risk and earn less: at 30\% the Nifty variant earns 11.2\% with an 11.2\% probability of halving.
+
+\emph{Ten stocks: no stop raises return; 30--40\% into the index is the best trade-off.} Without a stop a ten-stock portfolio earns 13.4\% a year over five years and halves with probability 22.3\%. Every stop lowers return. With proceeds in T-bills the cost is 3--6 points a year. With proceeds in the Nifty the cost is small and flat between 25\% and 40\%: a 35\% trailing stop earns 12.9\% (0.4 points less, standard error 1.6) and cuts the probability of halving to 5.0\%; at ten years it costs 0.5 points (0.2) and cuts halving from 21.7\% to 6.7\%. Tighter stops sell diversified holdings in ordinary corrections and give up the small-stock premium; looser ones leave more ruin for no extra return.
+
+\input{\tabdir/v5_tab_stop_sweep_5y.tex}
+\input{\tabdir/v5_tab_stop_sweep_10y.tex}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_v5_stop_sweep.pdf}
+\caption{Expected geometric return over five years by trailing-stop level, with proceeds held in T-bills or reinvested in the Nifty~50 TRI. Dashed line: no stop.}
+\label{fig:stopsweep}
+\end{figure}
+\FloatBarrier
+
+\section{Can Bayesian optimisation find a better rule?}\label{app:bayesopt}
+The stop sweep varies one parameter. Here a Gaussian-process Bayesian optimiser (Mat\'ern 5/2 kernel, expected improvement, 16 Sobol and 44 guided evaluations) jointly chooses the stop type (none, trailing, fixed from cost) and level (5--60\%), where stop proceeds go (T-bills or the Nifty~50 TRI), a portfolio brake (trigger 10--50\% below peak, share sold 0--100\%) and a ring-fenced T-bill bucket (0--50\%, which for one stock is the position cap). The objective is three-year expected geometric return, penalised when the probability of halving exceeds 10\%. To measure overfitting the rule is tuned walk-forward: for each cut-off year 2012, 2014, \ldots, 2022 it is tuned on start dates whose window ends before the cut-off and tested on the next two years of start dates. Four rules fixed in advance are evaluated on the same test dates (Table~\ref{tab:bayesopt}).
+
+The optimiser always sends stop proceeds to the index, and for a single stock it almost always picks a very tight stop (5--7\% in five of six folds). Everything else is unstable across folds: the chosen bucket ranges from 0\% to 50\%, the ten-stock stop from 6\% to 39\%, and the brake is on in some folds and off in others. This instability is the signature of fitting noise. Out of sample the optimised rule does not beat the simple rules: for a single stock it adds 4.6 points a year over holding (standard error 3.7), against 6.5 for a 10\% trailing stop into the Nifty; for ten stocks it costs 2.5 points, against 1.0 for a 35\% trailing stop into the Nifty, and it does not even beat that rule in sample on the full sample. The higher out-of-sample than training returns reflect the calmer test periods after 2012, not skill. A practitioner should therefore fix a simple rule from the sweep rather than optimise a multi-parameter one on two decades of one market.
+
+\input{\tabdir/v5_tab_bayes_opt.tex}
+\FloatBarrier
+
+\section{Stop rules with re-entry, volatility scaling and replacement}\label{app:stoprules}
+Full grid behind main-text Table~\ref{M-tab:stoprules}: trailing stops of 10\%, 20\% and 35\% into the Nifty~50 TRI with no re-entry, re-entry at the pre-stop peak or above the 50-day moving average; volatility-scaled stops at 0.5 to 2 times trailing volatility; and replacement of a stopped stock by a random, lowest-volatility or highest-momentum eligible stock. Four return measures are reported side by side: the arithmetic mean favours holding because a few multibaggers dominate it, while the median, geometric and certainty-equivalent returns favour stops for a single stock. For a single stock, rules that replace by lowest volatility or highest momentum send every stopped position on a date into the same stock and are not robust. No tax.
+
+\input{\tabdir/v5_tab_stop_rules_5y.tex}
+\input{\tabdir/v5_tab_stop_rules_10y.tex}
+
+Tables~\ref{tab:reentrygrid} and~\ref{tab:reentrywf} test whether the return edge of the stop with buy-back is robust to the stop level and the buy-back trigger, and whether choosing them on past data helps (main-text Section~\ref{M-sec:hedges}).
+
+\input{\tabdir/v5_tab_reentry_grid.tex}
+\input{\tabdir/v5_tab_reentry_wf.tex}
+\FloatBarrier
+
+\section{When does ruin happen, and has it changed?}\label{app:timing}
+Table~\ref{tab:cluster} supports main-text Section~\ref{M-sec:cluster} and Table~\ref{tab:regime} supports Section~\ref{M-sec:regime}.
+
+\input{\tabdir/v5_tab_cluster.tex}
+\input{\tabdir/v5_tab_regime.tex}
+\FloatBarrier
 
 \section{Robustness checks}\label{app:robust}
 \paragraph{Penny, SME and corporate-action filters.} Excluding penny stocks (close below Rs~10 at purchase), NSE SME-platform stocks, or both, changes no headline probability by more than 0.6 percentage points (ten-year single-stock halving 56.5\%, 90\% loss 20.8\% without either group). Excluding every stock with an unadjusted demerger or capital reduction gives 56.2\% and 20.9\%. The results are not driven by the smallest or most error-prone securities.

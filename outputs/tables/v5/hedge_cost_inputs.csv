@@ -1,0 +1,10 @@
+,value
+nifty_put_premium_pa_mean,0.03474453427179236
+nifty_call_premium_pa_mean,0.031205983899133188
+ss_put_premium_pa_mean,0.10720397404763042
+ss_put_coverage_share,0.31238342142526054
+stop_tr30_trigger_rate_1y,0.6079661576131068
+stop_unsold_within_1y,0.0016115080258696972
+del_exit_rate_1y,0.04360108636854854
+surv_entry_rate_1y,0.146075618037108
+screen_excluded_share,0.22947378146194455

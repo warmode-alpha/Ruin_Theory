@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{threeparttable}
+\caption{The ruin floor: probability that an equal-weight portfolio halves within the horizon, by number of stocks (\%).}
+\label{tab:floor}
+\begin{tabular}{lrrr}
+\toprule
+Portfolio & 1 year & 5 years & 10 years \\
+\midrule
+1 stock & 15.9 & 47.5 & 56.5 \\
+2 stocks & 10.2 & 38.1 & 45.2 \\
+3 stocks & 8.0 & 32.8 & 38.5 \\
+5 stocks & 6.2 & 27.7 & 30.2 \\
+10 stocks & 5.3 & 22.7 & 21.9 \\
+15 stocks & 5.1 & 20.8 & 19.0 \\
+20 stocks & 4.9 & 19.6 & 17.9 \\
+30 stocks & 4.9 & 18.4 & 16.7 \\
+50 stocks & 4.8 & 17.5 & 15.9 \\
+All eligible stocks, equal weight & 4.4 & 16.0 & 16.0 \\
+Nifty 50 TRI & 2.2 & 2.8 & 4.2 \\
+Stocks to come within 1 point of 50 stocks & 7 & 30 & 30 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Nested random equal-weight buy-and-hold portfolios (300 per start month; the $n$-stock portfolio holds the first $n$ of 50 random eligible stocks), averaged over monthly start dates; 229, 181 and 119 start months at one, five and ten years. Average pairwise correlation of daily returns among eligible stocks: 0.22 in 73 calm quarters and 0.37 in 5 quarters with the Nifty 50 at least 20\% below its one-year high.
+\end{tablenotes}
+\end{threeparttable}
+\end{adjustbox}
+\end{table}
