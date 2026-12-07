@@ -4,7 +4,16 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v6 (Dec 2026): do the findings hold in other markets? — read this first
+
+## v8 (Dec 2026): India vs six markets, two-page observational summary — read this first
+
+Asked by the author (2026-12-07): a comparison of India vs the v6 markets (Brazil, Korea, Taiwan, Indonesia, South Africa, US) on return variability and risk of ruin, purely observational (no hypotheses on why), as a two-pager with figures to build on. Branch `claude/project-thread-nuwnlq` (built on v6 branch `claude/project-thread-p47y9a`, PR #5).
+- Output: `outputs/v8_compare/india_vs_markets_summary.pdf` (2 pages: ruin by portfolio size 5y/1y, Table 1 India vs each market, variability strip chart, reshuffle/floor panels, data caveats). Copy in project files `final_v8/`.
+- Code: `src/ruin/v8/compare_figures.py` (figures + `figure_data_*.csv` + `india_vs_market_table.csv`) and `src/ruin/v8/compare_pdf.py` (reportlab; every number in the text is read from the CSVs). Inputs are only the committed v6 CSVs in `outputs/tables/v6/` (xmarket_summary, xmarket_floor, hyp_quickstats, hyp_sequence_tests), so no Prowess/Yahoo download is needed to rebuild: `PYTHONPATH=src python -m ruin.v8.compare_figures && PYTHONPATH=src python -m ruin.v8.compare_pdf` (needs matplotlib, pandas, reportlab, pillow).
+- Headline observations: 5y halving, 1 stock India 47.9% (survivors 44.0%) vs 26.8-51.3% (2nd of 7); 10 stocks 22.8% vs 6.9-15.9%; 30 stocks 18.6% vs 2.9-10.1%; 1->30 stocks removes 61% of single-stock ruin in India vs 73-92% elsewhere. Index ruin is typical (2.8% vs 0-7.1%); the equal-weight all-stock market is not (16.6% vs 0-9.7%). Volatility, drift and correlation levels are inside the foreign range; persistence is not (VR 1m 1.77 vs 0.99-1.32; time >30% below peak 34% vs 3-11%; longest spell 537 vs 123-209 days). 1-year ruin: India at the top of the range, not outside it.
+- Not done (by design): no causal explanation. Foreign data are survivor-only; compare against the "India survivors" row.
+
+## v6 (Dec 2026): do the findings hold in other markets?
 
 Asked by the author (2026-12-04): "compare with similar markets to check if this holds true". Branch `claude/project-thread-p47y9a` (built on v5 branch `claude/project-thread-4l1j7f`).
 - Code: `src/ruin/v6/xmarket_data.py` (Yahoo download: every common stock listed today on the main exchange; US = random 2,000 of 5,512 NYSE/Nasdaq listings; raw in `data/raw/xmarket/`, git-ignored), `src/ruin/v6/xmarket.py` (one engine for every market: `python -m ruin.v6.xmarket build run tables latex text [market ...]`, ~3 min per market on 4 cores). India columns need the Prowess panel (`python -m ruin download`, `clean --skip-audit`, `python -m ruin.v4.run panel`).
