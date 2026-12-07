@@ -52,7 +52,7 @@ N_DRAWS = 300
 N_STOP = 100
 COST = 0.002
 FX = {"india": "INR=X", "brazil": "BRL=X", "korea": "KRW=X", "taiwan": "TWD=X", "indonesia": "IDR=X",
-      "south_africa": "ZAR=X", "us": None}
+      "south_africa": "ZAR=X", "china": "CNY=X", "in_yahoo": "INR=X", "us": None}
 ALL = ["india", "india_survivors"] + list(MARKETS)
 G: dict = {}
 

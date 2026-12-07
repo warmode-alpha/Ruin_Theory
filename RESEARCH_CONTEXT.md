@@ -4,7 +4,15 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v6 (Dec 2026): do the findings hold in other markets? — read this first
+## v7 (Dec 2026): why is India riskier? hypotheses v3 — read this first
+
+Asked by the author (2026-12-07): testable hypotheses (macro, micro, SD, MAD, semi-deviation, downside risk) for why India is riskier than Brazil, China and Indonesia; author will pick which to validate. Branch `claude/project-thread-88mr4w` (built on v6 branch). Live doc https://claude.ai/artifact/1aBNpd7qHKJhDrcckjKkqx; repo copy `paper/hypotheses_v3_india_riskier.md`. No heavy tests run yet.
+- Code: `src/ruin/v7/hyp_stock_stats.py` (like-for-like Yahoo survivors: `in_yahoo` = NSE listings today, `china` = random 2,000 of 5,222 SSE/SZSE, `brazil`, `indonesia`; stock SD/MAD/semi-dev, EW all/top-100/rest persistence, downside/upside variance ratios, block-shuffle ruin, floors), `src/ruin/v7/hyp_dist_stats.py` (index-level, local and USD). Markets `china` and `in_yahoo` added to `src/ruin/v6/xmarket_data.py` / `xmarket.py` FX map. Raw in `data/raw/xmarket/` (git-ignored). Macro: `data/external/worldbank/wdi_4mkts_2005_2024.csv` (fetched via WebFetch; cloud proxy blocks api.worldbank.org).
+- Findings: India not riskier on daily dispersion (stock SD 41.9 vs 37.7-46.1; EW semi-dev 17.2 vs 16.1-23.2); riskier on persistence (EW VR1y 2.83 vs 0.75-2.05; 1y downside deviation 28.7% vs 12.7-22.7) and ruin (EW 5y halving 19.9 vs 7.7-8.8; 30-stock floor 15.8 vs 6.4-8.3; top-100 floor ordinary 7.9). Daily shuffle: India lowest ruin (0.6). Beyond-quarter dependence +9.4pp India vs China -6.9 (mean-reverts). China: more volatile, more limit hits (3.8% vs 2.1%), faster diffusion (delayed beta 0.11 vs 0.25), still half India's floor.
+- Chain: H1 domestic credit cycle (NPL 5%+ 2015-21, peak 10%) / H2 valuation bust (mcap/GDP 98%) -> H3 RBI cannot ease (hikes 2010-11, 2013, 2018) -> H4 credit-dependent small-cap earnings (preferred) vs H5 slow diffusion, H6 bands, H7 forced selling (all weakened by quick stats) -> signature -> ruin. Test order A (free macro panel) -> B (data in hand) -> C (needs Prowess balance sheets/EPS/P/E) -> D counterfactual floor.
+- Data note: install `pyarrow` before starting a Yahoo download (installing it mid-run breaks the final parquet write).
+
+## v6 (Dec 2026): do the findings hold in other markets?
 
 Asked by the author (2026-12-04): "compare with similar markets to check if this holds true". Branch `claude/project-thread-p47y9a` (built on v5 branch `claude/project-thread-4l1j7f`).
 - Code: `src/ruin/v6/xmarket_data.py` (Yahoo download: every common stock listed today on the main exchange; US = random 2,000 of 5,512 NYSE/Nasdaq listings; raw in `data/raw/xmarket/`, git-ignored), `src/ruin/v6/xmarket.py` (one engine for every market: `python -m ruin.v6.xmarket build run tables latex text [market ...]`, ~3 min per market on 4 cores). India columns need the Prowess panel (`python -m ruin download`, `clean --skip-audit`, `python -m ruin.v4.run panel`).

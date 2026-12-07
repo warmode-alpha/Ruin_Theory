@@ -29,6 +29,9 @@ MARKETS = {
     "taiwan": dict(ex=["TAI"], pat=r"^[1-9]\d{3}\.TW$", index="^TWII"),                    # TAIEX, price
     "indonesia": dict(ex=["JKT"], pat=r"^[A-Z]{4}\.JK$", index="^JKSE"),                   # JCI, price
     "south_africa": dict(ex=["JNB"], pat=r"^[A-Z0-9]{2,5}\.JO$", index="^J200.JO"),        # JSE Top 40, price
+    "in_yahoo": dict(ex=["NSI"], pat=r"^[A-Z0-9&\-]+\.NS$", index="^CRSLDX"),           # India survivors (Nifty 500)
+    "china": dict(ex=["SHH", "SHZ"], pat=r"^(60\d{4}\.SS|68\d{4}\.SS|00\d{4}\.SZ|30\d{4}\.SZ)$",
+                  index="000001.SS"),                                                     # SSE Composite, price
     "us": dict(ex=["NYQ", "NMS", "NGM", "NCM"], pat=r"^[A-Z]{1,5}$", index="^SP500TR"),     # S&P 500 TR
 }
 INDEX_FALLBACK = {"us": ["^SP500TR", "^GSPC"]}
@@ -100,8 +103,8 @@ def step_universe(markets):
     RAW.mkdir(parents=True, exist_ok=True)
     for m in markets:
         u = universe(m)
-        if m == "us":                      # 5,500 US listings: a random 2,000 keeps the download feasible
-            u.to_csv(RAW / "us_universe_full.csv", index=False)
+        if m in ("us", "china"):           # 5,000+ listings: a random 2,000 keeps the download feasible
+            u.to_csv(RAW / f"{m}_universe_full.csv", index=False)
             u = u.sample(2000, random_state=20261204)
         u.to_csv(RAW / f"{m}_universe.csv", index=False)
         print(m, len(u))
