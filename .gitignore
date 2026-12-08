@@ -20,3 +20,9 @@ paper/v9/*.log
 paper/v9/*.bbl
 paper/v9/*.blg
 paper/v9/*.out
+
+# v10 per-portfolio units (derived from licensed Prowess prices)
+outputs/tables/v10/units.parquet
+paper/v10/*.aux
+paper/v10/*.log
+paper/v10/*.out

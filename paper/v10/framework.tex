@@ -1,0 +1,224 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[labelformat=empty,skip=3pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=14pt}
+\graphicspath{{figures/}}
+\input{generated/numbers.tex}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\sm}{\small}
+\definecolor{boxgray}{HTML}{F3F3F3}
+
+\begin{document}
+{\Large\bfseries Managing the risk of ruin in concentrated Indian equity portfolios}\\[3pt]
+{\large A formula, a sizing rule and a stock-selection checklist, validated out of sample}\\[4pt]
+{\small Arihant Bengani \textbullet{} December 2026 \textbullet{} Working note for risk modellers (v10) \textbullet{} CMIE Prowess, survivorship-free, NSE, starts Aug 2007--Sep 2025}
+
+\medskip
+\colorbox{boxgray}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+\textbf{Bottom line.} Ruin (total wealth touching half its starting value within the horizon) is controlled by three
+things, in this order of importance: \emph{what} you buy, \emph{how much} of your wealth is in it, and \emph{whether
+you let a loser run}. Diversifying past 20--30 stocks does almost nothing further in India.
+\begin{enumerate}[leftmargin=14pt]
+\item \textbf{Formula.} $P(\text{lose } L \text{ within } T) \approx 2\,\Phi\!\big(\ln(1-L)/(\sigma_m\sqrt{T})\big)$, with
+$\sigma_m$ the annualised volatility of \emph{overlapping monthly} returns over the past two years. Out of sample it is
+almost exactly right for single stocks (realised/predicted \V{cal-all-T1-n1-ratio}, \V{cal-all-T3-n1-ratio},
+\V{cal-all-T5-n1-ratio} at 1, 3, 5 years) and conservative for portfolios beyond one year
+(\V{cal-all-T5-n10-ratio} for 10 stocks at 5 years).
+\item \textbf{Sizing rule.} Keep the share $f^* = \min\{1,\ L/(1-e^{-z\sigma_m\sqrt{T}})\}$ in stocks and the rest in
+T-bills, $z=\Phi^{-1}(1-\alpha/2)$. With a 5\% ruin budget the realised 5-year halving rate was
+\V{st-full-all-formula-T5-n1-r50}\% for single stocks (unmanaged \V{st-full-all-hold-T5-n1-r50}\%) and
+\V{st-full-all-formula-T5-n10-r50}\% for 10 stocks (\V{st-full-all-hold-T5-n10-r50}\%).
+\item \textbf{Selection.} Buying only Large/Mid caps that are not more than 50\% below their 1-year high, not penny/SME
+and below-median volatility cut 10-stock 5-year halving from \V{st-full-all-hold-T5-n10-r50}\% to
+\V{st-full-core_lv-hold-T5-n10-r50}\% \emph{and raised} the geometric return from \V{st-full-all-hold-T5-n10-geo}\%
+to \V{st-full-core_lv-hold-T5-n10-geo}\% a year (2007--2025 starts, including 2008).
+\item \textbf{Together} (screen + formula bucket + 20\% trailing stop into the Nifty with buy-back at the old peak):
+5-year halving \V{st-full-core_lv-formula_stop-T5-n10-r50}\% for 10 stocks and \V{st-full-core_lv-formula_stop-T5-n1-r50}\%
+for one stock, at \V{st-full-core_lv-formula_stop-T5-n10-geo}\% and \V{st-full-core_lv-formula_stop-T5-n1-geo}\% a year.
+\end{enumerate}}}
+
+\section*{1. Set-up}
+\textbf{Ruin} = total wealth (stocks + cash) touches $1-L$ on any daily close within $T$; $L$ = 50\% unless stated, $T$ =
+1, 3, 5 years. \textbf{Investor}: equal-weight buy-and-hold of $n$ stocks bought at the close of each monthly start date,
+100 random portfolios per start drawn from liquidity-eligible NSE stocks (v3 rules; delisted firms kept, exit return
+$-30\%$ unless merger). \V{starts-T1} start months for 1 year, \V{starts-T5} for 5 years (full horizon required).
+\textbf{Out of sample}: every input (volatility, screens, $f^*$) uses only the two years before the start date; the
+formula has no fitted parameter, so nothing is tuned on the outcomes. \textbf{Returns}: ``Geo'' = expected geometric
+return $\exp(\mathbb{E}\ln W_T/T)-1$; p5 = 5th-percentile annualised return. Standard errors are Newey--West over start
+months (lag = 12 $\times$ horizon in years); overlapping 5-year windows make the effective sample small (about
+four independent windows), so treat 5-year SEs as optimistic.
+
+\section*{2. The ruin formula}
+For a zero-drift log-normal wealth process with volatility $\sigma$, the probability that the running minimum falls to
+$1-L$ before $T$ is (reflection principle)
+\begin{equation}
+P_{\text{ruin}}(L,T) = 2\,\Phi\!\left(\frac{\ln(1-L)}{\sigma_m\sqrt{T}}\right).
+\end{equation}
+Two choices make it work for India. \emph{Zero drift}: estimated drifts are noise and the v4 paper showed positive
+drifts make models miss ruin. \emph{Monthly volatility}: $\sigma_m$ = SD of overlapping 21-day log returns of the
+portfolio (equal-weight, past 504 trading days) $\times\sqrt{12}$. Indian small-cap losses are persistent (variance
+ratio above one), so daily volatility understates multi-month risk: with daily volatility the 10-stock 1-year forecast
+is \V{cal-all-T1-n10-ratiod}$\times$ too low, with monthly volatility \V{cal-all-T1-n10-ratio}$\times$.
+Typical inputs: median $\sigma_m$ = \V{sig-all-n1}\% for one stock, \V{sig-all-n10}\% for 10 random stocks,
+\V{sig-core_lv-n10}\% for 10 screened stocks (Section~4).
+
+\begin{table}[h]\centering\sm
+\caption*{\textbf{Table 1.} Realised vs predicted 50\% loss, \%, all start months (ratio = realised/predicted).}
+\input{generated/tab_calibration.tex}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig1_calibration.pdf}
+\caption*{\small\textbf{Figure 1.} Formula forecasts vs realised halving frequency. (a) Each point is one portfolio
+size $n$ and horizon; filled = starts from 2014, hollow = 2007--13. (b) Ratio by portfolio size, all starts.}
+\end{figure}
+
+\textbf{What the validation shows.}
+(i) \emph{Single stocks}: calibrated at every horizon and in both periods. (ii) \emph{Portfolios, 3--5 years}:
+conservative (ratio \V{cal-all-T3-n10-ratio}--\V{cal-all-T5-n10-ratio} for 10 stocks); the positive equity drift
+that the formula ignores pulls realised ruin down over long horizons. (iii) \emph{Portfolios, 1 year}: right on
+average but regime-dependent: too low for 2007--13 starts (\V{cal-2007-13-T1-n10-ratio}, the 2008 crash) and too
+high after 2014 (\V{cal-2014+-T1-n10-ratio}). (iv) \emph{Ranking}: within a start month it ranks single stocks
+(AUC \V{auc-T5-n1} at 5 years) but hardly ranks portfolios (\V{auc-T5-n10} for 10 stocks, \V{auc-T1-n10} at 1 year).
+It is a tool for \emph{sizing}, not for timing the market. For 1-year limits add a stress overlay (2008-type crash).
+
+\section*{3. The sizing rule}
+Put a share $f$ in stocks and $1-f$ in a T-bill bucket that is never rebalanced. Since the bucket does not fall
+(it earns the cash rate), total wealth loses $L$ only if the stock sleeve loses $L/f$. Setting the formula's
+probability of that sleeve loss equal to a ruin budget $\alpha$ and solving:
+\begin{equation}
+f^*(\alpha,L,T) = \min\left\{1,\ \frac{L}{1-\exp(-z\,\sigma_m\sqrt{T})}\right\},\qquad z = \Phi^{-1}(1-\alpha/2).
+\end{equation}
+$f^*\ge L$ always: a bucket of $1-L$ makes ruin impossible. Longer horizons and higher volatility need a larger
+bucket (Table 2). For the 10-stock portfolio of a typical Indian investor ($\sigma_m\approx$ \V{sig-all-n10}\%) and a
+5-year horizon and a 5\% budget, \V{bucket-all-n10-T5}\% of wealth belongs in T-bills; for 10 screened stocks
+($\approx$ \V{sig-core_lv-n10}\%), \V{bucket-core_lv-n10-T5}\%.
+
+\begin{table}[h]\centering\sm
+\caption*{\textbf{Table 2.} Ready reckoner: ruin probability when fully invested and maximum stock share $f^*$ ($L$ = 50\%).}
+\input{generated/tab_reckoner.tex}
+\end{table}
+
+\begin{table}[h]\centering\sm
+\caption*{\textbf{Table 3.} Sizing rule out of sample: realised P(halve) and expected geometric return, \%; $\bar f$ =
+average stock share. All eligible stocks, all start months (Aug 2007 on). $f^*$ uses the investor's horizon $T$.}
+\input{generated/tab_sizing.tex}
+\end{table}
+
+\textbf{Does it keep the promise?} At 3 and 5 years, yes: with a 5\% budget, realised halving was
+\V{st-full-all-formula-T5-n1-r50}\% (1 stock) and \V{st-full-all-formula-T5-n10-r50}\% (10 stocks) at 5 years;
+with 1\% it was \V{st-full-all-formula_a01-T5-n1-r50}\% and \V{st-full-all-formula_a01-T5-n10-r50}\%. At 1 year the
+budget is exceeded for single stocks (\V{st-full-all-formula-T1-n1-r50}\% against 5\%) because of 2008 starts
+(after 2014: \V{st-2014+-all-formula-T1-n1-r50}\%). Against a fixed 30\% bucket, the formula is far safer for one
+stock (\V{st-full-all-formula-T5-n1-r50}\% vs \V{st-full-all-bucket30-T5-n1-r50}\%) and similar for 10 stocks
+(\V{st-full-all-formula-T5-n10-r50}\% vs \V{st-full-all-bucket30-T5-n10-r50}\%), because it scales the bucket to the
+risk actually held. \textbf{Cost}: for 10 stocks over 5 years, \V{st-full-all-hold-T5-n10-geo}\% $\to$
+\V{st-full-all-formula-T5-n10-geo}\% a year; for one stock the bucket \emph{raises} the geometric return
+(\V{st-full-all-hold-T5-n1-geo}\% $\to$ \V{st-full-all-formula-T5-n1-geo}\%), because a single Indian stock's
+volatility drag exceeds the equity premium.
+
+\section*{4. Stock-selection criteria}
+Each screen uses only information at the purchase date. Table 4 tests them one at a time from 2014 (when NSE
+surveillance data start), 5-year horizon; the core screen was fixed before looking at the combined results.
+
+\begin{table}[h]\centering\sm
+\caption*{\textbf{Table 4.} Screens at purchase, starts 2014+, 5 years: P(halve), change vs no screen, change in
+geometric return, pp (Newey--West SE). Buy-and-hold, fully invested.}
+\input{generated/tab_screens.tex}
+\end{table}
+
+\textbf{Reading.} Size and volatility do most of the work: for 10 stocks rank $\le$ 250 cuts halving by
+\V{sc-T5-n10-big250-dr50} pp and low volatility by \V{sc-T5-n10-lowvol-dr50} pp, with no significant change in return;
+for one stock they add \V{sc-T5-n1-big250-dgeo} and \V{sc-T5-n1-lowvol-dgeo} pp a year. The knife, surveillance and penny filters each remove a few
+points of ruin, significantly and essentially for free. Rank $\le$ 100 is safest but changes the 10-stock return by
+\V{sc-T5-n10-top100-dgeo} pp a year (SE \V{sc-T5-n10-top100-dgeose}); rank $\le$ 250 keeps the return.
+This matches where Indian ruin comes from: persistent small-cap drawdowns outside the 100 largest stocks.
+
+\section*{5. The framework, layer by layer}
+\begin{table}[h]\centering\sm
+\caption*{\textbf{Table 5.} 5-year outcomes, \%. P50, P30 = probability total wealth touches $-50\%$, $-30\%$; Geo =
+expected geometric return; p5 = 5th-percentile annualised return. Upper block: all starts from Aug 2007 (core screen
+without the surveillance filter, which needs 2014+ data). Stop rule: 20\% trailing stop from the running peak, sold at
+the next close into the Nifty 50 TRI, bought back when the stock closes at or above its pre-stop peak; permanent exit
+on entry into T2T or GSM.}
+\input{generated/tab_framework.tex}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{fig2_frontier.pdf}
+\caption*{\small\textbf{Figure 2.} 5-year ruin and expected return by protection layer, all starts from Aug 2007.
+Hollow = all eligible stocks; filled = screened.}
+\end{figure}
+
+\textbf{Takeaways.} Screening is the cheapest lever and \emph{raises} return. The formula bucket then removes most of
+the remaining ruin for a known, modest cost. The stop rule protects single names well (one stock: halving
+\V{st-full-core_lv-hold-T5-n1-r50}\% $\to$ \V{st-full-core_lv-stop-T5-n1-r50}\%) but in 2008 the proceeds went into a
+falling Nifty, so for portfolios it is a second line, not a substitute for the bucket. The full stack cuts 10-stock
+5-year p5 from \V{st-full-all-hold-T5-n10-p5}\% to \V{st-full-core_lv-formula_stop-T5-n10-p5}\% a year.
+
+\section*{6. Do's and don'ts}
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{Do}
+\begin{enumerate}[label=D\arabic*.]
+\item \textbf{Measure risk with monthly, not daily, volatility} over the past 2 years, and price ruin with Eq.~(1) at
+zero drift.
+\item \textbf{Size first}: hold the stock share $f^*$ for your horizon and ruin budget (Table 2) in stocks and the
+rest in T-bills. Re-run it when $\sigma_m$ or the horizon changes.
+\item \textbf{Buy Large/Mid caps} (NSE market-cap rank $\le$ 250) with \textbf{below-median volatility}.
+\item \textbf{Exit at once on T2T or GSM}: after T2T entry \V{v5-t2t-halve}\% of stocks halve within a year vs
+\V{v5-t2t-ctrl}\% of matched stocks; exiting cost \V{v5-t2t-exit-dgeo} pp (SE \V{v5-t2t-exit-se}) for 10 stocks (v5).
+\item \textbf{Use a 20\% trailing stop into the Nifty with buy-back at the old peak} for single names and small
+portfolios.
+\item \textbf{Hold 20--30 stocks} if you diversify: 5-year halving \V{v5-sat-n1}\% (1) $\to$ \V{v5-sat-n10}\% (10)
+$\to$ \V{v5-sat-n30}\% (30) $\to$ \V{v5-sat-n50}\% (50), unscreened (v5).
+\item \textbf{Stress-test 1-year limits} with a 2008 scenario: the formula averages over regimes.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\small
+\textbf{Don't}
+\begin{enumerate}[label=X\arabic*.]
+\item \textbf{Don't rely on adding stocks}: past 30 the floor stays near \V{v5-sat-n30}\%, against
+\V{v5-sat-nifty}\% for the Nifty 50 (v5). The floor is market-wide small-cap risk.
+\item \textbf{Don't buy falling knives}: stocks more than 50\% below their 1-year high, penny or SME stocks.
+\item \textbf{Don't buy stocks under NSE surveillance} (now or in the past year). Do not sell on ASM alone: ASM
+flags run-ups (median +\V{v5-asm-pre}\% in the prior year), not collapses.
+\item \textbf{Don't pay for index puts} as ruin protection: rolling Nifty puts cut 10-stock halving only
+\V{v5-n10-base}\% $\to$ \V{v5-n10-put}\% for \V{v5-n10-put-dg} pp a year, and do nothing for one stock
+(\V{v5-n1-base}\% $\to$ \V{v5-n1-put}\%) (v5, modelled premiums).
+\item \textbf{Don't use the formula to time the market}: it ranks portfolios no better than chance within a month
+(AUC \V{auc-T1-n10}).
+\item \textbf{Don't take tuned stop levels or ``optimised'' rules on trust}: walk-forward tuning did not beat the
+fixed rules out of sample (v5).
+\item \textbf{Don't treat a stop as a hard floor}: fills gap below the stop in crashes and circuit locks.
+\end{enumerate}
+\end{minipage}
+
+\section*{7. Assumptions and limits}
+\begin{itemize}
+\item \textbf{Static bucket}: $f^*$ is set once at purchase and never rebalanced; rebalancing or periodic
+re-sizing was not tested. The bucket earns the 91-day T-bill / 3-month interbank rate.
+\item \textbf{Stop fills}: next close, 0.2\% cost, no circuit locks. The v5 backtest with next-open fills and circuit
+locks found gaps raise 5-year single-stock halving under a 30\% stop from \V{v5-n1-stopclose}\% (close fills) to
+\V{v5-n1-stop}\%. No taxes.
+\item \textbf{Screens}: surveillance data start in 2013, so the full-sample framework omits that filter; size uses
+point-in-time NSE market-cap rank; volatility median is cross-sectional at each start.
+\item \textbf{Sample}: one market, 2007--2025 starts; 5-year windows overlap heavily (about four independent windows),
+so differences of 1--2 pp in return are not reliable. The 2014+ results exclude 2008.
+\item \textbf{Formula}: it ignores drift and fat tails by design; it is conservative for diversified portfolios over
+3--5 years and must be paired with a stress scenario for 1-year risk limits.
+\item \textbf{Not tested}: promoter pledging (only a 2026 snapshot exists), business-group exposure, leverage, and
+real option prices.
+\end{itemize}
+
+{\footnotesize Code: \texttt{src/ruin/v10/} (framework.py, analyze.py, numbers.py, figures.py); build:
+\texttt{paper/v10/build.sh}. All numbers are generated from \texttt{outputs/tables/v10/} and committed v5 tables.}
+\end{document}
