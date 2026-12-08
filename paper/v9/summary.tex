@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=14pt}
+\graphicspath{{figures/}}
+\pagestyle{empty}
+\input{generated/numbers.tex}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+
+\begin{document}
+{\Large\bfseries India vs other markets: ruin risk of concentrated portfolios}\\[2pt]
+{\small Two-page summary of findings and assumptions \textbullet{} Arihant Bengani \textbullet{} December 2026 \textbullet{} Observational; no causal claims}
+
+\medskip
+\textbf{Question.} Is India riskier than comparable markets for an investor holding 1--30 stocks, and if so, on which measures? \textbf{Ruin} = wealth touches 50\% of its starting value within 5 years (also 1 year).
+
+\textbf{Key findings}
+\begin{enumerate}
+\item \textbf{Diversification does less in India.} 5-year halving: 1 stock \V{in-n1}\% (\V{in-n1-rank} of 7; abroad \V{fr-n1}\%); 10 stocks \V{in-n10}\% (\V{fr-n10}\%); 30 stocks \V{in-n30}\% (\V{fr-n30}\%). Going from 1 to 30 stocks removes \V{in-cut}\% of ruin in India vs \V{fr-cut}\% abroad. Even Indian survivors only (\V{sv-n30}\%) are above every foreign market.
+\item \textbf{The index is ordinary, the broad market is not.} Nifty~50: \V{in-idx}\% (abroad \V{fr-idx}\%). Equal-weight portfolio of all eligible stocks: \V{in-ew}\% (\V{fr-ew}\%).
+\item \textbf{Daily risk is ordinary.} Single-stock volatility \V{in-stock_vol_ann}\% (\V{fr-stock_vol_ann}\%); EW-market volatility \V{in-port_vol_ann}\% (\V{fr-port_vol_ann}\%); implied correlation \V{in-implied_corr} (\V{fr-implied_corr}). Typical stock SD / MAD / semi-deviation \V{yb-in-stock_sd} / \V{yb-in-stock_mad} / \V{yb-in-stock_semidev}\% vs Brazil, China, Indonesia \V{yb-fr-stock_sd} / \V{yb-fr-stock_mad} / \V{yb-fr-stock_semidev}\%. China is the most volatile day to day.
+\item \textbf{Persistence is not ordinary.} EW-market variance ratio 1m \V{in-vr1m} (\V{fr-vr1m}), 3m \V{in-vr3m} (\V{fr-vr3m}); \V{in-frac_below30}\% of days $>$30\% below peak (\V{fr-frac_below30}\%); longest spell \V{in-longest} days (\V{fr-longest}). 1-year downside deviation \V{yb-in-all_dd1y}\% vs \V{yb-fr-all_dd1y}\% (daily: \V{yb-in-all_semidev}\% vs \V{yb-fr-all_semidev}\%).
+\item \textbf{Order of returns drives the gap.} EW-market 5y halving \V{in-pact}\% actual, \V{in-piid}\% with days reshuffled (abroad \V{fr-pact}\% and \V{fr-piid}\%); 3-month blocks restore \V{in-L63}\%. Shapley: return sequence \V{phi-shape} pp of the gap; drift, volatility and correlation together \V{phi-three} pp.
+\item \textbf{The excess sits in smaller stocks.} 30-stock floor among the 100 most traded: India \V{in-floor30_top100}\% (abroad \V{fr-floor30_top100}\%). Without 2007--09 starts India is still highest (\V{in-floor30_exgfc}\% vs \V{fr-floor30_exgfc}\%).
+\item \textbf{Common to all markets.} 10-stock ruin clusters in the worst 10\% of quarters (\V{in-n10crash}\% India, \V{fr-n10crash}\% abroad). A 20\% trailing stop into the index cuts 10-stock ruin (India \V{in-bh10}\%$\to$\V{in-stop10}\%), but its return effect is not general (\V{in-stopgeo} pp India, \V{fr-stopgeo} abroad).
+\end{enumerate}
+
+\begin{center}
+\includegraphics[width=0.86\textwidth]{fig1_ruin_by_size.pdf}\\[-2pt]
+{\footnotesize Five-year (left) and one-year (right) probability of halving by portfolio size. Dashed: Indian survivors only.}
+\end{center}
+
+\textbf{For risk modellers.} (1) Do not carry daily volatility, MAD or semi-deviation across markets; compare variance ratios to 1 year, downside deviation of annual returns and time in deep drawdown. (2) Simulate with order preserved: independent increments give \V{in-piid}\% vs \V{in-pact}\% realised; 3-month blocks recover most of it. (3) Use a floor, not a diversification credit: about \V{in-n30}\% for 30 liquid Indian stocks, about \V{in-floor30_top100}\% within the 100 most traded. (4) Stress portfolios with joint market drawdowns.
+
+\textbf{Not claimed.} Why Indian losses persist. Candidate mechanisms (credit cycle, policy constraints, small-firm earnings, valuation, diffusion, price bands, forced selling) are listed as open questions only.
+
+\newpage
+\textbf{How sure are we? (new in this version)}
+\begin{itemize}\small
+\item \textbf{Intervals on levels are wide.} 95\% block-bootstrap interval for India's 30-stock floor: \V{ci-india-n30}\%; foreign upper bounds reach \V{ci-fr-n30-hi}\%. Only \V{eff-windows} independent 5-year windows exist.
+\item \textbf{Paired differences are tighter.} India minus each market on the same start months, 30 stocks: \V{dd-in-n30} pp, interval excludes 0 for \V{dd-in-n30-npos} of 6 (not Indonesia). Survivor-matched: \V{dd-sv-n30} pp, $p<0.05$ for \V{dd-sv-n30-np05} of 6 (not \V{dd-sv-n30-p05not}). Single stocks: no reliable difference.
+\item \textbf{Survivorship cannot explain the floor gap.} Foreign bias would need to be $\geq$\V{kstar-n30}$\times$ India's measured bias (\V{kstar-n30-mkt}) to close it at 30 stocks; \V{kstar-n10}$\times$ at 10 stocks (\V{kstar-n10-mkt}).
+\item \textbf{Persistence is significant.} Lo--MacKinlay $z$ for India's variance ratio: \V{vrz-india-1m} (1m), \V{vrz-india-3m} (3m), \V{vrz-india-1y} (1y); abroad \V{vrz-fr-1m}, \V{vrz-fr-3m}, \V{vrz-fr-1y}.
+\item \textbf{Currency flips the ranking.} In USD India's 30-stock floor is \V{usd-india-usd_n30}\%, inside the foreign range \V{usd-fr-usd_n30}\% (rupee lost \V{usd-in-fx}\% over a median 5 years). India's excess is a rupee result.
+\end{itemize}
+
+\textbf{Key assumptions and data choices}
+
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+\toprule
+\textbf{Item} & \textbf{Assumption / choice, and what it does} \\
+\midrule
+Markets & Panel A (ruin): India, Brazil, Korea, Taiwan, Indonesia, South Africa, US. Panel B (like-for-like): India, Brazil, China, Indonesia, all on Yahoo. Panel C: indices from Sep 2007. \\
+India data & CMIE Prowess daily adjusted prices, every NSE-listed firm Aug 2005--Sep 2026, delisted firms kept at their delisting value. Only survivorship-free sample. \\
+Foreign data & Yahoo Finance adjusted closes, firms listed today only (survivors). Brazil one share class per firm; US random 2,000 of \V{univ-us} NYSE/Nasdaq; China random 2,000 of \V{univ-cn} SSE/SZSE. One-day spikes that reverse next day removed. \\
+Survivorship calibration & India rerun on firms still listed in Sep 2026 = what Yahoo gives. Gap in 5y halving: \V{gap-n1} pp (1 stock), \V{gap-n10} pp (10), \V{gap-n30} pp (30). Survivors also flip the post-2015 trend (\V{in-diff1}$\to$\V{sv-diff1} pp) and hide the stop's return gain (\V{in-stopgeo}$\to$\V{sv-stopgeo} pp). Foreign levels are lower bounds; foreign trends and strategy returns biased. Sensitivity: foreign estimate $\times[1+k(g-1)]$, $g$ = India's all-firms/survivors ratio (\V{g-n30} at 30 stocks), $k$ = foreign bias as a multiple of India's. \\
+Eligibility & At each monthly start: price on $\geq$126 of prior 252 days; zero volume on $\leq$5\%; median daily traded value $\geq$ USD 100k in 2026 dollars (deflated 2.5\%/yr, converted at the day's FX). Point in time, no look-ahead. Brazil and Indonesia $\approx$110 eligible stocks, so their ``top 100'' is the top half. \\
+Data vintage & Yahoo downloaded 8 Dec 2026; every statistic recomputed in one run (\texttt{src/ruin/v9/run\_all.sh}). \\
+Start dates and windows & First trading day of each month, Aug 2005 to the last month with 5 years of data (India \V{in-starts} starts, 2006-09 to 2021-09). Windows overlap: only \V{eff-windows} independent 5-year windows per market, so levels are descriptive. \\
+Portfolios (``bootstrap'') & 300 nested random draws per start of $n$ = 1, 3, 5, 10, 20, 30 eligible stocks; equal weight at start, buy and hold, no rebalancing, no taxes, no costs (except stop rule). Reported probability = average over draws and starts. \\
+Ruin threshold & Wealth $\leq$ 50\% of start on any daily close within 5 years (and 1 year). First passage, not end-of-period. Floor = 5-year probability at 30 stocks. \\
+Indices & Nifty 50 TR, Ibovespa (TR), S\&P 500 TR; KOSPI, TAIEX, JCI, JSE Top 40 are price indices (look riskier, so stock-vs-index gap understated there). \\
+Currency & Main statistics in local currency (domestic holder); USD rerun with each stock and index converted at the day's rate. Index level: Nifty 500 5y halving \V{ix-indianifty500-local-p_halve_5y}\% (INR) vs \V{ix-indianifty500-usd-p_halve_5y}\% (USD); Ibovespa \V{ix-brazilibovespa-local-p_halve_5y}\% vs \V{ix-brazilibovespa-usd-p_halve_5y}\%. \\
+Variability measures & Annualised daily SD, MAD, semi-deviation, downside deviation below 0. EW market rebalanced monthly. Implied correlation $=(\sigma_{EW}/\bar\sigma_{stock})^2$. Crash quarter = index $\geq$20\% below 1-year high. \\
+Persistence measures & Variance ratio VR($k$) = Var($k$-period) / ($k\times$Var(daily)); downside VR uses negative $k$-period returns only; 1-year downside deviation = daily semi-deviation $\times\sqrt{\text{downside VR}_{1y}}$. Delayed-beta share = lagged betas / total beta. \\
+Reshuffle tests & EW-market daily returns reshuffled one day at a time (20 draws) or in blocks of 5, 21, 63, 252, 504 days; keeps the return distribution, removes order beyond the block. Shapley: swap drift, stock volatility, correlation, standardised sequence one at a time to India's value; parts sum to the gap. \\
+Stop rule & 20\% trailing stop on each of 10 stocks, proceeds to the index, buy back at pre-stop peak; signal at close, fill next close; 0.2\% cost per trade; 100 portfolios per start. \\
+Inference & Circular block bootstrap over start months (block 60 months = horizon, 2,000 reps) for levels and for paired India-minus-market differences on common months; Lo--MacKinlay robust $z$ for variance ratios; Newey--West (60 lags) for period and strategy differences. \\
+Not tested & Any causal mechanism; survivorship-free foreign data (e.g.\ CRSP, Compustat Global; licensed); fundamentals. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\normalsize
+\textbf{Reproduce.} Run \texttt{paper/v9/build.sh} (regenerates numbers, tables, figures and both PDFs). Inputs are only the committed CSVs in \texttt{outputs/tables/v9} (rebuilt from raw data by \texttt{src/ruin/v9/run\_all.sh}); every number above is generated from them and listed in \texttt{paper/v9/experimental\_log.md}. Full paper: \texttt{paper/v9/xmarket\_paper.pdf}.
+\end{document}

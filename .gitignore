@@ -15,3 +15,8 @@ paper/latex/*.log
 paper/latex/*.bbl
 paper/latex/*.blg
 paper/latex/*.out
+paper/v9/*.aux
+paper/v9/*.log
+paper/v9/*.bbl
+paper/v9/*.blg
+paper/v9/*.out
