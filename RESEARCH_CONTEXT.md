@@ -4,7 +4,17 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v9 (Dec 2026): India vs seven markets, full journal-style paper + two-page summary — read this first
+## v10 (Dec 2026): ruin-protection framework (formula, sizing rule, selection screens, do's/don'ts) — read this first
+
+Asked by the author (2026-12-08): how to tackle risk of ruin in practice: a formula, selection criteria, do's and don'ts, protections. Branch `claude/project-thread-q26k2a` (built on v9 branch `claude/project-thread-s5p4ue`). PDF `paper/v10/framework.pdf` (5 pp, for risk modellers); copy in project files `final_v10/`.
+- Code: `src/ruin/v10/framework.py` (backtest, `python -m ruin.v10.framework run`, ~1 min on 4 cores; needs `python -m ruin download`, `clean --skip-audit`, `python -m ruin.v4.run panel`), `analyze.py` (CSVs in `outputs/tables/v10/`; `units.parquet` is git-ignored), `numbers.py` (\V macros + tables), `figures.py`; build `paper/v10/build.sh` (needs only the committed v10 CSVs + v5 CSVs).
+- Design: monthly starts Aug 2007-Sep 2025, 100 random EW buy-and-hold portfolios per start (n = 1, 5, 10, 20, 30), ruin = total wealth touches -50% (also -30%) within 1/3/5y. All inputs from the trailing 504 days only; formula has no fitted parameters (fully OOS).
+- Formula: P(lose L in T) = 2 Phi(ln(1-L)/(sigma_m sqrt T)), zero drift, sigma_m = SD of overlapping 21-day log returns (x sqrt 12) of the EW portfolio. Realised/predicted: single stock 1.12/0.98/0.99 (1/3/5y); 10 stocks 1.12/0.73/0.63 (conservative beyond 1y); 1y regime-dependent (2007-13 1.38, 2014+ 0.46). Daily vol understates 10-stock 1y ruin 3.3x. Within-month AUC: 0.69 single stock, 0.52-0.59 portfolios (sizing tool, not timing).
+- Sizing rule: f* = min(1, L/(1-exp(-z sigma_m sqrt T))), z = Phi^-1(1-alpha/2), static never-rebalanced T-bill bucket. alpha 5%: realised 5y halving 3.3% (1 stock, vs 46.4% unmanaged), 1.1% (10 stocks, vs 20.5%); 1y single stock 8.5% (2008 starts). Cost 10 stocks 5y 14.0 -> 12.6% geo; single stock geo rises 2.7 -> 8.5%.
+- Screens (2014+, 5y): rank<=250 -17.8pp halving (10 stocks), low vol (<= cross-sectional median sigma_m) -15.2pp, knife (>50% below 1y high) -3.4, surveillance -2.0, penny/SME -1.4; none costs significant return. Full sample `core_lv` (rank<=250, no knife, no penny/SME, low vol; no surveillance filter): 10 stocks 5y halving 20.5 -> 4.5%, geo 14.0 -> 15.7%; + formula 0.3%; + stop (20% trail to Nifty, peak buy-back, T2T/GSM exit) 0.0%, geo 14.5%, p5 6.2% vs -3.7%.
+- Limits: static bucket (no re-sizing tested), stop fills at next close without circuit locks, ~4 independent 5y windows, pledging untested.
+
+## v9 (Dec 2026): India vs seven markets, full journal-style paper + two-page summary
 
 Asked by the author (2026-12-08): build the cross-market comparison into a full research paper (observational; hypotheses only as open questions, author is reworking them) plus a 2-page summary of findings and all assumptions. Branch `claude/project-thread-s5p4ue` (= v7 branch `claude/project-thread-88mr4w` merged with v8 branch `claude/project-thread-nuwnlq`). PDFs also in project files `final_v9/`.
 - Outputs: `paper/v9/xmarket_paper.pdf` (20 pp, "Ordinary Volatility, Persistent Losses"), `paper/v9/summary.pdf` (2 pp), `paper/v9/referee_pass_v9.md` (self-score 7.0/10, list of new analyses a referee would want).
