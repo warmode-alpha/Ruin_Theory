@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{adjustbox}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[section]{placeins}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize]{cleveref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\onehalfspacing
+\graphicspath{{figures/}}
+\input{generated/numbers.tex}
+\newcommand{\gen}[1]{\input{generated/#1.tex}}
+
+\title{Ordinary Volatility, Persistent Losses:\\ Ruin Risk of Concentrated Equity Portfolios\\ in India and Seven Other Markets}
+\author{Arihant Bengani\thanks{Masters Union. Code, derived tables and the experiment log are at github.com/warmode-alpha/Ruin\_Theory (\texttt{src/ruin/v6}, \texttt{v7}, \texttt{v9}; \texttt{paper/v9/experimental\_log.md}). Indian prices are from CMIE Prowess (licensed, not redistributed); other prices are from Yahoo Finance.}}
+\date{Working paper --- December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Risk models for concentrated equity positions are calibrated on daily dispersion. We ask whether that is enough to rank markets by the risk that matters to an undiversified holder: the probability that wealth halves within five years. Applying one engine to India (survivorship-free CMIE Prowess data) and to Brazil, China, Indonesia, Korea, South Africa, Taiwan and the United States over 2005--2026, we find that India's day-to-day risk is ordinary. Single-stock volatility, the volatility, drift and implied correlation of the equal-weight market, and stock-level standard deviation, mean absolute deviation and semi-deviation all sit inside the foreign range. India's ruin is not ordinary: a random 30-stock Indian portfolio halves within five years with probability \V{in-n30}\%, against \V{fr-n30}\% elsewhere, and diversification removes \V{in-cut}\% of single-stock ruin in India against \V{fr-cut}\% abroad. The difference lies in how losses accumulate. India's equal-weight market has the highest one-month and three-month variance ratios in the sample, spent \V{in-frac_below30}\% of days more than 30\% below its peak (\V{fr-frac_below30}\% abroad), and loses almost all its ruin when its returns are reshuffled day by day. The excess sits in stocks outside the 100 most traded: among those, India's 30-stock floor (\V{in-floor30_top100}\%) is typical. The study is observational and the foreign samples hold only survivors; we calibrate that bias on India and state what it does to each comparison.
+
+\medskip
+\noindent\textbf{Keywords:} probability of ruin; first passage; concentrated portfolios; emerging markets; variance ratio; return persistence; survivorship bias; India.\\
+\textbf{JEL codes:} G11, G15, G17, G32.
+\end{abstract}
+
+\newpage
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+A modeller who supervises concentrated equity positions---a family office holding a dozen names, a lender against promoter shares, a wealth platform reporting downside risk on client portfolios---has to say how likely a position is to lose half its value before the holder can react. In practice that number is built from daily data: volatility, correlation and tail measures such as value-at-risk and expected shortfall \citep{artzner1999, rockafellar2000} are estimated on daily or monthly returns and scaled to the horizon. When the same modeller moves to a new market, the natural first step is to compare those inputs. If volatility, correlation and downside deviation look alike, the ruin risk is assumed to look alike too.
+
+This paper tests that assumption across markets. Emerging equity markets are known to differ from developed ones in volatility and its predictability \citep{bekaert1997, harvey1995}, in the co-movement of their stocks \citep{morck2000}, in liquidity \citep{bekaert2007} and in how quickly prices absorb information \citep{griffin2010, hou2005}. Their long-run histories also include deep, prolonged losses that U.S.-only data understate \citep{jorion1999, anarkulova2022}, and their stock-market cycles can be long and liberalisation-dependent \citep{kaminsky2008}. What is less documented is whether these differences change the first-passage risk of a concentrated holder once daily dispersion has been matched.
+
+We measure, with one engine applied identically to every market, the probability that an equal-weight buy-and-hold portfolio of one to 30 randomly chosen liquid stocks touches 50\% of its starting value within one or five years. India is measured on CMIE Prowess data that keep delisted firms; seven comparison markets---Brazil, China, Indonesia, Korea, South Africa, Taiwan and the United States---are measured on Yahoo Finance data, which hold only firms listed today. To read the foreign numbers fairly we rerun India on the firms that survived to 2026, which is what Yahoo would have given us, and report every Indian statistic both ways.
+
+The results fall into four observations. First, India's single-stock ruin is high but not extreme (\V{in-n1-rank} of seven), while its 30-stock ruin is far above every other market. Diversification therefore does less in India: going from one to 30 stocks removes \V{in-cut}\% of five-year ruin in India and \V{fr-cut}\% elsewhere. Second, the inputs a modeller would compare first are ordinary. Average single-stock volatility (\V{in-stock_vol_ann}\% a year against \V{fr-stock_vol_ann}\%), the volatility, drift and implied correlation of the equal-weight market, and stock-level standard deviation, mean absolute deviation and semi-deviation all fall inside the foreign range; China is the most volatile market on every daily measure. Third, what is not ordinary is persistence. India's equal-weight market has the highest one-month variance ratio in the sample (\V{in-vr1m} against \V{fr-vr1m}), spent \V{in-frac_below30}\% of all days more than 30\% below its previous peak (\V{fr-frac_below30}\% elsewhere), and its five-year halving rate falls from \V{in-pact}\% to \V{in-piid}\% when its daily returns are reshuffled. A Shapley split assigns \V{phi-shape} percentage points of the gap to each foreign market to the ordering of returns and \V{phi-three} points to drift, volatility and correlation together. Fourth, the excess is located in the smaller stocks: restricted to each market's 100 most traded stocks, India's 30-stock floor is \V{in-floor30_top100}\%, inside the foreign range of \V{fr-floor30_top100}\%.
+
+The paper makes three contributions. It provides, to our knowledge, the first like-for-like cross-market comparison of first-passage ruin for concentrated portfolios, with a survivorship calibration that tells the reader how much of each gap could be a data artefact. It separates two kinds of risk that daily statistics conflate---dispersion and persistence---and shows that they rank markets differently. And it turns the comparison into a practical rule for modellers: risk inputs measured at a daily frequency do not transfer across markets; horizon-specific statistics such as long-horizon variance ratios, downside deviation of annual returns and block-bootstrapped ruin do.
+
+We do not claim to explain why Indian losses persist. The study is observational. \Cref{sec:future} lists candidate mechanisms---domestic credit cycles, monetary-policy constraints, the earnings sensitivity of small firms, slow price diffusion, price bands and forced selling---as open questions, with the data each would need.
+
+The rest of the paper is organised as follows. \Cref{sec:lit} reviews related work. \Cref{sec:data} describes the data and \cref{sec:method} the measures. \Cref{sec:results} reports the comparison, \cref{sec:robust} the robustness checks and \cref{sec:implications} the implications for risk modellers. \Cref{sec:limits} states the limitations, \cref{sec:future} the open questions, and \cref{sec:conclusion} concludes.
+
+%=====================================================================
+\section{Related literature}\label{sec:lit}
+%=====================================================================
+\paragraph{Diversification and the concentrated investor.} The number of stocks needed to diversify has been studied since \citet{evans1968} and \citet{statman1987}, with later work showing that the answer depends on the risk measure and horizon \citep{domian2007, alexeev2012, zaimovic2021}. Long-horizon studies document that most individual stocks underperform Treasury bills and that wealth creation is concentrated in a few firms \citep{bessembinder2018, bessembinder2020, fama2018}, so a concentrated holder faces a skewed distribution with a heavy left tail. Investors hold such portfolios in practice \citep{barber2000, goetzmann2008}; in India direct holdings are concentrated and under-diversified \citep{campbell2019, balasubramaniam2023}. Ruin and drawdown as objects of study come from barrier and structural models \citep{black1976, broadie1997}, drawdown control \citep{grossman1993, chekhlov2005, magdon2004} and retirement ruin \citep{milevsky2000}. These studies are mostly single-market. Our contribution is to hold the engine fixed and vary the market.
+
+\paragraph{Emerging-market risk.} Emerging markets have higher and more predictable volatility, fatter tails and less integration with world markets \citep{bekaert1997, harvey1995, rouwenhorst1999}; their stocks move together more \citep{morck2000}; illiquidity is priced \citep{bekaert2007}; and they display boom--bust cycles tied to liberalisation \citep{kaminsky2008}. Global century-long data show that U.S.-only samples understate the frequency of deep losses \citep{jorion1999, anarkulova2022}. Indian-specific work documents fat tails, volatility clustering and jumps \citep{karmakar2005, modelling2015, normality2011, stylized2019, jumpsindia2020} and the limits of diversification in an emerging market \citep{divindia2011}. These papers compare markets on dispersion, tails or co-movement. We show that a market can be ordinary on all three and still have far higher ruin for diversified-but-concentrated holders.
+
+\paragraph{Return persistence and price delay.} Variance ratios \citep{lo1988, poterba1988} and the permanent--temporary decomposition \citep{fama1988} measure whether returns cumulate faster or slower than a random walk. Positive short-horizon dependence in portfolios can come from non-synchronous trading \citep{lo1990} or from slow diffusion of market-wide news into small stocks \citep{hou2005}; \citet{griffin2010} caution that efficiency measures behave differently in emerging markets. Correlations rise in down markets \citep{longin2001, ang2002}, and such increases may reflect higher volatility rather than contagion \citep{forbes2002}. We use these tools descriptively, to locate where India differs, and use block reshuffling of returns \citep{kunsch1989, politis1994} to measure how much ruin depends on the order of returns.
+
+\paragraph{Survivorship.} Samples of surviving firms or funds overstate returns and understate risk \citep{brown1992, elton1996, shumway1997}; commercial international databases require care for the same reason \citep{ince2006}. We cannot remove survivorship from the foreign data, so we measure its effect on India and read every foreign number as a lower bound.
+
+%=====================================================================
+\section{Data}\label{sec:data}
+%=====================================================================
+\Cref{tab:sample} summarises the samples. All series are daily adjusted closes (splits and dividends) in local currency.
+
+\paragraph{India (Prowess).} Daily prices for every company with an NSE listing between August 2005 and September 2026 from CMIE Prowess, including firms that later delist, are suspended or merge; exits keep their delisting value. This is the only survivorship-free sample. \emph{India, survivors only} restricts the same data to firms still listed in September 2026. The difference between the two rows measures what survivorship does to each statistic in a market where it can be measured.
+
+\paragraph{Panel A: seven-market ruin panel.} Brazil, Korea, Taiwan, Indonesia, South Africa and the United States from Yahoo Finance: every common stock listed today on the main exchange (one share class per firm in Brazil; a random 2,000 of 5,512 NYSE/Nasdaq listings for the United States). Indices: Nifty~50 total return, Ibovespa (total return), S\&P~500 total return, and the price indices KOSPI, TAIEX, JCI and JSE Top~40 (price indices make the index look riskier, so the stock-to-index gap is understated in those markets).
+
+\paragraph{Panel B: like-for-like Yahoo sample.} To add China and to compare India on identical data, India is also drawn from Yahoo (NSE listings today), alongside Brazil, Indonesia and China (a random 2,000 of 5,222 Shanghai and Shenzhen listings). All four are survivor-only, so this panel compares like with like.
+
+\paragraph{Panel C: index level.} Nifty~50, Nifty~500, Nifty Smallcap~250, Ibovespa, SSE Composite, SZSE Component and JCI from September 2007 (the Chinese peak), in local currency and in U.S. dollars.
+
+\paragraph{Eligibility.} At the first trading day of each month a stock is eligible if it has a price on at least 126 of the previous 252 trading days, zero volume on at most 5\% of them, and a median daily traded value of at least USD~100{,}000 in 2026 dollars (deflated at 2.5\% a year and converted at the day's exchange rate). This mirrors the Rs~1 crore rule of the Indian main study and uses only information available at the start. India has \V{in-starts} monthly starts with a median of \V{in-stocks} eligible stocks (\V{sv-stocks} survivors).
+
+\begin{table}[t]\centering
+\caption{Samples. Starts are the first trading days of the months from which five-year paths are measured. Eligible stocks is the median over starts.}\label{tab:sample}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_sample}\end{adjustbox}
+\end{table}
+
+%=====================================================================
+\section{Measures}\label{sec:method}
+%=====================================================================
+\paragraph{Ruin.} For a portfolio with wealth $W_t$, $W_0=1$, ruin within horizon $H$ is the event $\min_{0\le t\le H} W_t \le 0.5$, checked on daily closes. At each start we draw 300 nested random portfolios of $n=1,3,5,10,20,30$ eligible stocks, hold them equal-weighted and unrebalanced, and record whether each halves within one and five years. The reported probability is the average over draws and starts. The \emph{floor} is the five-year probability at $n=30$, where the curve has flattened in every market (\cref{fig:size}).
+
+\paragraph{Variability.} For each stock and for the equal-weight (EW) market, rebalanced monthly, we compute the annualised standard deviation (SD), mean absolute deviation (MAD), semi-deviation and downside deviation below zero of daily returns. The implied average correlation is $\rho=(\sigma_p/\bar\sigma)^2$, where $\sigma_p$ is EW-market volatility and $\bar\sigma$ the average stock volatility; calm and crash correlations are averages of pairwise daily correlations in quarters when the index is less than, or at least, 20\% below its one-year high.
+
+\paragraph{Persistence.} The variance ratio at horizon $k$ is $\mathrm{VR}(k)=\mathrm{Var}(r_t^{(k)})/(k\,\mathrm{Var}(r_t))$ \citep{lo1988}; values above one mean losses and gains cumulate faster than a random walk. The downside variance ratio uses only negative $k$-period returns. Downside deviation at one year is the annualised daily semi-deviation times the square root of the one-year downside variance ratio. We also report the share of days the EW market spends more than 30\% below its running peak and the longest such spell, and a delayed-beta share: the fraction of the sum of contemporaneous and lagged market betas that comes from lags \citep{hou2005}.
+
+\paragraph{Sequence tests.} The EW market's five-year halving probability is recomputed after reshuffling its daily returns, either one day at a time or in blocks of 5, 21, 63, 252 or 504 days \citep{kunsch1989}. Reshuffling keeps the distribution of returns and destroys their order beyond the block length. The fall in ruin from the actual order to day-reshuffled returns measures how much ruin comes from dependence. A Shapley decomposition splits the gap between India's EW-market halving rate and each foreign market's into four parts---drift, average stock volatility, implied correlation and the standardised sequence of returns---by swapping each input in turn.
+
+\paragraph{Timing and protection.} We record the share of single-stock halvings that occur while the index is at least 20\% below its running peak and the share of ten-stock halvings in the worst 10\% of calendar quarters. A 20\% trailing stop that moves to the index and buys back at the pre-stop peak (next-close fills, 0.2\% cost) is applied to 100 ten-stock portfolios per start.
+
+\paragraph{Inference.} Monthly starts overlap heavily: the samples contain only \V{eff-windows} non-overlapping five-year windows. Levels of ruin are therefore descriptive. Where we compare periods or strategies we report Newey--West standard errors with 60 monthly lags \citep{newey1987}. We rely mainly on comparisons that are large relative to this uncertainty and that are confirmed by several independent statistics.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+\subsection{Ruin by portfolio size}\label{sec:size}
+
+\Cref{fig:size} and \cref{tab:ruin} show the five-year halving probability against the number of stocks. A single Indian stock halves with probability \V{in-n1}\% (\V{sv-n1}\% among survivors), the \V{in-n1-rank} of the seven markets; the foreign range is \V{fr-n1}\%. The curves then separate. At ten stocks India's probability is \V{in-n10}\% against \V{fr-n10}\%; at 30 stocks it is \V{in-n30}\% against \V{fr-n30}\%. Even the survivors-only Indian floor (\V{sv-n30}\%) is above every foreign market. Diversification removes \V{in-cut}\% of single-stock ruin in India and \V{fr-cut}\% abroad.
+
+The index itself is not unusual: the Nifty~50 halved within five years from \V{in-idx}\% of starts, inside the foreign range of \V{fr-idx}\%. The equal-weight buy-and-hold portfolio of all eligible stocks is unusual: \V{in-ew}\% against \V{fr-ew}\%. A holder of a broad, equal-weighted Indian portfolio therefore carries much more ruin risk than a holder of the index. At one year the picture is less extreme: India's single-stock rate (\V{in-p50_1y_n1}\%) is just above the top of the foreign range (\V{fr-p50_1y_n1}\%) rather than far outside it, and its ten-stock rate is \V{in-p50_1y_n10}\% against \V{fr-p50_1y_n10}\%. The Indian difference therefore builds with horizon.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{fig1_ruin_by_size.pdf}
+\caption{India's ruin falls least with diversification. Probability that an equal-weight buy-and-hold portfolio of $n$ random eligible stocks halves within five years (a), and one-year probabilities for one and ten stocks (b). Dashed line and open markers: Indian firms still listed in 2026, the analogue of the survivor-only foreign data.}\label{fig:size}
+\end{figure}
+
+\begin{table}[t]\centering
+\caption{Probability (\%) that wealth halves within five or one years, by number of stocks $n$. Index: the market's broad index. EW all: equal-weight buy-and-hold portfolio of every eligible stock. Foreign markets are survivor-only; compare them with the second row.}\label{tab:ruin}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_ruin}\end{adjustbox}
+\end{table}
+
+\subsection{Day-to-day variability is ordinary}\label{sec:levels}
+
+\Cref{tab:levels} (top block) and \cref{fig:variability} compare the inputs a modeller would estimate first. India's average single-stock volatility is \V{in-stock_vol_ann}\% a year (foreign range \V{fr-stock_vol_ann}\%), its EW-market volatility \V{in-port_vol_ann}\% (\V{fr-port_vol_ann}\%), its EW-market drift \V{in-drift_ann}\% (\V{fr-drift_ann}\%) and its implied average correlation \V{in-implied_corr} (\V{fr-implied_corr}). Correlation rises in crash quarters in every market, from \V{in-corr_calm} to \V{in-corr_crash} in India; both values are inside the foreign range \citep[compare][]{longin2001, ang2002}.
+
+The like-for-like Yahoo sample (\cref{tab:like}) adds China and repeats the comparison on identical data. India's typical stock has a standard deviation of \V{yb-in-stock_sd}\%, a MAD of \V{yb-in-stock_mad}\% and a semi-deviation of \V{yb-in-stock_semidev}\%, all inside the range of Brazil, China and Indonesia (\V{yb-fr-stock_sd}\%, \V{yb-fr-stock_mad}\%, \V{yb-fr-stock_semidev}\%). China is the most volatile market on every daily measure, with an EW-market semi-deviation of \V{yb-china-all_semidev}\% against India's \V{yb-in-all_semidev}\%. On daily dispersion India is not the riskiest market.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\textwidth]{fig2_variability.pdf}
+\caption{India is ordinary on levels and extreme on persistence. Each row places India (diamond) among the six foreign markets. The top six rows are dispersion and correlation; the bottom six measure how losses build up over time.}\label{fig:variability}
+\end{figure}
+
+\begin{table}[t]\centering
+\caption{Levels and persistence of the equal-weight market (Panel A). Variance ratios use daily returns as the base. Delayed-beta share: lagged market betas as a share of total beta.}\label{tab:levels}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_levels}\end{adjustbox}
+\end{table}
+
+\subsection{Persistence is not}\label{sec:persist}
+
+The bottom block of \cref{tab:levels} shows where India differs. Its EW market has the highest one-month and three-month variance ratios in the panel (\V{in-vr1m} and \V{in-vr3m}, against \V{fr-vr1m} and \V{fr-vr3m}), and positive quarterly autocorrelation (\V{in-ac_quarter}). Its maximum drawdown is \V{in-ew_maxdd}\% (\V{fr-ew_maxdd}\%), it spent \V{in-frac_below30}\% of all days more than 30\% below its previous peak (\V{fr-frac_below30}\%), and its longest such spell lasted \V{in-longest} trading days (\V{fr-longest}). The one-year variance ratio is \V{in-vr1y}; only Indonesia is higher, and the other five markets mean-revert at that horizon (\V{fr-vr1y-noindo} excluding Indonesia).
+
+\Cref{fig:horizon} and \cref{tab:like} show the same pattern on the like-for-like sample. The variance ratio of India's EW market rises from \V{yb-in-all_vr1m} at one month to \V{yb-in-all_vr1y} at one year; Brazil's and China's fall back after a quarter (\V{yb-brazil-all_vr1y} and \V{yb-china-all_vr1y}). The downside variance ratio at one year is \V{yb-in-all_dvr1y} in India against \V{yb-fr-all_dvr1y} elsewhere. As a result, India's downside deviation is middling when measured on daily returns (\V{yb-in-all_semidev}\% a year) and the highest of the four when measured on one-year returns (\V{yb-in-all_dd1y}\%, against \V{yb-fr-all_dd1y}\%). China ranks the other way: highest on daily returns, third of four at one year. One statistic does not favour India: on this sample China's EW market spent more days more than 30\% below its peak (\V{yb-china-all_frac_below30}\% against \V{yb-in-all_frac_below30}\%), yet its five-year halving rate is \V{yb-china-all_halve5_actual}\% against India's \V{yb-in-all_halve5_actual}\%. Time under water and the probability of a new 50\% loss from a given start are different quantities: a market can stay under water without producing a fresh halving for most later start dates.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.95\textwidth]{fig5_horizon.pdf}
+\caption{India's risk grows with horizon. Like-for-like Yahoo sample, equal-weight market of eligible stocks. (a) Variance ratio by horizon (one means returns add up like a random walk). (b) Downside deviation measured on daily returns (annualised) and on one-year returns.}\label{fig:horizon}
+\end{figure}
+
+\begin{table}[t]\centering
+\caption{Like-for-like comparison on Yahoo survivors (Panel B). Typical stock: median across eligible stocks. EW market: equal-weight portfolio of eligible stocks, rebalanced monthly. Price limits do not apply in Brazil.}\label{tab:like}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_like}\end{adjustbox}
+\end{table}
+
+\subsection{The order of returns, not their distribution}\label{sec:sequence}
+
+\Cref{fig:sequence}(a) and the middle block of \cref{tab:floor} reshuffle each EW market's daily returns. In actual order India's EW market halves within five years from \V{in-pact}\% of starts (foreign markets \V{fr-pact}\%). With days reshuffled the rate falls to \V{in-piid}\% (\V{fr-piid}\%): India's distribution of daily returns, on its own, carries no more ruin than any other market's. Restoring order in longer blocks raises ruin quickly in India---\V{in-L21}\% with one-month blocks and \V{in-L63}\% with three-month blocks---and much more slowly elsewhere (\V{fr-L21}\% and \V{fr-L63}\%). Most of India's excess is therefore carried by dependence lasting from one to three months, with a further part beyond a quarter: on the like-for-like sample, actual ruin exceeds the three-month-block value by \V{yb-in-beyond_q} points in India, against \V{yb-fr-beyond_q} elsewhere; China's is negative because its returns mean-revert beyond a quarter.
+
+The Shapley decomposition (bottom block of \cref{tab:floor}) gives the same answer from a different angle. Replacing a foreign market's drift, stock volatility and correlation with India's moves its halving rate by \V{phi-three} points in total; replacing its standardised return sequence with India's adds \V{phi-shape} points.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.48\textwidth]{fig3_sequence.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{fig4_floor.pdf}
+\caption{Ruin depends on the order of returns and sits in smaller stocks. (a) Five-year halving of the equal-weight market after reshuffling daily returns in blocks of the given length; right: actual order. (b) 30-stock five-year halving by universe; India is the diamond.}\label{fig:sequence}
+\end{figure}
+
+\begin{table}[t]\centering
+\caption{Where India's floor comes from (Panel A). Shapley: change in the foreign market's equal-weight halving rate when each input is set to India's value; the four parts add to the total gap.}\label{tab:floor}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_floor}\end{adjustbox}
+\end{table}
+
+\subsection{The excess sits outside the most traded stocks}\label{sec:composition}
+
+\Cref{fig:sequence}(b) and the top block of \cref{tab:floor} recompute the 30-stock floor on sub-universes. Among each market's 100 most traded eligible stocks India's floor is \V{in-floor30_top100}\%, inside the foreign range of \V{fr-floor30_top100}\%. India's eligible universe reaches further into small, less traded stocks than the foreign universes, and it is in those stocks that losses persist: on the like-for-like sample, the one-year variance ratio of India's stocks outside the top 100 is \V{yb-in-rest_vr1y} against \V{yb-fr-rest_vr1y}. Restricting to the less volatile half of stocks lowers India's floor to \V{in-floor30_lowvol}\% (\V{fr-floor30_lowvol}\%). Excluding start months in 2007--09 lowers it to \V{in-floor30_exgfc}\% but leaves it above every foreign market (\V{fr-floor30_exgfc}\%), so the global financial crisis is not the whole story.
+
+Two simple frictions do not line up with the ranking. The delayed-beta share for stocks below the top 100 is \V{yb-in-lag_share_beta_rest} in India and \V{yb-brazil-lag_share_beta_rest} in Brazil, which has a far lower floor. Chinese stocks hit price limits on \V{yb-china-limit_hit_share}\% of stock-days against \V{yb-in_yahoo-limit_hit_share}\% in India, and China's floor is about half of India's. These are observations, not tests; \cref{sec:future} lists how they could be tested.
+
+\subsection{When ruin happens and what a stop does}\label{sec:timing}
+
+\Cref{tab:timing} shows that the timing of portfolio ruin is common to all markets. Ten-stock halvings cluster in the worst 10\% of calendar quarters (\V{in-n10crash}\% in India, \V{fr-n10crash}\% elsewhere). Single-stock halvings are more often idiosyncratic: in India \V{in-n1idx}\% occur while the index is at least 20\% down, similar to Indonesia, South Africa and the United States and below Korea, Taiwan and Brazil (\V{fr-n1idx}\% across the six).
+
+A 20\% trailing stop that moves to the index and buys back at the old peak cuts ten-stock five-year ruin everywhere---in India from \V{in-bh10}\% to \V{in-stop10}\%---but only to roughly the index's own rate (\V{fr-stop10}\% abroad). Its effect on the geometric return is not general: \V{in-stopgeo} points in India (SE \V{in-stopgeo-se}), \V{sv-stopgeo} among Indian survivors, and \V{fr-stopgeo} abroad.
+
+\begin{table}[t]\centering
+\caption{Timing of ruin, a trailing stop and the change after 2015 (Panel A). Standard errors are Newey--West with 60 monthly lags.}\label{tab:timing}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_timing}\end{adjustbox}
+\end{table}
+
+%=====================================================================
+\section{Robustness}\label{sec:robust}
+%=====================================================================
+\paragraph{Survivorship.} Dropping Indian firms that exit lowers five-year halving by \V{gap-n1} points for one stock, \V{gap-n10} for ten and \V{gap-n30} for 30. The survivors-only floor (\V{sv-n30}\%) still exceeds every foreign floor, so the main comparison cannot be a survivorship artefact unless foreign survivorship bias is several times India's. Survivorship does distort trends and strategy returns: among survivors India's change in single-stock ruin after 2015 is \V{sv-diff1} points instead of \V{in-diff1}, and the stop's return effect \V{sv-stopgeo} instead of \V{in-stopgeo}. Foreign trends and stop returns should be read with that bias in mind.
+
+\paragraph{Data source.} On Yahoo data (Panel B) India's 30-stock floor is \V{yb-in-floor30_all}\% against \V{yb-fr-floor30_all}\%, and its EW-market halving \V{yb-in-all_halve5_actual}\% against \V{yb-fr-all_halve5_actual}\%. The ranking is the same as with Prowess data.
+
+\paragraph{Horizon.} At one year India is at or just above the top of the foreign range rather than far outside it (\cref{tab:ruin}). The excess is a multi-year phenomenon, consistent with the persistence evidence.
+
+\paragraph{Period.} Ruin rates are not stable over time in any market, and the direction of change after 2015 differs by market (\cref{tab:timing}). India's change is small relative to its standard error (\V{in-diff1} points for one stock, SE \V{in-diff1-se}; \V{in-diff10} for ten, SE \V{in-diff10-se}). Excluding the crisis start months lowers every floor but leaves India's highest.
+
+\paragraph{Currency.} All ruin statistics are in local currency, the relevant unit for a domestic holder. For a dollar-based holder the ranking can change. \Cref{tab:index} shows that the Nifty~500 halved within five years from \V{ix-indianifty500-local-p_halve_5y}\% of starts in rupees and \V{ix-indianifty500-usd-p_halve_5y}\% in dollars, while the Ibovespa's rate rises from \V{ix-brazilibovespa-local-p_halve_5y}\% to \V{ix-brazilibovespa-usd-p_halve_5y}\% in dollars. The Nifty Smallcap~250 shows India's persistence at index level: \V{ix-indiasmallcap2-local-p_halve_5y}\% in rupees with a one-year variance ratio of \V{ix-indiasmallcap2-local-vr1y}, against \V{ix-indianifty50-local-vr1y} for the Nifty~50.
+
+\begin{table}[t]\centering
+\caption{Index level from September 2007, local currency and U.S. dollars (Panel C).}\label{tab:index}
+\begin{adjustbox}{max width=\textwidth}\gen{tab_index}\end{adjustbox}
+\end{table}
+
+%=====================================================================
+\section{Implications for risk modellers}\label{sec:implications}
+%=====================================================================
+\begin{enumerate}
+\item \textbf{Do not transfer daily risk inputs across markets.} Two markets with the same volatility, MAD, semi-deviation and correlation can have floors that differ by a factor of two or more. Compare markets on horizon-specific statistics: variance ratios at one month to one year, downside deviation of annual returns, and time spent in deep drawdown.
+\item \textbf{Simulate with the order of returns preserved.} An independent-increment simulation of Indian equal-weight returns gives a five-year halving rate of \V{in-piid}\% against \V{in-pact}\% realised. A block bootstrap with blocks of at least three months recovers most of the gap (\V{in-L63}\%).
+\item \textbf{Set a floor, not a diversification credit.} For a 30-stock Indian portfolio drawn from the liquid universe, a five-year halving probability near \V{in-n30}\% is the historical base rate; adding names beyond 30 does little. Universes limited to the 100 most traded stocks have a floor near \V{in-floor30_top100}\%.
+\item \textbf{Treat portfolio ruin as a market event.} Ten-stock halvings concentrate in a few crash quarters everywhere, so stress tests should apply a joint drawdown to all names rather than independent single-name shocks.
+\item \textbf{Read foreign survivor-only data as lower bounds.} On India, survivorship lowers single-stock ruin by \V{gap-n1} points and distorts post-2015 trends and stop returns; the same is likely abroad.
+\end{enumerate}
+
+%=====================================================================
+\section{Limitations}\label{sec:limits}
+%=====================================================================
+The foreign samples hold only firms listed today; we calibrate the bias on India but cannot remove it abroad. The comparison uses only a few non-overlapping five-year windows (\V{eff-windows} per market), so levels are imprecise and we rely on comparisons that are large and consistent across measures. China enters only the like-for-like panel, from a random 2,000 of its listings, and Brazil and Indonesia have about 110 eligible stocks each, so their ``top 100'' is the top half. Four foreign indices are price indices. All statistics are in local currency; a dollar investor's ranking differs (\cref{tab:index}). Results are for equal-weight, unrebalanced portfolios of liquid stocks with no taxes or position limits. Finally, the study is observational: it locates the Indian difference in the persistence of losses among smaller stocks but does not establish why that persistence exists.
+
+%=====================================================================
+\section{Open questions}\label{sec:future}
+%=====================================================================
+The evidence suggests several candidate mechanisms, none of which this paper tests. We list them, with the data each would need, so that the descriptive results can be built on.
+\begin{enumerate}
+\item \textbf{Domestic credit cycles.} World Bank data put India's bank non-performing loans above 5\% of loans in \V{wdi-in-npl-above5}, peaking at \V{wdi-in-npl-peak}\% in \V{wdi-in-npl-peakyr} (peaks of \V{wdi-fr-npl-peak}\% in Brazil, China and Indonesia); a slow credit cycle could depress small-firm earnings for years. Test: a monthly four-market panel of bank credit, non-performing loans and policy rates against EW-market drawdowns.
+\item \textbf{Monetary-policy constraints.} If inflation or the current account prevent easing in a downturn, drawdowns last longer. Test: event study around policy-rate decisions in the four markets.
+\item \textbf{Earnings sensitivity of small firms.} If smaller Indian firms depend more on bank credit, their earnings and prices fall for longer. Test: requires firm balance sheets, earnings and valuation ratios (Prowess fundamentals).
+\item \textbf{Valuation busts.} High starting valuations may precede long declines. Test: decomposing returns into earnings growth and multiple changes, again with fundamentals.
+\item \textbf{Slow diffusion, price bands and forced selling.} The delayed-beta and price-limit comparisons above do not line up with the floor ranking, but they are not tests. Test: lead--lag residual variance ratios, floors without limit-heavy stocks, and pledge-driven sales where pledge histories exist.
+\end{enumerate}
+A counterfactual floor---India's floor after removing the persistence each mechanism explains---would show what share of the gap each accounts for.
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+%=====================================================================
+Across eight markets and two decades, the risk that a concentrated equity portfolio halves is not ranked by the statistics most risk models are built on. India's daily volatility, correlation, MAD and semi-deviation are ordinary; its five-year ruin for diversified-but-concentrated portfolios is the highest in the sample, \V{in-n30}\% at 30 stocks against \V{fr-n30}\% elsewhere. The difference is in how losses accumulate: Indian small-cap losses build over months and stay. For a risk modeller the practical lesson is to compare and simulate markets at the horizon that matters, with the order of returns preserved.
+
+\bibliographystyle{plainnat}
+\bibliography{../lit/references}
+
+\end{document}

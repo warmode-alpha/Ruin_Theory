@@ -1200,5 +1200,185 @@
   "cited_by": 122,
   "cluster": "diversification",
   "purpose": "review of portfolio-size literature"
+ },
+ "bekaert1997": {
+  "key": "bekaert1997",
+  "title": "Emerging equity market volatility",
+  "year": 1997,
+  "authors": [
+   "Geert Bekaert",
+   "Campbell R. Harvey"
+  ],
+  "venue": "Journal of Financial Economics",
+  "doi": "https://doi.org/10.1016/s0304-405x(96)00889-6",
+  "openalex": "https://openalex.org/W3123289511",
+  "match_ratio": 1.0,
+  "abstract": false,
+  "added": "v9"
+ },
+ "harvey1995": {
+  "key": "harvey1995",
+  "title": "Predictable Risk and Returns in Emerging Markets",
+  "year": 1995,
+  "authors": [
+   "Campbell R. Harvey"
+  ],
+  "venue": "Review of Financial Studies",
+  "doi": "https://doi.org/10.1093/rfs/8.3.773",
+  "openalex": "https://openalex.org/W3022360661",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "morck2000": {
+  "key": "morck2000",
+  "title": "The information content of stock markets: why do emerging markets have synchronous stock price movements?",
+  "year": 2000,
+  "authors": [
+   "Randall Morck",
+   "Bernard Yeung",
+   "Wayne Yu"
+  ],
+  "venue": "Journal of Financial Economics",
+  "doi": "https://doi.org/10.1016/s0304-405x(00)00071-4",
+  "openalex": "https://openalex.org/W3122075419",
+  "match_ratio": 1.0,
+  "abstract": false,
+  "added": "v9"
+ },
+ "jorion1999": {
+  "key": "jorion1999",
+  "title": "Global Stock Markets in the Twentieth Century",
+  "year": 1999,
+  "authors": [
+   "Philippe Jorion",
+   "William N. Goetzmann"
+  ],
+  "venue": "Journal of Finance",
+  "doi": "https://doi.org/10.1111/0022-1082.00133",
+  "openalex": "https://openalex.org/W2087934366",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "fama1988": {
+  "key": "fama1988",
+  "title": "Permanent and Temporary Components of Stock Prices",
+  "year": 1988,
+  "authors": [
+   "Eugene F. Fama",
+   "Kenneth R. French"
+  ],
+  "venue": "Journal of Political Economy",
+  "doi": "https://doi.org/10.1086/261535",
+  "openalex": "https://openalex.org/W2038621549",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "hou2005": {
+  "key": "hou2005",
+  "title": "Market Frictions, Price Delay, and the Cross-Section of Expected Returns",
+  "year": 2005,
+  "authors": [
+   "Kewei Hou",
+   "Tobias J. Moskowitz"
+  ],
+  "venue": "Review of Financial Studies",
+  "doi": "https://doi.org/10.1093/rfs/hhi023",
+  "openalex": "https://openalex.org/W3123842350",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "griffin2010": {
+  "key": "griffin2010",
+  "title": "Do Market Efficiency Measures Yield Correct Inferences? A Comparison of Developed and Emerging Markets",
+  "year": 2010,
+  "authors": [
+   "John M. Griffin",
+   "Patrick J. Kelly",
+   "Federico Nardari"
+  ],
+  "venue": "Review of Financial Studies",
+  "doi": "https://doi.org/10.1093/rfs/hhq044",
+  "openalex": "https://openalex.org/W2048059991",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "bekaert2007": {
+  "key": "bekaert2007",
+  "title": "Liquidity and Expected Returns: Lessons from Emerging Markets",
+  "year": 2007,
+  "authors": [
+   "Geert Bekaert",
+   "Campbell R. Harvey",
+   "Christian Lundblad"
+  ],
+  "venue": "Review of Financial Studies",
+  "doi": "https://doi.org/10.1093/rfs/hhm030",
+  "openalex": "https://openalex.org/W3121238223",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "ince2006": {
+  "key": "ince2006",
+  "title": "Individual Equity Return Data from Thomson Datastream: Handle with Care!",
+  "year": 2006,
+  "authors": [
+   "Ozgur S. Ince",
+   "R. Burt Porter"
+  ],
+  "venue": "Journal of Financial Research",
+  "doi": "https://doi.org/10.1111/j.1475-6803.2006.00189.x",
+  "openalex": "https://openalex.org/W3125720591",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "kaminsky2008": {
+  "key": "kaminsky2008",
+  "title": "Short-Run Pain, Long-Run Gain: Financial Liberalization and Stock Market Cycles",
+  "year": 2008,
+  "authors": [
+   "Graciela Kaminsky",
+   "Sergio Schmukler"
+  ],
+  "venue": "Review of Finance",
+  "doi": "https://doi.org/10.1093/rof/rfn002",
+  "openalex": "https://openalex.org/W1965024216",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "rouwenhorst1999": {
+  "key": "rouwenhorst1999",
+  "title": "Local Return Factors and Turnover in Emerging Stock Markets",
+  "year": 1999,
+  "authors": [
+   "K. Geert Rouwenhorst"
+  ],
+  "venue": "Journal of Finance",
+  "doi": "https://doi.org/10.1111/0022-1082.00151",
+  "openalex": "https://openalex.org/W3121295248",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
+ },
+ "kunsch1989": {
+  "key": "kunsch1989",
+  "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+  "year": 1989,
+  "authors": [
+   "Hans R. K{\\\"u}nsch"
+  ],
+  "venue": "Annals of Statistics",
+  "doi": "https://doi.org/10.1214/aos/1176347265",
+  "openalex": "https://openalex.org/W2047694274",
+  "match_ratio": 1.0,
+  "abstract": true,
+  "added": "v9"
  }
 }

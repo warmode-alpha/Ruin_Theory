@@ -4,7 +4,17 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v8 (Dec 2026): India vs six markets, two-page observational summary — read this first
+## v9 (Dec 2026): India vs seven markets, full journal-style paper + two-page summary — read this first
+
+Asked by the author (2026-12-08): build the cross-market comparison into a full research paper (observational; hypotheses only as open questions, author is reworking them) plus a 2-page summary of findings and all assumptions. Branch `claude/project-thread-s5p4ue` (= v7 branch `claude/project-thread-88mr4w` merged with v8 branch `claude/project-thread-nuwnlq`). PDFs also in project files `final_v9/`.
+- Outputs: `paper/v9/xmarket_paper.pdf` (20 pp, "Ordinary Volatility, Persistent Losses"), `paper/v9/summary.pdf` (2 pp), `paper/v9/referee_pass_v9.md` (self-score 7.0/10, list of new analyses a referee would want).
+- Build: `paper/v9/build.sh` runs `python -m ruin.v9.numbers` (365 `\V{key}` macros, 7 booktabs tables in `paper/v9/generated/`, `paper/v9/experimental_log.md`) and `python -m ruin.v9.figures` (figs 1-4 reuse v8 code, new fig5 horizon profile), then pdflatex/bibtex. Inputs: only committed CSVs in `outputs/tables/v6`, `outputs/tables/v7`, plus `data/external/worldbank/wdi_4mkts_2005_2024.csv`. No hand-typed numbers in the .tex.
+- Panels: A = ruin panel (India Prowess + survivors, Brazil, Korea, Taiwan, Indonesia, S. Africa, US); B = like-for-like Yahoo (India, Brazil, China, Indonesia); C = indices local vs USD from Sep 2007.
+- Citations: 12 added (`paper/lit/add_v9_citations.py`), verified on OpenAlex via WebFetch (scripts cannot reach OpenAlex/Crossref from the cloud proxy). Bekaert-Harvey 1997 and Morck-Yeung-Yu 2000 have no OpenAlex abstract (flagged `abstract=False`).
+- Story: India ordinary on daily SD/MAD/semi-dev/correlation; extreme on persistence (VR 1m/3m, time under water, 1y downside deviation); reshuffling days removes India's excess; Shapley puts it on return sequence; excess is outside top-100 stocks; currency can flip rankings (Ibovespa 5.5% -> 51.3% in USD).
+- Open: CIs on ruin levels (need per-start series), survivorship-free foreign data, USD portfolio ruin, causal tests (author's hypotheses).
+
+## v8 (Dec 2026): India vs six markets, two-page observational summary 
 
 Asked by the author (2026-12-07): a comparison of India vs the v6 markets (Brazil, Korea, Taiwan, Indonesia, South Africa, US) on return variability and risk of ruin, purely observational (no hypotheses on why), as a two-pager with figures to build on. Branch `claude/project-thread-nuwnlq` (built on v6 branch `claude/project-thread-p47y9a`, PR #5).
 - Output: `outputs/v8_compare/india_vs_markets_summary.pdf` (2 pages: ruin by portfolio size 5y/1y, Table 1 India vs each market, variability strip chart, reshuffle/floor panels, data caveats). Copy in project files `final_v8/`.
