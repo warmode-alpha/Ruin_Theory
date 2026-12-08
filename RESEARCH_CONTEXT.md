@@ -4,7 +4,15 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v7 (Dec 2026): why is India riskier? hypotheses v3 — read this first
+## v8 (Dec 2026): India vs six markets, two-page observational summary — read this first
+
+Asked by the author (2026-12-07): a comparison of India vs the v6 markets (Brazil, Korea, Taiwan, Indonesia, South Africa, US) on return variability and risk of ruin, purely observational (no hypotheses on why), as a two-pager with figures to build on. Branch `claude/project-thread-nuwnlq` (built on v6 branch `claude/project-thread-p47y9a`, PR #5).
+- Output: `outputs/v8_compare/india_vs_markets_summary.pdf` (2 pages: ruin by portfolio size 5y/1y, Table 1 India vs each market, variability strip chart, reshuffle/floor panels, data caveats). Copy in project files `final_v8/`.
+- Code: `src/ruin/v8/compare_figures.py` (figures + `figure_data_*.csv` + `india_vs_market_table.csv`) and `src/ruin/v8/compare_pdf.py` (reportlab; every number in the text is read from the CSVs). Inputs are only the committed v6 CSVs in `outputs/tables/v6/` (xmarket_summary, xmarket_floor, hyp_quickstats, hyp_sequence_tests), so no Prowess/Yahoo download is needed to rebuild: `PYTHONPATH=src python -m ruin.v8.compare_figures && PYTHONPATH=src python -m ruin.v8.compare_pdf` (needs matplotlib, pandas, reportlab, pillow).
+- Headline observations: 5y halving, 1 stock India 47.9% (survivors 44.0%) vs 26.8-51.3% (2nd of 7); 10 stocks 22.8% vs 6.9-15.9%; 30 stocks 18.6% vs 2.9-10.1%; 1->30 stocks removes 61% of single-stock ruin in India vs 73-92% elsewhere. Index ruin is typical (2.8% vs 0-7.1%); the equal-weight all-stock market is not (16.6% vs 0-9.7%). Volatility, drift and correlation levels are inside the foreign range; persistence is not (VR 1m 1.77 vs 0.99-1.32; time >30% below peak 34% vs 3-11%; longest spell 537 vs 123-209 days). 1-year ruin: India at the top of the range, not outside it.
+- Not done (by design): no causal explanation. Foreign data are survivor-only; compare against the "India survivors" row.
+
+## v7 (Dec 2026): why is India riskier? hypotheses v3 — builds on v8
 
 Asked by the author (2026-12-07): testable hypotheses (macro, micro, SD, MAD, semi-deviation, downside risk) for why India is riskier than Brazil, China and Indonesia; author will pick which to validate. Branch `claude/project-thread-88mr4w` (built on v6 branch). Live doc https://claude.ai/artifact/1aBNpd7qHKJhDrcckjKkqx; repo copy `paper/hypotheses_v3_india_riskier.md`. No heavy tests run yet.
 - Code: `src/ruin/v7/hyp_stock_stats.py` (like-for-like Yahoo survivors: `in_yahoo` = NSE listings today, `china` = random 2,000 of 5,222 SSE/SZSE, `brazil`, `indonesia`; stock SD/MAD/semi-dev, EW all/top-100/rest persistence, downside/upside variance ratios, block-shuffle ruin, floors), `src/ruin/v7/hyp_dist_stats.py` (index-level, local and USD). Markets `china` and `in_yahoo` added to `src/ruin/v6/xmarket_data.py` / `xmarket.py` FX map. Raw in `data/raw/xmarket/` (git-ignored). Macro: `data/external/worldbank/wdi_4mkts_2005_2024.csv` (fetched via WebFetch; cloud proxy blocks api.worldbank.org).

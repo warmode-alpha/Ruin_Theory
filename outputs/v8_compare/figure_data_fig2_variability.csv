@@ -1,0 +1,87 @@
+metric,label,market,value
+stock_vol_ann,"Avg single-stock volatility, % p.a.",india,40.792567136107685
+stock_vol_ann,"Avg single-stock volatility, % p.a.",brazil,38.31084996602565
+stock_vol_ann,"Avg single-stock volatility, % p.a.",korea,41.33382785656068
+stock_vol_ann,"Avg single-stock volatility, % p.a.",taiwan,33.75611964041958
+stock_vol_ann,"Avg single-stock volatility, % p.a.",indonesia,42.14136410279602
+stock_vol_ann,"Avg single-stock volatility, % p.a.",south_africa,34.61173227948985
+stock_vol_ann,"Avg single-stock volatility, % p.a.",us,43.91481605793623
+port_vol_ann,"Equal-weight market volatility, % p.a.",india,22.51965591605686
+port_vol_ann,"Equal-weight market volatility, % p.a.",brazil,21.63141000282632
+port_vol_ann,"Equal-weight market volatility, % p.a.",korea,22.52780864343762
+port_vol_ann,"Equal-weight market volatility, % p.a.",taiwan,19.83474264739311
+port_vol_ann,"Equal-weight market volatility, % p.a.",indonesia,22.38658381432054
+port_vol_ann,"Equal-weight market volatility, % p.a.",south_africa,25.439935618425107
+port_vol_ann,"Equal-weight market volatility, % p.a.",us,23.297290863756228
+drift_ann,"Equal-weight market drift, % p.a.",india,11.59028002527349
+drift_ann,"Equal-weight market drift, % p.a.",brazil,9.38947635078444
+drift_ann,"Equal-weight market drift, % p.a.",korea,12.77513157100014
+drift_ann,"Equal-weight market drift, % p.a.",taiwan,10.94015556275217
+drift_ann,"Equal-weight market drift, % p.a.",indonesia,8.28664093488857
+drift_ann,"Equal-weight market drift, % p.a.",south_africa,13.53613062750996
+drift_ann,"Equal-weight market drift, % p.a.",us,11.69591779458035
+implied_corr,Implied avg pairwise correlation,india,0.3047624295734678
+implied_corr,Implied avg pairwise correlation,brazil,0.3188057041774622
+implied_corr,Implied avg pairwise correlation,korea,0.2970480078272956
+implied_corr,Implied avg pairwise correlation,taiwan,0.3452614617972943
+implied_corr,Implied avg pairwise correlation,indonesia,0.2822009503157516
+implied_corr,Implied avg pairwise correlation,south_africa,0.5402382677707647
+implied_corr,Implied avg pairwise correlation,us,0.2814418699492643
+corr_calm,"Avg correlation, calm quarters",india,0.2165050284814481
+corr_calm,"Avg correlation, calm quarters",india_survivors,0.2173298390781634
+corr_calm,"Avg correlation, calm quarters",brazil,0.1930293218723736
+corr_calm,"Avg correlation, calm quarters",korea,0.1780517716341924
+corr_calm,"Avg correlation, calm quarters",taiwan,0.2412998613220524
+corr_calm,"Avg correlation, calm quarters",indonesia,0.1754220038556975
+corr_calm,"Avg correlation, calm quarters",south_africa,0.1262923363147863
+corr_calm,"Avg correlation, calm quarters",us,0.227639673269131
+corr_crash,"Avg correlation, index ≥20% down",india,0.3670914460580459
+corr_crash,"Avg correlation, index ≥20% down",india_survivors,0.366847637858467
+corr_crash,"Avg correlation, index ≥20% down",brazil,0.2664966589040899
+corr_crash,"Avg correlation, index ≥20% down",korea,0.2894758923178516
+corr_crash,"Avg correlation, index ≥20% down",taiwan,0.4071233320722089
+corr_crash,"Avg correlation, index ≥20% down",indonesia,0.2884584256349157
+corr_crash,"Avg correlation, index ≥20% down",south_africa,0.1834873692063243
+corr_crash,"Avg correlation, index ≥20% down",us,0.3820020967265695
+vr1m,"Variance ratio, 1 month (daily base)",india,1.7689306124880504
+vr1m,"Variance ratio, 1 month (daily base)",brazil,1.232266670308796
+vr1m,"Variance ratio, 1 month (daily base)",korea,1.2428182647274175
+vr1m,"Variance ratio, 1 month (daily base)",taiwan,1.3166792158507956
+vr1m,"Variance ratio, 1 month (daily base)",indonesia,1.2856222742916414
+vr1m,"Variance ratio, 1 month (daily base)",south_africa,1.2192848475448408
+vr1m,"Variance ratio, 1 month (daily base)",us,0.99302452921562
+vr3m,"Variance ratio, 3 months",india,2.004394481768672
+vr3m,"Variance ratio, 3 months",brazil,1.413611082855574
+vr3m,"Variance ratio, 3 months",korea,1.2398334135703544
+vr3m,"Variance ratio, 3 months",taiwan,1.7336064784863892
+vr3m,"Variance ratio, 3 months",indonesia,1.594578922660728
+vr3m,"Variance ratio, 3 months",south_africa,1.1306403968768644
+vr3m,"Variance ratio, 3 months",us,0.9605487028665152
+vr1y,"Variance ratio, 1 year",india,1.2420151844023448
+vr1y,"Variance ratio, 1 year",brazil,0.7480805757434247
+vr1y,"Variance ratio, 1 year",korea,0.7643476979228354
+vr1y,"Variance ratio, 1 year",taiwan,0.6657238399507868
+vr1y,"Variance ratio, 1 year",indonesia,2.057067202427316
+vr1y,"Variance ratio, 1 year",south_africa,1.1133628149503794
+vr1y,"Variance ratio, 1 year",us,0.6278386711729337
+ew_maxdd,"Max drawdown, equal-weight market, %",india,75.32853168761889
+ew_maxdd,"Max drawdown, equal-weight market, %",brazil,61.80477629066239
+ew_maxdd,"Max drawdown, equal-weight market, %",korea,58.818544442362096
+ew_maxdd,"Max drawdown, equal-weight market, %",taiwan,62.520520703323456
+ew_maxdd,"Max drawdown, equal-weight market, %",indonesia,63.49668288448621
+ew_maxdd,"Max drawdown, equal-weight market, %",south_africa,52.305369867303384
+ew_maxdd,"Max drawdown, equal-weight market, %",us,58.46306747815457
+frac_below30,"Time spent >30% below peak, %",india,34.26841574167507
+frac_below30,"Time spent >30% below peak, %",brazil,10.95350669818755
+frac_below30,"Time spent >30% below peak, %",korea,3.00666032350142
+frac_below30,"Time spent >30% below peak, %",taiwan,4.8668327265759705
+frac_below30,"Time spent >30% below peak, %",indonesia,7.52221125370187
+frac_below30,"Time spent >30% below peak, %",south_africa,6.383380547686491
+frac_below30,"Time spent >30% below peak, %",us,4.90031675051239
+longest_below30_days,"Longest spell >30% below peak, days",india,537.0
+longest_below30_days,"Longest spell >30% below peak, days",brazil,209.0
+longest_below30_days,"Longest spell >30% below peak, days",korea,123.0
+longest_below30_days,"Longest spell >30% below peak, days",taiwan,185.0
+longest_below30_days,"Longest spell >30% below peak, days",indonesia,148.0
+longest_below30_days,"Longest spell >30% below peak, days",south_africa,170.0
+longest_below30_days,"Longest spell >30% below peak, days",us,164.0
