@@ -45,13 +45,13 @@ def universe(market: str) -> pd.DataFrame:
     for ex in spec["ex"]:
         off = 0
         while True:
-            for k in range(4):
+            for k in range(10):                                     # screener is rate-limited at times
                 try:
                     r = yf.screen(Q("eq", ["exchange", ex]), size=250, offset=off,
                                   sortField="intradaymarketcap", sortAsc=False)
                     break
                 except Exception:                                   # noqa: BLE001
-                    time.sleep(2 ** k)
+                    time.sleep(min(120, 3 * 2 ** k))
             else:
                 raise RuntimeError(f"screen failed {ex} {off}")
             q = r.get("quotes", [])

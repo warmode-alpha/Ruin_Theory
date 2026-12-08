@@ -12,7 +12,8 @@ Asked by the author (2026-12-08): build the cross-market comparison into a full 
 - Panels: A = ruin panel (India Prowess + survivors, Brazil, Korea, Taiwan, Indonesia, S. Africa, US); B = like-for-like Yahoo (India, Brazil, China, Indonesia); C = indices local vs USD from Sep 2007.
 - Citations: 12 added (`paper/lit/add_v9_citations.py`), verified on OpenAlex via WebFetch (scripts cannot reach OpenAlex/Crossref from the cloud proxy). Bekaert-Harvey 1997 and Morck-Yeung-Yu 2000 have no OpenAlex abstract (flagged `abstract=False`).
 - Story: India ordinary on daily SD/MAD/semi-dev/correlation; extreme on persistence (VR 1m/3m, time under water, 1y downside deviation); reshuffling days removes India's excess; Shapley puts it on return sequence; excess is outside top-100 stocks; currency can flip rankings (Ibovespa 5.5% -> 51.3% in USD).
-- Open: CIs on ruin levels (need per-start series), survivorship-free foreign data, USD portfolio ruin, causal tests (author's hypotheses).
+- 2026-12-08 round 2 (author: implement the rating suggestions): fresh full rerun `src/ruin/v9/run_all.sh` (needs Prowess panel + Yahoo download, ~1.5 h; writes `outputs/tables/v9/`, restores committed v6/v7 CSVs) and `python -m ruin.v9.robust usd ci surv vr univ`. New: block-bootstrap CIs on levels (wide: India 30-stock 3.8-30.4%), paired India-minus-market CIs (30 stocks significant vs 5/6, not Indonesia; survivor-matched p<0.05 vs 4/6), survivorship break-even k* >= 7.7x India's bias, USD ruin (India 30-stock 33.2%, inside foreign 7.4-43.3%: India's excess is a rupee result), Lo-MacKinlay VR z (India 7.7/5.9/4.6 vs <=3.4). Paper now 23 pp, summary 2 pp; self-score 7.5/10. `numbers.py` reads `outputs/tables/v9`.
+- Open: survivorship-free foreign data, causal tests (author's hypotheses; ruin-protection formula is handled in a separate thread).
 
 ## v8 (Dec 2026): India vs six markets, two-page observational summary 
 

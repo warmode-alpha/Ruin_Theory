@@ -1,7 +1,8 @@
 """v9: India vs other markets, journal paper + two-page summary.  Every number in the LaTeX comes from here.
 
-Reads only committed outputs (no data download needed):
-  outputs/tables/v6/xmarket_summary.csv     ruin by portfolio size, correlations, crash timing, stop, regime (Panel A)
+Reads only committed outputs in outputs/tables/v9 (no data download needed), written by src/ruin/v9/run_all.sh:
+  the v6/v7 statistics rerun on data downloaded 2026-12-08, plus robust_*.csv from ruin.v9.robust.
+  xmarket_summary.csv     ruin by portfolio size, correlations, crash timing, stop, regime (Panel A)
   outputs/tables/v6/xmarket_floor.csv       EW-market drift/vol/corr, Shapley split, 30-stock floor variants (Panel A)
   outputs/tables/v6/hyp_quickstats.csv      variance ratios, drawdown persistence (Panel A)
   outputs/tables/v6/hyp_sequence_tests.csv  block-reshuffle halving rates (Panel A)
@@ -19,7 +20,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
-V6, V7 = ROOT / "outputs/tables/v6", ROOT / "outputs/tables/v7"
+V9 = ROOT / "outputs/tables/v9"          # fresh rerun of every v6/v7 statistic (src/ruin/v9/run_all.sh)
+V6 = V7 = V9
 GEN = ROOT / "paper/v9/generated"
 LOG = ROOT / "paper/v9/experimental_log.md"
 
@@ -183,7 +185,7 @@ def table_sample(S, Y):
     rowsb = []
     for m in B_ORDER:
         r = Y.loc[m]
-        src = {"in_yahoo": "Yahoo, NSE listings today", "china": "Yahoo, random 2,000 of 5,222 SSE/SZSE"}.get(m, "Yahoo Finance")
+        src = {"in_yahoo": "Yahoo, NSE listings today", "china": "Yahoo, random 2,000 of SSE/SZSE"}.get(m, "Yahoo Finance")
         rowsb.append(f"{LBL[m]} & {src} & from {r.first_start[:7]} & {r.stocks_per_start:.0f} & Yes \\\\")
     return ("\\begin{tabular}{lllllrr}\n\\toprule\nMarket & Price source & Index & Start months & Starts & "
             "Eligible stocks & Survivors only \\\\\n\\midrule\n\\multicolumn{7}{l}{\\emph{Panel A: ruin panel (seven markets)}}\\\\\n"
@@ -365,11 +367,143 @@ def table_index(D):
             + "\n".join(out) + "\n\\bottomrule\n\\end{tabular}\n")
 
 
+# ---------------------------------------------------------------------------
+# robustness layer (ruin.v9.robust)
+# ---------------------------------------------------------------------------
+def ci_txt(r, d=1):
+    return f"{pc(r.est, d)} [{pc(r.lo, d)}, {pc(r.hi, d)}]"
+
+
+def robust(S):
+    C = pd.read_csv(V9 / "robust_ci.csv")
+    Dd = pd.read_csv(V9 / "robust_diff.csv")
+    U = pd.read_csv(V9 / "robust_surv.csv")
+    Us = pd.read_csv(V9 / "robust_usd.csv").set_index("market")
+    R = pd.read_csv(V9 / "robust_vr.csv").set_index("market")
+    c = C.set_index(["market", "stat"])
+    for m in A_ORDER:
+        for st in ("n1", "n10", "n30", "index", "ew_all", "usd_n30"):
+            if (m, st) in c.index:
+                r = c.loc[(m, st)]
+                put(f"ci-{m}-{st}", f"{pc(r.lo)}--{pc(r.hi)}", "95% circular block bootstrap, block 60 months")
+    us_ = pd.read_csv(V9 / "universe_sizes.csv").set_index("market").listed
+    put("univ-us", f"{us_['us']:,}"); put("univ-cn", f"{us_['china']:,}")
+    put("ci-block", str(60)); put("ci-reps", "2,000")
+    fr = C[C.market.isin(A_FOREIGN) & (C.stat == "n30")]
+    put("ci-fr-n30-hi", pc(fr.hi.max()), "highest upper bound among foreign 30-stock floors")
+    for base, tag in (("india", "in"), ("india_survivors", "sv")):
+        for st in ("n1", "n10", "n30"):
+            d = Dd[(Dd.base == base) & (Dd.stat == st)]
+            put(f"dd-{tag}-{st}", f"{pc(d['diff'].min())}--{pc(d['diff'].max())}", "India minus foreign, pp, range")
+            put(f"dd-{tag}-{st}-minlo", pc(d.lo.min()), "lowest 95% lower bound of the difference")
+            put(f"dd-{tag}-{st}-npos", str(int((d.lo > 0).sum())), "markets where the 95% CI excludes 0")
+            put(f"dd-{tag}-{st}-pmax", f"{d.p_le0.max():.3f}", "max bootstrap share <= 0")
+            put(f"dd-{tag}-{st}-np05", str(int((d.p_le0 < 0.05).sum())), "markets with one-sided bootstrap p < 0.05")
+            put(f"dd-{tag}-{st}-p05not", ", ".join(LBL[x] for x in d.loc[d.p_le0 >= 0.05, "foreign"]) or "none")
+    put("dd-common-min", str(int(Dd.common_starts.min())))
+    for n in (1, 10, 30):
+        u = U[U.n == n]
+        put(f"g-n{n}", f"{u.g.iloc[0]:.2f}", "India full/survivor ratio")
+        put(f"kstar-n{n}", f"{u.k_breakeven.min():.1f}", "smallest break-even multiple of India's bias")
+        put(f"kstar-n{n}-mkt", LBL[u.loc[u.k_breakeven.idxmin(), "market"]])
+        for k in (1, 2, 3):
+            put(f"adj-k{k}-n{n}", rng_txt(u[f"adj_k{k}"]), f"adjusted foreign range, k={k}")
+    for m in A_ORDER:
+        for st in ("usd_n1", "usd_n10", "usd_n30", "usd_index", "usd_ew_all"):
+            put(f"usd-{m}-{st}", pc(Us.loc[m, st]))
+    fu = Us.loc[A_FOREIGN]
+    for st in ("usd_n1", "usd_n10", "usd_n30", "usd_index"):
+        put(f"usd-fr-{st}", rng_txt(fu[st]))
+    put("usd-in-fx", pc(-Us.loc["india", "fx_change_5y_median"]), "median 5y loss of USD value of 1 INR")
+    for m in R.index:
+        for h in ("1m", "3m", "1y"):
+            put(f"vrz-{m}-{h}", f"{R.loc[m, 'z_' + h]:.1f}"); put(f"vro-{m}-{h}", f2(R.loc[m, "vr_" + h]))
+    rf = R.loc[[m for m in A_FOREIGN if m in R.index]]
+    for h in ("1m", "3m", "1y"):
+        put(f"vrz-fr-{h}", f"{rf['z_' + h].min():.1f}--{rf['z_' + h].max():.1f}")
+    return C, Dd, U, Us, R
+
+
+def table_ci(C):
+    c = C.set_index(["market", "stat"])
+    out = []
+    for m in A_ORDER:
+        cells = [ci_txt(c.loc[(m, st)]) for st in ("n1", "n10", "n30", "index", "ew_all")]
+        name = f"\\textbf{{{LBL[m]}}}" if m == "india" else LBL[m]
+        out.append(f"{name} & " + " & ".join(cells) + " \\\\")
+        if m == "india_survivors":
+            out.append("\\midrule")
+    return ("\\begin{tabular}{lccccc}\n\\toprule\nMarket & $n{=}1$ & $n{=}10$ & $n{=}30$ & Index & EW all \\\\\n\\midrule\n"
+            + "\n".join(out) + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def table_diff(Dd):
+    out = []
+    for f in A_FOREIGN:
+        cells = []
+        for base in ("india", "india_survivors"):
+            for st in ("n10", "n30"):
+                r = Dd[(Dd.base == base) & (Dd.foreign == f) & (Dd.stat == st)].iloc[0]
+                cells.append(f"{100 * r['diff']:+.1f} [{100 * r.lo:+.1f}, {100 * r.hi:+.1f}]")
+        out.append(f"{LBL[f]} & " + " & ".join(cells) + " \\\\")
+    return ("\\begin{tabular}{lcccc}\n\\toprule\n & \\multicolumn{2}{c}{India (all firms) minus market}"
+            " & \\multicolumn{2}{c}{India survivors minus market}\\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\n"
+            "Market & $n{=}10$ & $n{=}30$ & $n{=}10$ & $n{=}30$ \\\\\n\\midrule\n" + "\n".join(out)
+            + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def table_surv(U):
+    out = []
+    for f in A_FOREIGN:
+        r10 = U[(U.n == 10) & (U.market == f)].iloc[0]
+        r30 = U[(U.n == 30) & (U.market == f)].iloc[0]
+        out.append(f"{LBL[f]} & {pc(r30.p_surv)} & {pc(r30.adj_k1)} & {pc(r30.adj_k2)} & {pc(r30.adj_k3)} & "
+                   f"{r30.k_breakeven:.1f} & {r10.k_breakeven:.1f} \\\\")
+    i30 = U[U.n == 30].iloc[0]
+    return ("\\begin{tabular}{lcccccc}\n\\toprule\n & \\multicolumn{4}{c}{30 stocks, P(halve 5y), \\%} & "
+            "\\multicolumn{2}{c}{Break-even $k^*$}\\\\\n\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}\n"
+            "Market & Survivors & $k{=}1$ & $k{=}2$ & $k{=}3$ & $n{=}30$ & $n{=}10$ \\\\\n\\midrule\n"
+            + "\n".join(out) + f"\n\\midrule\nIndia (all firms) & \\multicolumn{{6}}{{l}}{{{pc(i30.india_full)} "
+            f"(survivors {pc(i30.india_surv)}; ratio $g$ = {i30.g:.2f})}}\\\\\n\\bottomrule\n\\end{{tabular}}\n")
+
+
+def table_usd(S, Us):
+    out = []
+    for m in A_ORDER:
+        r = S.loc[m]
+        u = Us.loc[m]
+        name = f"\\textbf{{{LBL[m]}}}" if m == "india" else LBL[m]
+        out.append(f"{name} & {pc(r.p50_5y_n1)} & {pc(u.usd_n1)} & {pc(r.p50_5y_n10)} & {pc(u.usd_n10)} & "
+                   f"{pc(r.p50_5y_n30)} & {pc(u.usd_n30)} & {pc(r.p50_5y_index)} & {pc(u.usd_index)} & "
+                   f"{100 * u.fx_change_5y_median:+.0f} \\\\")
+        if m == "india_survivors":
+            out.append("\\midrule")
+    return ("\\begin{tabular}{l*{8}{r}r}\n\\toprule\n & \\multicolumn{2}{c}{$n{=}1$} & \\multicolumn{2}{c}{$n{=}10$}"
+            " & \\multicolumn{2}{c}{$n{=}30$} & \\multicolumn{2}{c}{Index} & FX, 5y\\\\\n"
+            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\n"
+            "Market & Local & USD & Local & USD & Local & USD & Local & USD & median \\% \\\\\n\\midrule\n"
+            + "\n".join(out) + "\n\\bottomrule\n\\end{tabular}\n")
+
+
+def table_vr(R):
+    ms = [m for m in ["india"] + A_FOREIGN + ["in_yahoo", "china"] if m in R.index]
+    out = []
+    for m in ms:
+        lab = {"in_yahoo": "India (Yahoo survivors)"}.get(m, LBL[m])
+        if m == "in_yahoo":
+            out.append("\\midrule")
+        cells = " & ".join(f"{R.loc[m, 'vr_' + h]:.2f} ({R.loc[m, 'z_' + h]:.1f})" for h in ("1m", "3m", "1y"))
+        out.append(f"{lab} & {cells} \\\\")
+    return ("\\begin{tabular}{lccc}\n\\toprule\nEqual-weight market & 1 month & 3 months & 1 year \\\\\n\\midrule\n"
+            + "\n".join(out) + "\n\\bottomrule\n\\end{tabular}\n")
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     S, F, Q, T, Y, D = load()
     macros(S, F, Q, T, Y, D)
     macros_wdi()
+    C, Dd, U, Us, R = robust(S)
     with open(GEN / "numbers.tex", "w") as fh:
         fh.write("% generated by python -m ruin.v9.numbers -- do not edit\n\\makeatletter\n")
         for k, v in M.items():
@@ -379,12 +513,14 @@ def main():
     for name, fn in (("tab_sample", lambda: table_sample(S, Y)), ("tab_ruin", lambda: table_ruin(S)),
                      ("tab_levels", lambda: table_levels(S, F, Q)), ("tab_like", lambda: table_like(Y)),
                      ("tab_floor", lambda: table_floor(F, T)), ("tab_timing", lambda: table_timing(S)),
-                     ("tab_index", lambda: table_index(D))):
+                     ("tab_index", lambda: table_index(D)), ("tab_ci", lambda: table_ci(C)),
+                     ("tab_diff", lambda: table_diff(Dd)), ("tab_surv", lambda: table_surv(U)),
+                     ("tab_usd", lambda: table_usd(S, Us)), ("tab_vr", lambda: table_vr(R))):
         (GEN / f"{name}.tex").write_text(fn())
     LOG.write_text(
         "# Experimental log, v9 cross-market paper (generated by `python -m ruin.v9.numbers`; do not edit)\n\n"
-        "Source of truth for every number in `paper/v9/*.tex`. Inputs: `outputs/tables/v6/*.csv`, "
-        "`outputs/tables/v7/*.csv`. Ranges are min--max over the six foreign markets (Panel A) or over Brazil, "
+        "Source of truth for every number in `paper/v9/*.tex`. Inputs: `outputs/tables/v9/*.csv` "
+        "(fresh v6/v7 statistics + robust_*.csv). Ranges are min--max over the six foreign markets (Panel A) or over Brazil, "
         "China, Indonesia (Panel B, prefix `yb-`). Percentages unless stated.\n\n| key | value | note |\n|---|---|---|\n"
         + "\n".join(LOGROWS) + "\n")
     print(f"{len(M)} macros, 7 tables -> {GEN}")
