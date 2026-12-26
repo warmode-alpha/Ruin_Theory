@@ -28,7 +28,7 @@ We should stop presenting as new: the ruin measure itself, the idea that depende
 ## What a referee will attack
 
 - **The one-year portfolio result is largely 2008.** Without 2007–08 start dates, one-year ten-stock halving falls from 5.2% to 0.9%.
-- **Our two forecast tests looked contradictory.** The daily-volatility forecast for ten stocks is 0.97 of the realised rate in the main paper and 0.30 in the v10 note, because v10 uses two-year windows and starts in August 2007. The paper now says so.
+- **Two of our forecast tests look contradictory.** The daily-volatility forecast for ten stocks is 0.97 of the realised rate in the main paper and 0.30 in the v10 note, because v10 uses two-year windows and starts in August 2007. The paper now says so.
 - **Few independent windows.** There are about two for ten years, so long-horizon levels must stay descriptive.
 - **The −30% delisting return is a US figure.** Indian recovery evidence would be stronger.
 - **Length.** The main paper is 53 pages with five separate stories.
