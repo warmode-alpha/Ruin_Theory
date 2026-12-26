@@ -4,7 +4,16 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v10 (Dec 2026): ruin-protection framework (formula, sizing rule, selection screens, do's/don'ts) — read this first
+## v11 (26 Dec 2026): positioning against the published literature — read this first
+
+Asked by the author: compare the paper with published ruin-theory work, build on it, get it published. Branch `claude/project-thread-i1xp7o` (built on the v10 branch).
+- `paper/lit/positioning_2026-12.md`: comparison table, defensible claims, referee risks, journal choice, steps.
+- Key point: the measure is known as intra-horizon (within-horizon) risk (Kritzman-Rich 2002, Boudoukh et al. 2004 MaxVaR, Bakshi-Panayotov 2010) and was uncited. Wang-Yeh-Cheng 2011 already show serial dependence is the first-order reason sqrt-of-time fails (47 indices, 10/30 days). Novelty = survivorship-free test on single stocks and small portfolios, deep losses, 1-10 years, out of sample.
+- `paper/latex/main.tex` changed: abstract/keywords, intro positioning paragraph, contribution paragraph, Section 2 (intra-horizon risk, actuarial ruin theory, drawdown and dependence), Section 5.1 touch-vs-end multiples, Section 6.5 fragility of the average portfolio calibration (0.97 vs 1.39 vs 0.30). 24 references added; DOIs checked on Crossref except Martin-Shi (discussion paper, no DOI).
+- Not updated: `paper/submission/` still holds the v4.2-era package. Rebuild it after the paper is cut.
+- Risk Journals (Journal of Risk) list only three permitted AI uses; Elsevier allows code/analysis with a declaration. The author must rework the text.
+
+## v10 (Dec 2026): ruin-protection framework (formula, sizing rule, selection screens, do's/don'ts)
 
 Asked by the author (2026-12-08): how to tackle risk of ruin in practice: a formula, selection criteria, do's and don'ts, protections. Branch `claude/project-thread-q26k2a` (built on v9 branch `claude/project-thread-s5p4ue`). PDF `paper/v10/framework.pdf` (5 pp, for risk modellers); copy in project files `final_v10/`.
 - Code: `src/ruin/v10/framework.py` (backtest, `python -m ruin.v10.framework run`, ~1 min on 4 cores; needs `python -m ruin download`, `clean --skip-audit`, `python -m ruin.v4.run panel`), `analyze.py` (CSVs in `outputs/tables/v10/`; `units.parquet` is git-ignored), `numbers.py` (\V macros + tables), `figures.py`; build `paper/v10/build.sh` (needs only the committed v10 CSVs + v5 CSVs).
