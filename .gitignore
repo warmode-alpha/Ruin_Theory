@@ -26,3 +26,5 @@ outputs/tables/v10/units.parquet
 paper/v10/*.aux
 paper/v10/*.log
 paper/v10/*.out
+# v11 firm-level BSE returns (derived from licensed Prowess prices)
+outputs/tables/v11/delisting_bse.csv

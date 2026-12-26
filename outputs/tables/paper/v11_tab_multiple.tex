@@ -1,0 +1,32 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{How many times more often wealth touches a 50\% loss than ends below it.}
+\label{tab:multiple}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Horizon & n & Touch (\%) & End (\%) & Data & Data, ex 07-08 & GBM zero & GBM drift & GBM median & Boot 63 \\
+\midrule
+1y & 1 & 15.9 & 8.58 & 1.9 & 1.9 & 1.9 & 1.8 & 2.1 & 1.8 \\
+ & 3 & 7.8 & 3.52 & 2.2 & 2.5 & 1.8 & 1.8 & 2.1 & 2.0 \\
+ & 5 & 6.2 & 2.67 & 2.3 & 3.2 & 1.8 & 1.8 & 2.1 & 2.0 \\
+ & 10 & 5.2 & 2.21 & 2.4 & 5.6 & 1.8 & 1.8 & 2.1 & 2.0 \\
+\addlinespace
+3y & 1 & 37.9 & 17.08 & 2.2 & 2.0 & 1.9 & 1.9 & 2.5 & 2.0 \\
+ & 3 & 25.2 & 5.54 & 4.5 & 3.5 & 1.9 & 2.0 & 2.8 & 2.2 \\
+ & 5 & 21.5 & 3.00 & 7.2 & 4.9 & 1.9 & 2.0 & 3.1 & 2.2 \\
+ & 10 & 18.5 & 1.17 & 15.9 & 9.2 & 1.9 & 1.8 & 2.9 & 2.1 \\
+\addlinespace
+5y & 1 & 48.1 & 21.19 & 2.3 & 2.3 & 2.0 & 2.0 & 2.9 & 2.0 \\
+ & 3 & 33.5 & 5.65 & 5.9 & 6.5 & 2.0 & 2.1 & 3.6 & 2.4 \\
+ & 5 & 28.3 & 2.21 & 12.8 & 15.6 & 1.9 & 2.0 & 4.3 & 2.3 \\
+ & 10 & 23.2 & 0.41 & 55.8 & 105.2 & 1.9 & 1.8 & 3.9 & 2.2 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Touch, End: realised probabilities of a 50\% loss at some close within the horizon and at its end, all start dates. Remaining columns: touch divided by end. Models: 300 random units per size fitted to full histories; model probabilities are averaged over units before dividing. GBM drift and Boot 63 (stationary bootstrap, mean block 63 days) keep each unit's sample drift. GBM zero has zero drift. GBM median gives every unit the median drift and volatility, which removes the dispersion of estimated drifts.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
