@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\caption{Returns on BSE after a stock's last NSE trade, exits other than mergers and voluntary delistings.}
+\label{tab:delist}
+\begin{tabular}{llrrrrrr}
+\toprule
+Sample & After last NSE trade & Firms & Mean (\%) & 95\% CI & Median (\%) & 25th pct. (\%) & Below -30\% (\%) \\
+\midrule
+Eligible firms & First BSE close & 56 & -1.4 & -2.3 to -0.4 & -1.7 & -4.7 & 0 \\
+ & 1 month & 29 & 0.7 & -7.1 to 9.6 & -6.6 & -14.5 & 3 \\
+ & 3 months & 27 & -8.7 & -17.4 to 1.7 & -12.8 & -25.3 & 15 \\
+ & 6 months & 25 & 11.6 & -20.4 to 52.0 & -25.8 & -30.1 & 28 \\
+ & 1 year & 20 & 18.3 & -18.4 to 70.1 & -18.2 & -39.8 & 40 \\
+\addlinespace
+All firms & First BSE close & 132 & -1.5 & -2.2 to -0.8 & -2.7 & -4.8 & 0 \\
+ & 1 month & 91 & -2.8 & -6.0 to 1.0 & -4.0 & -14.2 & 3 \\
+ & 3 months & 84 & -10.4 & -15.0 to -5.2 & -10.5 & -22.8 & 13 \\
+ & 6 months & 76 & 6.4 & -6.6 to 22.0 & -7.7 & -28.3 & 22 \\
+ & 1 year & 61 & 31.2 & 7.0 to 61.0 & 2.6 & -25.0 & 23 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Of 399 such exits, 132 continue to trade on BSE (56 of 196 among firms that were ever eligible). Return: BSE total-return index after the given number of BSE trading days divided by its value at the last NSE trade. Firms leave the table when BSE trading stops, so later rows are conditional on trading. CI: bootstrap over firms.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

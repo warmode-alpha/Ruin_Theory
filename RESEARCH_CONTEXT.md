@@ -4,13 +4,23 @@ Author: Arihant Bengani, Masters Union.
 
 This file summarises the whole project so that you can pick it up in a new session without the original conversation. Read it first. `CLAUDE.md` points here.
 
-## v11 (26 Dec 2026): positioning against the published literature — read this first
+## v12 (26 Dec 2026): gaps closed, journal version cut to 25 pages (read this first)
+
+Asked by the author: list the gaps in the paper and fix them. Same branch, PR #9.
+- `paper/latex/main.tex` is now the journal version, one question: do horizon-scaled models get multi-year path losses right? The 53-page v11 text (hedges, exits, surveillance, cross-market) is kept as `long_main.tex` + `long_appendix.tex`; its model-risk conclusions are superseded.
+- New code `src/ruin/v11/gaps.py` (steps in the docstring; needs `python -m ruin download` and `clean --skip-audit`) and `src/ruin/v11/tables.py` (tables + `\V{key}` macros). Outputs in `outputs/tables/v11/`.
+- **2008.** Models and data both restricted to April 2009 on: zero-drift daily GBM still understates one-year portfolio halving (0.38--0.56 vs 0.15--0.41 in the full sample, n = 3-10), but dependence-aware models that fit the full sample now overstate it (1.27--2.39 for the 63-day block bootstrap). Single stocks barely change.
+- **Conflicting forecast tests.** Not the window: the 2007-08 starts. 10 stocks 1y, daily vol: 0.27 with 2007 starts, 0.77 / 0.91 (2y / 3y window) on common starts, 1.44 from 2009.
+- **Delisting.** 132 of 399 non-merger exits keep trading on BSE. Using that path moves no probability by more than 0.1 pp; total loss for the rest, 0.8 pp.
+- **Touch vs end.** 10 stocks, 3y: 16x in data, 1.8--2.9x in fitted models; the gap also holds without 2007-08 starts.
+- `paper/submission/` rebuilt. Open for the author: rework text, Scopus check, email and declarations, licence, Zenodo DOI, submission and fee.
+
+## v11 (26 Dec 2026): positioning against the published literature
 
 Asked by the author: compare the paper with published ruin-theory work, build on it, get it published. Branch `claude/project-thread-i1xp7o` (built on the v10 branch).
 - `paper/lit/positioning_2026-12.md`: comparison table, defensible claims, referee risks, journal choice, steps.
 - Key point: the measure is known as intra-horizon (within-horizon) risk (Kritzman-Rich 2002, Boudoukh et al. 2004 MaxVaR, Bakshi-Panayotov 2010) and was uncited. Wang-Yeh-Cheng 2011 already show serial dependence is the first-order reason sqrt-of-time fails (47 indices, 10/30 days). Novelty = survivorship-free test on single stocks and small portfolios, deep losses, 1-10 years, out of sample.
 - `paper/latex/main.tex` changed: abstract/keywords, intro positioning paragraph, contribution paragraph, Section 2 (intra-horizon risk, actuarial ruin theory, drawdown and dependence), Section 5.1 touch-vs-end multiples, Section 6.5 fragility of the average portfolio calibration (0.97 vs 1.39 vs 0.30). 24 references added; DOIs checked on Crossref except Martin-Shi (discussion paper, no DOI).
-- Not updated: `paper/submission/` still holds the v4.2-era package. Rebuild it after the paper is cut.
 - Risk Journals (Journal of Risk) list only three permitted AI uses; Elsevier allows code/analysis with a declaration. The author must rework the text.
 
 ## v10 (Dec 2026): ruin-protection framework (formula, sizing rule, selection screens, do's/don'ts)

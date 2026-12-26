@@ -7,7 +7,7 @@
 | [Kritzman and Rich 2002](https://doi.org/10.2469/faj.v58.n3.2541) (not read in full) | Defines the within-horizon probability of loss; it rises with the horizon | Observed frequencies for real stocks, including failed ones |
 | [Boudoukh et al. 2004](https://doi.org/10.2139/ssrn.520805) (not read in full) | MaxVaR: value-at-risk of the worst point on the path | Deep losses over years |
 | [Bakshi and Panayotov 2010](https://doi.org/10.1016/j.jfineco.2009.01.003) (not read in full) | First-passage risk under jump models; results vary widely by model | A test of which models match what happened |
-| [Farkas, Mathys and Vasiljević 2021](https://doi.org/10.1111/mafi.12302) | S&P 500 and Brent; path risk 5–10% above end-point risk at 10 days | At three years, ten-stock portfolios touch −50% about 16 times as often as they end there |
+| [Farkas, Mathys and Vasiljević 2021](https://doi.org/10.1111/mafi.12302) | S&P 500 and Brent; path risk 5–10% above end-point risk at 10 days | At three years, ten-stock portfolios touch −50% about 16 times as often as they end there; fitted models say 1.8–2.9 |
 | [Wang, Yeh and Cheng 2011](https://doi.org/10.1016/j.jbankfin.2010.09.028) (not read in full) | 47 markets, 10- and 30-day VaR; serial dependence is the main reason scaling fails | The same mechanism by firm size, for small portfolios, and its failure out of sample |
 | [Bailey and López de Prado 2015](https://doi.org/10.21314/jor.2015.317) | 26 hedge fund indices; ignoring autocorrelation understates drawdown by up to about 70% | Single stocks, out-of-sample tests; short-lag dependence closes only about half the gap |
 | [Müller and Pflug 2001](https://doi.org/10.1016/s0167-6687%2801%2900063-4) (not read in full) | Insurance ruin theory with dependent claims; asymptotic results | The empirical, finite-horizon counterpart for equity investors |
@@ -20,22 +20,25 @@
 
 1. **First of its kind, to our knowledge:** a survivorship-free test of multi-year first-passage loss probabilities on individual stocks and concentrated portfolios.
 2. **End-point measures miss almost all portfolio ruin.** Over five years, 23.2% of ten-stock portfolios touch −50% but only 0.4% end there. For single stocks the multiple is about 2, which is what a driftless random walk gives.
-3. **A partial fix.** Volatility from monthly returns repairs most of the single-stock forecast error. Nothing tested predicts when portfolio ruin clusters.
+3. **Model errors depend on the regime.** Single-stock halving is forecast well. For small portfolios no fixed model is right both with and without 2008, and nothing tested predicts the timing.
 4. **Survivorship matters most in the deep tail.** Today's Nifty 500 list shows a 3.6% chance of a 90% loss in ten years; the full universe shows 21.0%.
 
 We should stop presenting as new: the ruin measure itself, the idea that dependence breaks scaling, and that stop-losses need serial dependence to work.
 
-## What a referee will attack
+## Gaps found, and what was done
 
-- **The one-year portfolio result is largely 2008.** Without 2007–08 start dates, one-year ten-stock halving falls from 5.2% to 0.9%.
-- **Two of our forecast tests look contradictory.** The daily-volatility forecast for ten stocks is 0.97 of the realised rate in the main paper and 0.30 in the v10 note, because v10 uses two-year windows and starts in August 2007. The paper now says so.
-- **Few independent windows.** There are about two for ten years, so long-horizon levels must stay descriptive.
-- **The −30% delisting return is a US figure.** Indian recovery evidence would be stronger.
-- **Length.** The main paper is 53 pages with five separate stories.
+| Gap | Fix |
+|---|---|
+| The one-year portfolio result leans on 2008 | Tested with the crash removed from both models and data. Daily scaling still understates halving, by 2–3 times instead of 2–7. Models with dependence now overstate it. The paper's claim is changed to match |
+| Two forecast tests disagreed (0.97 and 0.30) | One design for both. The cause is the 2007–08 start dates, not the window length |
+| The −30% delisting return is a US figure | 132 of 399 failed firms kept trading on BSE. Using those prices moves no result by more than 0.1 points |
+| Touch-versus-end multiples had no benchmark | Fitted models give 1.8–2.9 at three years against 16 in the data |
+| 53 pages, five stories | Cut to 25 pages on one question. The long version is kept |
+| Few independent long windows | Weight moved to one to five years; ten-year results are descriptive. More data is the only full fix |
 
 ## Which paper, and where
 
-Lead with the risk-modeller paper, cut to one question: do risk models get multi-year path losses right for concentrated stock positions? Keep the ruin rates, model test, mechanism, out-of-sample test and survivorship. Move hedging and surveillance to a practitioner paper built on v10. Keep the seven-market paper as the follow-up, since its foreign data still lack failed firms.
+Lead with the risk-modeller paper, now cut to one question: do risk models get multi-year path losses right for concentrated stock positions? Move hedging and surveillance to a practitioner paper built on v10. Keep the seven-market paper as the follow-up, since its foreign data still lack failed firms.
 
 | Journal | For | Against |
 |---|---|---|
@@ -46,9 +49,9 @@ Lead with the risk-modeller paper, cut to one question: do risk models get multi
 
 ## Steps to submission
 
-1. Cut the main paper to about 30 pages around the one question (Claude).
-2. Rework the text, and confirm affiliation, email and funding (you).
-3. Refresh the cover letter, highlights and anonymised manuscript (Claude).
-4. Post on SSRN, then submit and pay the fee (you).
+1. Rework the text in your own words and check the results.
+2. Run the Scopus or Web of Science novelty check.
+3. Confirm email, affiliation, funding and CMIE licence terms.
+4. Post on SSRN if you want, then submit and pay the fee.
 
 Coverage: Papers without a mark were read as an automatic summary of their text, partial for Martin and Shi, so check an exact number before quoting it. Pacific-Basin's own author guide would not open; its fee comes from a third-party list and should be checked. "To our knowledge" rests on web searches, not a Scopus or Web of Science search, which you should run before submitting.

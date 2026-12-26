@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Zero-drift models against realised halving, with and without the 2008 crisis.}
+\label{tab:postcrisis}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Horizon & n & Real., all & GBM, all & GBM-m, all & Boot 63, all & Real., post & 95\% CI, post & GBM, post & GBM-m, post & Boot 63, post \\
+\midrule
+1y & 1 & 15.9 & 0.79 & 1.00 & 0.95 & 12.8 & 8.0--18.0 & 0.86 & 1.04 & 0.99 \\
+ & 3 & 7.8 & 0.41 & 0.87 & 1.02 & 4.1 & 1.6--7.2 & 0.56 & 1.11 & 1.27 \\
+ & 10 & 5.2 & 0.15 & 0.66 & 0.90 & 0.9 & 0.1--2.2 & 0.38 & 1.83 & 2.39 \\
+\addlinespace
+3y & 1 & 37.9 & 0.95 & 1.04 & 1.03 & 32.3 & 20.9--44.9 & 1.03 & 1.10 & 1.10 \\
+ & 3 & 25.2 & 0.80 & 1.07 & 1.13 & 18.0 & 7.0--31.6 & 0.96 & 1.26 & 1.35 \\
+ & 10 & 18.5 & 0.56 & 1.03 & 1.13 & 10.3 & 1.5--23.4 & 0.80 & 1.46 & 1.63 \\
+\addlinespace
+5y & 1 & 48.1 & 0.99 & 1.05 & 1.04 & 43.4 & 38.6--50.4 & 1.03 & 1.07 & 1.08 \\
+ & 3 & 33.5 & 0.95 & 1.16 & 1.21 & 27.0 & 19.5--36.7 & 1.07 & 1.28 & 1.35 \\
+ & 10 & 23.2 & 0.87 & 1.31 & 1.40 & 14.7 & 5.5--26.9 & 1.19 & 1.77 & 1.92 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Real.: realised probability of a 50\% loss (\%). Columns GBM, GBM-m and Boot 63: model-implied divided by realised probability of a 50\% loss (1 = unbiased). All: returns and start dates from 2005--2006. Post: models fitted only to returns from April 2009 and compared with start dates from April 2009, so neither side contains the crash. 300 random units per cell, equal-weight, at least 756 common days. GBM: closed form, daily volatility. GBM-m: closed form, volatility from overlapping 21-day returns. Boot 63: stationary bootstrap of demeaned returns, mean block 63 days. CI: moving-block bootstrap.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

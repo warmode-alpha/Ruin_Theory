@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{threeparttable}
+\caption{Out-of-sample forecasts of a 50\% loss: one design, two trailing windows, three sets of start dates.}
+\label{tab:fcwin}
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+n & Horizon & Start dates & Realised 2y (\%) & GBM 2y & GBM-m 2y & Boot 63 2y & Realised 3y (\%) & GBM 3y & GBM-m 3y & Boot 63 3y \\
+\midrule
+1 & 1y & All starts & 16.1 & 0.76 & 0.87 & -- & 12.7 & 0.96 & 1.14 & -- \\
+ &  & From Aug 2008 & 13.2 & 0.91 & 1.05 & -- & 12.7 & 0.96 & 1.14 & -- \\
+ &  & From 2009 & 12.4 & 0.96 & 1.10 & -- & 12.3 & 0.98 & 1.17 & -- \\
+ & 3y & All starts & 35.0 & 0.99 & 1.02 & -- & 31.6 & 1.10 & 1.16 & -- \\
+ &  & From Aug 2008 & 32.2 & 1.07 & 1.10 & -- & 31.6 & 1.10 & 1.16 & -- \\
+ &  & From 2009 & 31.7 & 1.08 & 1.11 & -- & 31.4 & 1.11 & 1.16 & -- \\
+\addlinespace
+3 & 1y & All starts & 8.0 & 0.48 & 0.91 & 0.93 & 4.5 & 0.84 & 1.67 & 1.80 \\
+ &  & From Aug 2008 & 4.7 & 0.79 & 1.51 & 1.55 & 4.5 & 0.84 & 1.67 & 1.80 \\
+ &  & From 2009 & 3.9 & 0.93 & 1.76 & 1.81 & 3.9 & 0.94 & 1.88 & 2.03 \\
+ & 3y & All starts & 22.1 & 0.94 & 1.20 & 1.13 & 17.5 & 1.19 & 1.57 & 1.58 \\
+ &  & From Aug 2008 & 18.3 & 1.12 & 1.42 & 1.34 & 17.5 & 1.19 & 1.57 & 1.58 \\
+ &  & From 2009 & 17.7 & 1.14 & 1.45 & 1.37 & 17.2 & 1.20 & 1.59 & 1.60 \\
+\addlinespace
+10 & 1y & All starts & 5.5 & 0.27 & 0.84 & 0.96 & 1.5 & 0.91 & 3.26 & 3.95 \\
+ &  & From Aug 2008 & 1.8 & 0.77 & 2.47 & 2.82 & 1.5 & 0.91 & 3.26 & 3.95 \\
+ &  & From 2009 & 0.9 & 1.44 & 4.74 & 5.41 & 1.0 & 1.34 & 4.88 & 5.90 \\
+ & 3y & All starts & 15.3 & 0.81 & 1.34 & 1.28 & 10.4 & 1.18 & 2.08 & 2.16 \\
+ &  & From Aug 2008 & 10.8 & 1.12 & 1.87 & 1.80 & 10.4 & 1.18 & 2.08 & 2.16 \\
+ &  & From 2009 & 10.0 & 1.17 & 1.96 & 1.89 & 10.0 & 1.21 & 2.14 & 2.22 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Ratio columns: mean forecast divided by realised probability, start dates weighted equally (1 = calibrated on average). 2y, 3y: length of the trailing window of daily returns, the only data a forecast uses. All forecasters have zero drift. All starts begin in September 2007 for the two-year window and September 2008 for the three-year window. 200 random equal-weight buy-and-hold portfolios per start date (n = 3, 10); every eligible stock (n = 1, closed forms only). Models as in Table~\ref{tab:postcrisis}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

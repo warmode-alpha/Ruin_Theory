@@ -1,11 +1,13 @@
 # Submission package
 
-Target: **Pacific-Basin Finance Journal** (Elsevier). Why: its scope is Asia-Pacific capital markets, and it takes long empirical papers. The Financial Analysts Journal wants short practitioner pieces, so this paper would need cutting to about half its length for it. Journal of Risk and Journal of Risk Model Validation are alternatives that fit the risk-modeller framing.
+Target: **Pacific-Basin Finance Journal** (Elsevier). Why: its scope is Asia-Pacific capital markets, and it publishes empirical work on India. Journal of Risk is the closest fit by topic, but its author guidelines allow generative AI only for organising data, background research and editing, so it would need the editor's agreement first.
+
+Rebuilt 26 December 2026 for the 25-page version of the paper (v12). The earlier 53-page version is `paper/latex/long_main.pdf`; do not submit it.
 
 | File | Use |
 |---|---|
 | `manuscript_anonymised.pdf` | Main file for review: no author details, double-spaced, line numbers. Built by `paper/latex/manuscript_anon.tex` (`\def\ANON{1}` + `main.tex`). |
-| `internet_appendix.pdf` | Internet Appendix (surveillance, exit rules, robustness, data details, supplementary tables). Built by `paper/latex/internet_appendix.tex`; run `paper/latex/build.sh` to build all three PDFs. Upload as supplementary material. |
+| `internet_appendix.pdf` | Internet Appendix (supplementary tables and figures, robustness, data details). Built by `paper/latex/internet_appendix.tex`; run `paper/latex/build.sh` to build all PDFs. Upload as supplementary material. |
 | `title_page.pdf` / `.tex` | Separate title page with author, affiliation and the declarations (funding, competing interests, data availability, CRediT, generative AI). |
 | `highlights.txt` | 5 highlights, each 85 characters or fewer (Elsevier format). |
 | `cover_letter.pdf` / `.tex` | Cover letter to the editors. |
@@ -20,4 +22,7 @@ Target: **Pacific-Basin Finance Journal** (Elsevier). Why: its scope is Asia-Pac
    - whether review is single- or double-anonymised;
    - the policy on generative AI.
 4. **Generative AI.** This paper's code, analysis and much of its text were produced with Claude. Elsevier requires disclosure, and its policy may limit AI use beyond language editing. The declaration in `title_page.tex` describes the use honestly. Read the current policy, and make sure you have reviewed every result and every sentence yourself before submitting, because you are responsible for the content.
-5. Posting the SSRN version first is allowed under Elsevier's preprint policy. If you post it, mention it in the cover letter.
+5. Run a Scopus or Web of Science search for the novelty claim ("to our knowledge, the first survivorship-free test of first-passage loss probabilities on individual stocks and small portfolios"). It rests on web searches so far.
+6. Check the submission fee on the journal page (a third-party list gives US$220) and CMIE's licence terms for publishing derived tables.
+7. Create the Zenodo release and replace the DOI placeholder in `main.tex` and `title_page.tex`.
+8. Posting the SSRN version first is allowed under Elsevier's preprint policy. If you post it, mention it in the cover letter.
